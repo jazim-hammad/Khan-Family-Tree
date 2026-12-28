@@ -532,6 +532,10 @@ const historicalRecords = {
     ],
     "history": [
       [
+        "Work in Doha, family account",
+        "Worked as an electrical engineer on the Sheraton hotel in Doha, Qatar, known for its pyramid shape. The hotel opened in February 1982. His exact role, employer and dates are not yet documented."
+      ],
+      [
         "Documented source",
         "Pakistani passport issued Doha on 4 April 1983 names Amjad Pervaiz Khan, father Mohammad Bashir Khan, birthplace Nakuru (written Nakuro), and date of birth 15 May 1942."
       ],
@@ -791,7 +795,7 @@ const journey = [
   { when: "May 1942", where: "Nakuru, Kenya", text: "Amjad Pervaiz Khan is born, the son of Mohammad Bashir Khan.", proof: "Passport", ids: ["amjad-pervaiz-khan", "mohammad-basheer-khan"] },
   { when: "September 1946", where: "Mombasa to Bombay", text: "Iqbal Begum travels to India with four children, holding a permit to return to Kenya.", proof: "Passport", ids: ["iqbal-begum"] },
   { when: "1947", where: "Kenya to Lahore", text: "Muhammad Sadiq retires, and Hakam Ali's family goes home with him to the old city.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali", "zakiya-sultana"] },
-  { when: "1983", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, is issued a Pakistani passport.", proof: "Passport", ids: ["amjad-pervaiz-khan"] },
+  { when: "Early 1980s", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, works on the pyramid-shaped Sheraton hotel. His Pakistani passport is issued in Doha in April 1983.", proof: "Passport and family account", ids: ["amjad-pervaiz-khan"] },
 ];
 
 /* ---------- Family links ---------- */
