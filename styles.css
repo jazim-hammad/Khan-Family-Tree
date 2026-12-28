@@ -119,6 +119,10 @@ button { cursor: pointer; }
 .is-spouse .node-name { font-size: 14px; font-weight: 500; }
 .node-note { overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 .is-spouse .node-note { display: none; }
+.node-photo { position: absolute; top: 4px; left: 4px; width: 59px; height: 59px; border-radius: 50%; object-fit: cover; pointer-events: none; }
+.is-spouse .node-photo { width: 31px; height: 31px; }
+.person-node.has-photo { padding-left: 72px; padding-right: 16px; text-align: left; }
+.person-node.is-spouse.has-photo { padding-left: 44px; }
 
 .toggle {
   position: absolute;
@@ -292,6 +296,7 @@ svg path { stroke-linecap: round; }
 .detail-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .detail-head h2 { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1.05; text-wrap: balance; }
 .detail-head p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.portrait { width: 104px; height: 130px; border-radius: 22px; object-fit: cover; }
 .medallion {
   display: grid;
   place-items: center;

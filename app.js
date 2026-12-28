@@ -421,6 +421,21 @@ const unions = [
 // Historical sources and family testimony are deliberately kept separate from graph links.
 // Full passport scans and passport numbers are not published in this public repository.
 const historicalRecords = {
+  "tahira-ilyas": {
+    "photo": "tahira-ilyas",
+    "aliases": [
+      "Tahira Amjad"
+    ]
+  },
+  "hammad-amjad-khan": {
+    "photo": "hammad-amjad-khan"
+  },
+  "farjad-amjad-khan": {
+    "photo": "farjad-amjad-khan"
+  },
+  "atika-amjad": {
+    "photo": "atika-amjad"
+  },
   "nathay-khan": {
     "history": [
       [
@@ -527,6 +542,7 @@ const historicalRecords = {
     ]
   },
   "amjad-pervaiz-khan": {
+    "photo": "amjad-pervaiz-khan",
     "born": "15 May 1942",
     "birthplace": "Nakuru, Kenya",
     "occupation": "Electrical engineer (WAPDA, family account)",
@@ -580,6 +596,7 @@ const historicalRecords = {
     ]
   },
   "azhar-iqbal-khan": {
+    "photo": "azhar-iqbal-khan",
     "history": [
       [
         "Family account",
@@ -1251,7 +1268,7 @@ function renderNodes(before) {
       element = document.createElement("button");
       element.type = "button";
       element.dataset.id = id;
-      element.innerHTML = `<span class="node-name">${escapeHtml(person.name)}</span>${nodeNote(id)}`;
+      element.innerHTML = `${facePhoto(person)}<span class="node-name">${escapeHtml(person.name)}</span>${nodeNote(id)}`;
       nodesEl.append(element);
       nodeEls.set(id, element);
       const parentId = childUnions.has(id) ? unionAnchor(childUnions.get(id)[0]) : null;
@@ -1265,6 +1282,7 @@ function renderNodes(before) {
       "person-node",
       `branch-${branchOf(id)}`,
       isSpouse ? "is-spouse" : "",
+      people.get(id).photo ? "has-photo" : "",
       id === state.selectedId ? "is-selected" : "",
       lit?.has(id) ? "is-lit" : "",
       lit && !lit.has(id) ? "is-muted" : "",
@@ -1274,6 +1292,12 @@ function renderNodes(before) {
     element.style.transform = `translate(${box.x}px, ${box.y}px)`;
     element.style.opacity = "";
   }
+}
+
+// "photo" in a person's record is a file name in photos/: name.jpg for the
+// details panel and name-face.jpg, a small square crop, for the card.
+function facePhoto(person) {
+  return person.photo ? `<img class="node-photo" src="photos/${person.photo}-face.jpg" alt="" draggable="false" />` : "";
 }
 
 function nodeNote(id) {
@@ -1912,7 +1936,7 @@ function renderDetails(id) {
   detailPanel.className = `detail-panel is-open branch-${branchOf(id)}`;
   detailPanel.innerHTML = `
     <div class="detail-head">
-      <span class="medallion" aria-hidden="true">${escapeHtml(initials(person.name))}</span>
+      ${person.photo ? `<img class="portrait" src="photos/${person.photo}.jpg" alt="Portrait of ${escapeHtml(person.name)}" />` : `<span class="medallion" aria-hidden="true">${escapeHtml(initials(person.name))}</span>`}
       <div>
         <h2>${escapeHtml(person.name)}</h2>
         <p>${escapeHtml(getFamilyLineLabel(id))}</p>
