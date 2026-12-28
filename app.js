@@ -154,7 +154,7 @@ const familyLineById = {
 
 const peopleList = [
   { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1 },
-  { id: "wazeer-begum", name: "Wazeer Begum", branch: "root", generation: 1 },
+  { id: "wazeer-begum", name: "Naseer / Nazeer Begum", branch: "root", generation: 1 },
   { id: "abdul-ghani", name: "Abdul Ghani", branch: "basheer", generation: 1 },
   { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1 },
   { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1 },
@@ -434,10 +434,18 @@ const historicalRecords = {
     ]
   },
   "wazeer-begum": {
+    "aliases": [
+      "Naseer Begum",
+      "Nazeer Begum"
+    ],
     "history": [
       [
         "Family account",
         "Mother of Nathay Khan's five children in the family tree. Her own birthplace and parents remain unknown."
+      ],
+      [
+        "Name",
+        "Jazim's father and chachu give her name as Naseer or Nazeer Begum. An earlier version of this tree had Wazeer Begum. No document showing her name has been found yet."
       ]
     ]
   },
@@ -486,7 +494,7 @@ const historicalRecords = {
       ],
       [
         "Family account",
-        "Son of Nathay Khan and Wazeer Begum; worked for the railway in Kenya, reportedly Mombasa. Exact employment history is not confirmed."
+        "Son of Nathay Khan and Naseer / Nazeer Begum; worked for the railway in Kenya, reportedly Mombasa. Exact employment history is not confirmed."
       ],
       [
         "Possible Gazette evidence",
