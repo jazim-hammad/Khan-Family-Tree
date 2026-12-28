@@ -69,6 +69,12 @@ const familyLineById = {
   "qaisira": "Malik family",
 
   "hakim-ali": "Ali family",
+  "muhammad-sadiq": "Ali family",
+  "ameer-begum": "Ali family",
+  "saeeda-begum": "Ali family",
+  "nasir-ali": "Ali family",
+  "rasheeda-begum": "Ali family",
+  "abdul-ghani": "Iqbal Begum's parental line",
   "m-abid-ali": "Ali family",
   "m-jafer": "Ali family",
   "fareeda": "Ali family",
@@ -171,6 +177,9 @@ const partnerXy = (generation, order) => ({ seedGeneration: generation, seedOrde
 const peopleList = [
   { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1, layout: xy(0, 1510) },
   { id: "wazeer-begum", name: "Wazeer Begum", branch: "root", generation: 1, layout: xy(0, 1600) },
+  { id: "abdul-ghani", name: "Abdul Ghani", branch: "basheer", generation: 1, layout: xy(0, 1900) },
+  { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1, layout: xy(0, 2450) },
+  { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1, layout: partnerXy(0, 2450) },
 
   { id: "mohammad-sharif-khan", name: "Mohammad Sharif Khan", branch: "sharif", generation: 2, layout: xy(1, 300) },
   { id: "razia-sultana", name: "Razia Sultana", branch: "razia", generation: 2, layout: xy(1, 820) },
@@ -178,7 +187,10 @@ const peopleList = [
   { id: "mohammad-basheer-khan", name: "Mohammad Basheer Khan", branch: "basheer", generation: 2, layout: xy(1, 1510) },
   { id: "iqbal-begum", name: "Iqbal Begum", branch: "partner", generation: 2, layout: partnerXy(1, 1510) },
   { id: "zakiya-sultana", name: "Zakiya Sultana", branch: "zakiya", generation: 2, layout: xy(1, 2450) },
-  { id: "hakim-ali", name: "Hakim Ali", branch: "partner", generation: 2, layout: partnerXy(1, 2450) },
+  { id: "hakim-ali", name: "Hakam Ali", branch: "partner", generation: 2, layout: partnerXy(1, 2450) },
+  { id: "saeeda-begum", name: "Saeeda Begum", branch: "zakiya", generation: 2, layout: xy(1, 2660) },
+  { id: "nasir-ali", name: "Nasir Ali", branch: "zakiya", generation: 2, layout: xy(1, 2780) },
+  { id: "rasheeda-begum", name: "Rasheeda Begum", branch: "zakiya", generation: 2, layout: xy(1, 2900) },
   { id: "naseer-khan", name: "Naseer Khan", branch: "naseer", generation: 2, layout: xy(1, 3220) },
   { id: "fehmeeda", name: "Fehmeeda", branch: "partner", generation: 2, layout: partnerXy(1, 3220) },
 
@@ -329,6 +341,16 @@ const unions = [
     children: ["mohammad-sharif-khan", "razia-sultana", "mohammad-basheer-khan", "zakiya-sultana", "naseer-khan"],
   },
   {
+    id: "abdul-ghani-iqbal",
+    partners: ["abdul-ghani"],
+    children: ["iqbal-begum"],
+  },
+  {
+    id: "sadiq-ameer",
+    partners: ["muhammad-sadiq", "ameer-begum"],
+    children: ["hakim-ali", "saeeda-begum", "nasir-ali", "rasheeda-begum"],
+  },
+  {
     id: "sharif-unknown",
     partners: ["mohammad-sharif-khan"],
     spouseLabel: "Spouse unknown",
@@ -417,6 +439,366 @@ const unions = [
   },
   { id: "naseer-fehmeeda", partners: ["naseer-khan", "fehmeeda"], children: ["gulrez-khan", "nuzat-khan", "faisal-khan", "raheel-khan"] },
 ];
+
+// Historical sources and family testimony are deliberately kept separate from graph links.
+// Full passport scans and passport numbers are not published in this public repository.
+const historicalRecords = {
+  "nathay-khan": {
+    "history": [
+      [
+        "Family account",
+        "Father of Mohammad Sharif Khan, Razia Sultana, Mohammad Basheer Khan, Zakiya Sultana and Naseer Khan. His own parents, birthplace and migration date are not yet documented."
+      ],
+      [
+        "Research lead",
+        "Zakiya's 1940 passport records her birthplace as Kisumu, Kenya Colony, in 1918. If the family relationship is correct, this establishes an early Kenyan connection for the immediate family; it does not establish when Nathay arrived."
+      ]
+    ]
+  },
+  "wazeer-begum": {
+    "history": [
+      [
+        "Family account",
+        "Mother of Nathay Khan's five children in the family tree. Her own birthplace and parents remain unknown."
+      ]
+    ]
+  },
+  "abdul-ghani": {
+    "occupation": "Overseer, Public Works Department (P.W.D.)",
+    "history": [
+      [
+        "Documented relationship",
+        "Iqbal Begum's British Indian passport, issued Peshawar, 19 April 1940, p. 5, identifies her father as Mr. Abdul Ghani and gives his occupation and address at Tank, D.I. Khan, North-West Frontier Province (now Khyber Pakhtunkhwa, Pakistan)."
+      ],
+      [
+        "Research lead",
+        "His birthplace, dates, spouse, other children and service history remain unknown. Search PWD personnel, postings and pension files; the address is not necessarily his ancestral village."
+      ]
+    ]
+  },
+  "iqbal-begum": {
+    "born": "July 1919",
+    "birthplace": "Multan (handwriting tentative)",
+    "history": [
+      [
+        "Source — British Indian passport",
+        "Issued at Peshawar on 19 April 1940. Page 2 records birthplace (appears to read Multan), July 1919 and domicile Peshawar, N.W.F.P. Page 5 names her father Abdul Ghani, PWD overseer in Tank, D.I. Khan."
+      ],
+      [
+        "Travel record",
+        "Passport pp. 7, 9–10: Mombasa immigration stamp appears dated 18 May 1940; British India endorsement and Kenya re-entry permit for Iqbal and four children, apparently August 1946; Bombay permission to land dated 3 September 1946. This was a documented journey, not necessarily permanent migration."
+      ],
+      [
+        "Children's entries — partly uncertain",
+        "Page 2 records Nasira Zia (1941), a name possibly Amjed/Ahmed (6 May 1942), Tehsin (1944), and Asad/Assad Parvez (18 February 1946). The last name's identity is unverified; do not merge it with Azhar Iqbal Khan."
+      ]
+    ]
+  },
+  "mohammad-basheer-khan": {
+    "aliases": [
+      "Mohammad Bashir Khan",
+      "Mohamed Bashir Khan",
+      "Mohamed Basheer Khan"
+    ],
+    "history": [
+      [
+        "Documented relationship",
+        "Amjad Pervaiz Khan's 1983 Pakistani passport identifies his father as Mohammad Bashir Khan and gives Amjad's birthplace as Nakuru."
+      ],
+      [
+        "Family account",
+        "Son of Nathay Khan and Wazeer Begum; worked for the railway in Kenya, reportedly Mombasa. Exact employment history is not confirmed."
+      ],
+      [
+        "Possible Gazette evidence",
+        "31 Jan 1935, p. 160: Mohamed Bashir Khan — K.U.R., Nairobi (expunged voters list). 13 Dec 1938, p. 152, K129: Khan, Mohamed Basheer — clerk, Box 42, Nakuru. Neither entry has yet been proven to refer to our ancestor."
+      ],
+      [
+        "Research lead",
+        "Locate his original British Indian passport, railway service or pension file and children's birth registrations to establish father's name, birthplace and ancestral address."
+      ]
+    ]
+  },
+  "mohammad-sharif-khan": {
+    "aliases": [
+      "Mohamed Shariff Khan",
+      "Mohamed Sharif Khan"
+    ],
+    "history": [
+      [
+        "Family account",
+        "Brother of Mohammad Basheer Khan and Zakiya Sultana."
+      ],
+      [
+        "Possible Gazette evidence",
+        "Mohamed Shariff Khan — pier clerk, Transportation Department, Kenya and Uganda Railway, Kisumu: 20 Dec 1927 p. 118; 15 Mar 1930 p. 118; 31 Jan 1935 p. 14; 7 Dec 1936 p. 13. The precise identity is unconfirmed."
+      ],
+      [
+        "Possible Gazette evidence",
+        "13 Dec 1938 p. 156, M173: Mohamed Shariff Khan — clerk, Box 42, Nakuru. The shared Box 42 with the Basheer candidate is suggestive but may have been an institutional postal address."
+      ]
+    ]
+  },
+  "amjad-pervaiz-khan": {
+    "born": "15 May 1942",
+    "birthplace": "Nakuru, Kenya",
+    "occupation": "Electrical engineer (WAPDA, family account)",
+    "aliases": [
+      "Amjad Parvez Khan",
+      "Amjad Pervaiz"
+    ],
+    "reportedNames": [
+      "Muhammad Ashfaq Khan",
+      "Mohammad Ashfaq Khan"
+    ],
+    "history": [
+      [
+        "Documented source",
+        "Pakistani passport issued Doha on 4 April 1983 names Amjad Pervaiz Khan, father Mohammad Bashir Khan, birthplace Nakuru (written Nakuro), and date of birth 15 May 1942."
+      ],
+      [
+        "Reported birth name — unverified",
+        "Family testimony says his birth certificate originally named him Muhammad Ashfaq Khan. A family member recalled personally seeing the certificate. The original has not yet been obtained."
+      ],
+      [
+        "Conflicting birth dates",
+        "The earlier family tree recorded 5 May 1942; Iqbal Begum's passport p. 2 lists a child whose name appears Amjed/Ahmed with 6 May 1942. The 1983 passport date is used for display, not as a conclusion that the birth registration matches."
+      ],
+      [
+        "Research lead",
+        "Search the Nakuru birth registers under both names and all plausible May 1942 dates."
+      ]
+    ]
+  },
+  "nasira-zia": {
+    "born": "1941 (passport entry)",
+    "history": [
+      [
+        "Historical source",
+        "Iqbal Begum's British Indian passport, p. 2, lists a child whose name appears Nasira Zia; 12 January 1941 is the tentative transcription."
+      ]
+    ]
+  },
+  "tehsin-afza": {
+    "born": "1944 (passport entry)",
+    "history": [
+      [
+        "Historical source",
+        "Iqbal Begum's British Indian passport p. 2 lists the name Tehsin (spelling uncertain), apparently born 3 February 1944."
+      ]
+    ]
+  },
+  "azhar-iqbal-khan": {
+    "history": [
+      [
+        "Family account",
+        "Born in Kenya; brother of Amjad Pervaiz Khan."
+      ],
+      [
+        "Unresolved identity",
+        "Iqbal Begum's passport contains a child's name apparently Asad/Assad Parvez, dated 18 February 1946. We have not established that this is Azhar; no alias or birth date has been assigned."
+      ]
+    ]
+  },
+  "zakiya-sultana": {
+    "born": "1918",
+    "died": "1996 (family account)",
+    "birthplace": "Kisumu, Kenya Colony",
+    "aliases": [
+      "Zakia Sultana"
+    ],
+    "history": [
+      [
+        "Documented source",
+        "British Indian passport issued Lahore on 2 April 1940, pp. 1–2: Mst. Zakiya Sultana, wife of Hakam Ali, born at Kisumu, Kenya Colony, in 1918; domicile Lahore. The family tribute instead states 1920, so the passport year is preferred for display."
+      ],
+      [
+        "Marriage documented",
+        "Her 1940 passport already describes her as Hakam Ali's wife; this establishes marriage by that date, not the exact wedding date."
+      ],
+      [
+        "Husband's particulars",
+        "Page 5 records Rajput under her husband's particulars, and an address in Said Mitha, Lahore. Lane name appears Kucha Kheme Dozan (handwriting tentative). This applies to Hakam's family rather than proving Nathay Khan's caste or ancestral home."
+      ],
+      [
+        "Children",
+        "Passport p. 2 lists Abid Ali, Mohamed Khalid, Mohamed Jaffar, Farida Akhtar and Nahida Akhtar with birth entries between 1940 and 1946."
+      ]
+    ]
+  },
+  "hakim-ali": {
+    "born": "8 June 1916",
+    "died": "1974",
+    "birthplace": "Lahore (family account)",
+    "occupation": "Typist / trained stenographer, Nairobi Commissioner’s office (family account)",
+    "aliases": [
+      "Hakim Ali"
+    ],
+    "history": [
+      [
+        "Source — family biography",
+        "Hakam Ali (1916–1974), son of Muhammad Sadiq (1897–1968) and Ameer Begum (1902–1972), married Zakia Sultana. Biography supplied by family member Imran Khalid."
+      ],
+      [
+        "Kenya chapter — family account",
+        "Born 8 June 1916 in Lahore; moved to Kenya with his father in 1920, attended school in Nairobi, completed London Matriculation and trained as a stenographer. He worked as a typist in the Nairobi Commissioner’s office and reportedly played volleyball for East Africa."
+      ],
+      [
+        "Marriage documented",
+        "Zakiya's British Indian passport issued in Lahore on 2 April 1940 specifically names Hakam Ali as her husband."
+      ],
+      [
+        "Return — family account",
+        "In 1947, before Partition, Muhammad Sadiq retired and the family returned to its ancestral house in Sayed Mitha Bazaar, Lahore, near Lohari Gate. Zakiya's passport p. 5 records the husband's particulars, including Rajput and the Said Mitha address."
+      ],
+      [
+        "Siblings",
+        "Fehmeeda Begum, Saeeda Begum, Nasir Ali and Rasheeda Begum according to the tribute. Fehmeeda may be Naseer Khan's wife of the same name; this possible link is not drawn pending confirmation."
+      ]
+    ]
+  },
+  "muhammad-sadiq": {
+    "born": "1897",
+    "died": "1968",
+    "history": [
+      [
+        "Family account",
+        "Father of Hakam Ali. Migrated to Kenya in 1920, retired in 1947 and returned to his ancestral house in Sayed Mitha Bazaar, Lahore, before Partition."
+      ],
+      [
+        "Strong possible Gazette match",
+        "Mohamed Sadik Wazir Mohamed — Government Press, Nairobi: 20 Dec 1927 p. 94; 15 Mar 1930 p. 100; 31 Jan 1935 p. 102; 7 Dec 1936 p. 95. 13 Dec 1938 p. 36, M306: Mohamed Sadiq Wazir Mohamed — bookbinder, Box 128, Nairobi, beside Mrs Amir Begum at the same address. These are strong possible matches, not confirmed identities."
+      ],
+      [
+        "Research lead",
+        "Wazir Mohamed may be part of a patronymic, but his precise relationship is not proved; no father node has been added. Confirm Muhammad Sadiq's occupation and investigate Government Press service and pension records."
+      ]
+    ]
+  },
+  "ameer-begum": {
+    "born": "1902",
+    "died": "1972",
+    "history": [
+      [
+        "Family account",
+        "Wife of Muhammad Sadiq and mother of Hakam Ali, according to the family biography."
+      ],
+      [
+        "Strong possible Gazette match",
+        "13 Dec 1938, p. 36, M307: Mohamed Sadiq, Amir Begum (Mrs.) — Box 128, Nairobi. Immediately follows the Mohamed Sadiq Wazir Mohamed bookbinder entry. The matching couple and address are suggestive, not documentary proof of identity."
+      ],
+      [
+        "Possible earlier entry",
+        "31 Jan 1935 p. 161 lists Mohamed Sadiq (Mrs.) c/o Government Press, Nairobi, in the expunged register; reason unknown."
+      ]
+    ]
+  },
+  "saeeda-begum": {
+    "history": [
+      [
+        "Family account",
+        "Sister of Hakam Ali, named in Imran Khalid's family biography."
+      ]
+    ]
+  },
+  "nasir-ali": {
+    "history": [
+      [
+        "Family account",
+        "Brother of Hakam Ali, named in the family biography. Not to be confused with Naseer Khan."
+      ]
+    ]
+  },
+  "rasheeda-begum": {
+    "history": [
+      [
+        "Family account",
+        "Sister of Hakam Ali, named in the family biography."
+      ]
+    ]
+  },
+  "fehmeeda": {
+    "history": [
+      [
+        "Unresolved relationship",
+        "Hakam Ali's biography names a sister Fehmeeda Begum. She may be this Fehmeeda, wife of Naseer Khan, but identity is unconfirmed. No extra parent link has been added."
+      ]
+    ]
+  },
+  "m-abid-ali": {
+    "born": "9 October 1940",
+    "died": "2024 (family account)",
+    "aliases": [
+      "Abid Ali"
+    ],
+    "history": [
+      [
+        "Source",
+        "Zakiya Sultana's British Indian passport p. 2 lists Abid Ali, 9 October 1940. Hakam Ali's family biography records his lifespan 1940–2024."
+      ]
+    ]
+  },
+  "mohammad-khalid": {
+    "born": "1942 (passport entry)",
+    "history": [
+      [
+        "Source",
+        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Khalid, apparently 25 February 1942."
+      ]
+    ]
+  },
+  "m-jafer": {
+    "born": "1943 (passport entry)",
+    "aliases": [
+      "Muhammad Jaffer",
+      "Mohamed Jaffar"
+    ],
+    "history": [
+      [
+        "Source",
+        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Jaffar, apparently 26 March 1943."
+      ]
+    ]
+  },
+  "fareeda": {
+    "born": "17 June 1944",
+    "died": "Age five (family account)",
+    "aliases": [
+      "Farida Akhtar",
+      "Fareeda Akhtar"
+    ],
+    "history": [
+      [
+        "Source",
+        "Zakiya Sultana's passport p. 2 lists Farida Akhtar, 17 June 1944; family biography says Fareeda died at age five. Exact death date remains unknown."
+      ]
+    ]
+  },
+  "naheed-akhter": {
+    "born": "1946 (passport entry)",
+    "aliases": [
+      "Naheeda Akhtar",
+      "Naheed Akhtar"
+    ],
+    "history": [
+      [
+        "Source",
+        "Zakiya Sultana's British Indian passport p. 2 lists Nahida Akhtar, apparently 25 May 1946."
+      ]
+    ]
+  },
+  "fakhara-parveen": {
+    "history": [
+      [
+        "Name discrepancy",
+        "Hakam Ali's family biography lists Fakhra Jabeen whereas the existing tree lists Fakhara Parveen. Retain the current record pending confirmation that they are the same person."
+      ]
+    ]
+  }
+};
+for (const person of peopleList) {
+  if (historicalRecords[person.id]) Object.assign(person, historicalRecords[person.id]);
+}
 
 applyTopDownLayout(peopleList);
 
@@ -1065,11 +1447,17 @@ function renderDetails(id) {
       <div class="photo-slot" aria-label="Photo placeholder">${escapeHtml(initials)}</div>
       <div class="detail-grid">
         ${detailTextRow("Born", person.born || "Not added yet")}
+        ${person.died ? detailTextRow("Died", person.died) : ""}
+        ${person.birthplace ? detailTextRow("Birthplace", person.birthplace) : ""}
+        ${person.occupation ? detailTextRow("Occupation", person.occupation) : ""}
+        ${person.aliases?.length ? detailTextRow("Other spellings", person.aliases.join(" · ")) : ""}
+        ${person.reportedNames?.length ? detailTextRow("Reported birth name — unverified", person.reportedNames[0]) : ""}
         ${detailTextRow("Family line", familyLine)}
         ${detailButtonsRow("Parents", parents)}
         ${detailSpouseRow(spouses)}
         ${detailButtonsRow("Children", children)}
         ${detailButtonsRow("Siblings", siblings)}
+        ${person.history?.length ? `<section class="history-section" aria-label="Historical records"><h3>Historical records &amp; research</h3>${person.history.map(([label, description]) => detailTextRow(label, description)).join("")}</section>` : ""}
       </div>
     </div>
   `;
@@ -1139,7 +1527,7 @@ function personButton(id) {
 
 function renderStats() {
   document.getElementById("personCount").textContent = peopleList.length;
-  document.getElementById("unionCount").textContent = unions.length;
+  document.getElementById("unionCount").textContent = unions.filter((union) => union.partners.length >= 2 || union.spouseLabel).length;
   document.getElementById("generationCount").textContent = Math.max(...peopleList.map((person) => person.generation));
 }
 
@@ -1171,6 +1559,7 @@ function getLineageListFor(id) {
     return [
       "nathay-khan",
       "wazeer-begum",
+      "abdul-ghani",
       "mohammad-basheer-khan",
       "iqbal-begum",
       "amjad-pervaiz-khan",
@@ -1209,6 +1598,7 @@ function renderSearch() {
   const matches = peopleList
     .map((person) => {
       const name = person.name.toLowerCase();
+      const alternateNames = [...(person.aliases || []), ...(person.reportedNames || [])].join(" ").toLowerCase();
       const spouseNames = getSpouses(person.id)
         .map((item) => item.name || item.label)
         .join(" ");
@@ -1218,7 +1608,7 @@ function renderSearch() {
       let score = null;
 
       if (name.startsWith(query)) score = 0;
-      else if (name.includes(query)) score = 1;
+      else if (name.includes(query) || alternateNames.includes(query)) score = 1;
       else if (spouseText.includes(query)) score = 2;
       else if (familyLine.includes(query)) score = 3;
       else if (branch.includes(query)) score = 4;

@@ -834,3 +834,20 @@ h1 {
     transform: translateY(0) scale(1);
   }
 }
+
+/* Historical evidence appears in the existing person detail panel. */
+.history-section {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid rgba(244, 236, 220, 0.2);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+.history-section h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.history-section .detail-subtle { display: block; overflow-wrap: anywhere; }
