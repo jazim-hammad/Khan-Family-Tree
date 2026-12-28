@@ -1,16 +1,11 @@
-const NODE = { width: 200, height: 74 };
-const WORLD = { width: 9100, height: 2560 };
-const ROW = [130, 570, 1010, 1450, 1890, 2330];
-const LAYOUT = { sideMargin: 180, slotGap: 34 };
-const COMPACT_LAYOUT = { sideMargin: 180, top: 130, rowGap: 620, slotGap: 34, bottom: 180 };
-const MIN_ZOOM = 0.08;
 const FOCUS_ID = "jazim-hammad-khan";
+const ROOT_ID = "nathay-khan";
 
 const branchLabels = {
   root: "Founding line",
   sharif: "Mohammad Sharif Khan branch",
   razia: "Razia Sultana branch",
-  basheer: "Mohammad Basheer Khan branch",
+  basheer: "Mohammad Bashir Khan branch",
   zakiya: "Zakiya Sultana branch",
   naseer: "Naseer Khan branch",
   partner: "Family by marriage",
@@ -157,181 +152,164 @@ const familyLineById = {
   "anabiya-afraima": "Inaam family",
 };
 
-const layoutOverrides = {
-  "hammad-amjad-khan": { seedOrder: 1830 },
-  "farina-azhar-khan": { seedOrder: 1831, partnerLane: 1 },
-  "aleeza-noor": { seedOrder: 1680 },
-  "jazim-hammad-khan": { seedOrder: 1681 },
-  "basmah-athar": { seedOrder: 1682, partnerLane: 1 },
-  "azlan-hammad": { seedOrder: 1683 },
-  "samiha-amjad": { seedOrder: 2200 },
-  "nauman-qureshi": { seedOrder: 2201, partnerLane: 1 },
-  "azaan": { seedOrder: 2600 },
-  "inaya": { seedOrder: 2601 },
-  "hannan": { seedOrder: 2602 },
-};
-
-const xy = (generation, order) => ({ seedGeneration: generation, seedOrder: order, partnerLane: 0 });
-const partnerXy = (generation, order) => ({ seedGeneration: generation, seedOrder: order, partnerLane: 1 });
-
 const peopleList = [
-  { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1, layout: xy(0, 1510) },
-  { id: "wazeer-begum", name: "Wazeer Begum", branch: "root", generation: 1, layout: xy(0, 1600) },
-  { id: "abdul-ghani", name: "Abdul Ghani", branch: "basheer", generation: 1, layout: xy(0, 1900) },
-  { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1, layout: xy(0, 2450) },
-  { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1, layout: partnerXy(0, 2450) },
+  { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1 },
+  { id: "wazeer-begum", name: "Wazeer Begum", branch: "root", generation: 1 },
+  { id: "abdul-ghani", name: "Abdul Ghani", branch: "basheer", generation: 1 },
+  { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1 },
+  { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1 },
 
-  { id: "mohammad-sharif-khan", name: "Mohammad Sharif Khan", branch: "sharif", generation: 2, layout: xy(1, 300) },
-  { id: "razia-sultana", name: "Razia Sultana", branch: "razia", generation: 2, layout: xy(1, 820) },
-  { id: "malik-taj-deen", name: "Malik Taj Deen", branch: "partner", generation: 2, layout: partnerXy(1, 820) },
-  { id: "mohammad-basheer-khan", name: "Mohammad Basheer Khan", branch: "basheer", generation: 2, layout: xy(1, 1510) },
-  { id: "iqbal-begum", name: "Iqbal Begum", branch: "partner", generation: 2, layout: partnerXy(1, 1510) },
-  { id: "zakiya-sultana", name: "Zakiya Sultana", branch: "zakiya", generation: 2, layout: xy(1, 2450) },
-  { id: "hakim-ali", name: "Hakam Ali", branch: "partner", generation: 2, layout: partnerXy(1, 2450) },
-  { id: "saeeda-begum", name: "Saeeda Begum", branch: "zakiya", generation: 2, layout: xy(1, 2660) },
-  { id: "nasir-ali", name: "Nasir Ali", branch: "zakiya", generation: 2, layout: xy(1, 2780) },
-  { id: "rasheeda-begum", name: "Rasheeda Begum", branch: "zakiya", generation: 2, layout: xy(1, 2900) },
-  { id: "naseer-khan", name: "Naseer Khan", branch: "naseer", generation: 2, layout: xy(1, 3220) },
-  { id: "fehmeeda", name: "Fehmeeda", branch: "partner", generation: 2, layout: partnerXy(1, 3220) },
+  { id: "mohammad-sharif-khan", name: "Mohammad Sharif Khan", branch: "sharif", generation: 2 },
+  { id: "razia-sultana", name: "Razia Sultana", branch: "razia", generation: 2 },
+  { id: "malik-taj-deen", name: "Malik Taj Deen", branch: "partner", generation: 2 },
+  { id: "mohammad-basheer-khan", name: "Mohammad Bashir Khan", branch: "basheer", generation: 2 },
+  { id: "iqbal-begum", name: "Iqbal Begum", branch: "partner", generation: 2 },
+  { id: "zakiya-sultana", name: "Zakiya Sultana", branch: "zakiya", generation: 2 },
+  { id: "hakim-ali", name: "Hakam Ali", branch: "partner", generation: 2 },
+  { id: "saeeda-begum", name: "Saeeda Begum", branch: "zakiya", generation: 2 },
+  { id: "nasir-ali", name: "Nasir Ali", branch: "zakiya", generation: 2 },
+  { id: "rasheeda-begum", name: "Rasheeda Begum", branch: "zakiya", generation: 2 },
+  { id: "naseer-khan", name: "Naseer Khan", branch: "naseer", generation: 2 },
+  { id: "fehmeeda", name: "Fehmeeda", branch: "partner", generation: 2 },
 
-  { id: "dr-arshad-khan", name: "Dr. Arshad Khan", branch: "sharif", generation: 3, layout: xy(2, 120) },
-  { id: "jahan-ara", name: "Jahan Ara", branch: "partner", generation: 3, layout: partnerXy(2, 120) },
-  { id: "mohammad-ashraf", name: "Mohammad Ashraf", branch: "sharif", generation: 3, layout: xy(2, 230) },
-  { id: "shamim", name: "Shamim", branch: "partner", generation: 3, layout: partnerXy(2, 230) },
-  { id: "naaz", name: "Naaz", branch: "partner", generation: 3, layout: { ...partnerXy(2, 230), partnerLane: 2 } },
-  { id: "sadia", name: "Sadia", branch: "sharif", generation: 3, layout: xy(2, 340) },
-  { id: "asifa", name: "Asifa", branch: "sharif", generation: 3, layout: xy(2, 450) },
-  { id: "shakeela", name: "Shakeela", branch: "sharif", generation: 3, layout: xy(2, 560) },
-  { id: "fouzia", name: "Fouzia", branch: "sharif", generation: 3, layout: xy(2, 670) },
+  { id: "dr-arshad-khan", name: "Dr. Arshad Khan", branch: "sharif", generation: 3 },
+  { id: "jahan-ara", name: "Jahan Ara", branch: "partner", generation: 3 },
+  { id: "mohammad-ashraf", name: "Mohammad Ashraf", branch: "sharif", generation: 3 },
+  { id: "shamim", name: "Shamim", branch: "partner", generation: 3 },
+  { id: "naaz", name: "Naaz", branch: "partner", generation: 3 },
+  { id: "sadia", name: "Sadia", branch: "sharif", generation: 3 },
+  { id: "asifa", name: "Asifa", branch: "sharif", generation: 3 },
+  { id: "shakeela", name: "Shakeela", branch: "sharif", generation: 3 },
+  { id: "fouzia", name: "Fouzia", branch: "sharif", generation: 3 },
 
-  { id: "malik-salahuddin", name: "Malik Salahuddin", branch: "razia", generation: 3, layout: xy(2, 700) },
-  { id: "malik-ghayasuddin", name: "Malik Ghayasuddin", branch: "razia", generation: 3, layout: xy(2, 800) },
-  { id: "malik-ziauddin", name: "Malik Ziauddin", branch: "razia", generation: 3, layout: xy(2, 900) },
-  { id: "azra", name: "Azra", branch: "razia", generation: 3, layout: xy(2, 1000) },
-  { id: "tahira", name: "Tahira", branch: "razia", generation: 3, layout: xy(2, 1100) },
-  { id: "shahida", name: "Shahida", branch: "razia", generation: 3, layout: xy(2, 1200) },
-  { id: "zahida", name: "Zahida", branch: "razia", generation: 3, layout: xy(2, 1300) },
-  { id: "qaisira", name: "Qaisira", branch: "razia", generation: 3, layout: xy(2, 1400) },
+  { id: "malik-salahuddin", name: "Malik Salahuddin", branch: "razia", generation: 3 },
+  { id: "malik-ghayasuddin", name: "Malik Ghayasuddin", branch: "razia", generation: 3 },
+  { id: "malik-ziauddin", name: "Malik Ziauddin", branch: "razia", generation: 3 },
+  { id: "azra", name: "Azra", branch: "razia", generation: 3 },
+  { id: "tahira", name: "Tahira", branch: "razia", generation: 3 },
+  { id: "shahida", name: "Shahida", branch: "razia", generation: 3 },
+  { id: "zahida", name: "Zahida", branch: "razia", generation: 3 },
+  { id: "qaisira", name: "Qaisira", branch: "razia", generation: 3 },
 
-  { id: "nasira-zia", name: "Nasira Zia", branch: "basheer", generation: 3, layout: xy(2, 900) },
-  { id: "dr-abdul-karim", name: "Dr. Abdul Karim", branch: "partner", generation: 3, layout: partnerXy(2, 900) },
-  { id: "amjad-pervaiz-khan", name: "Amjad Pervaiz Khan", branch: "basheer", generation: 3, born: "5 May 1942", layout: xy(2, 1420) },
-  { id: "tahira-ilyas", name: "Tahira Ilyas", branch: "partner", generation: 3, born: "26 February 1946", layout: partnerXy(2, 1420) },
-  { id: "tehsin-afza", name: "Tehsin Afza", branch: "basheer", generation: 3, layout: xy(2, 1900) },
-  { id: "azhar-iqbal-khan", name: "Azhar Iqbal Khan", branch: "basheer", generation: 3, layout: xy(2, 2200) },
-  { id: "rashida-hameed", name: "Rashida Hameed", branch: "partner", generation: 3, layout: partnerXy(2, 2200) },
-  { id: "talat-jameel-sohail", name: "Talat Jameel (Sohail)", branch: "basheer", generation: 3, layout: xy(2, 2630) },
-  { id: "tayaba", name: "Tayaba", branch: "partner", generation: 3, layout: partnerXy(2, 2630) },
-  { id: "anjum", name: "Anjum", branch: "basheer", generation: 3, layout: xy(2, 2910) },
+  { id: "nasira-zia", name: "Nasira Zia", branch: "basheer", generation: 3 },
+  { id: "dr-abdul-karim", name: "Dr. Abdul Karim", branch: "partner", generation: 3 },
+  { id: "amjad-pervaiz-khan", name: "Amjad Pervaiz Khan", branch: "basheer", generation: 3, born: "5 May 1942" },
+  { id: "tahira-ilyas", name: "Tahira Ilyas", branch: "partner", generation: 3, born: "1946" },
+  { id: "tehsin-afza", name: "Tehsin Afza", branch: "basheer", generation: 3 },
+  { id: "azhar-iqbal-khan", name: "Azhar Iqbal Khan", branch: "basheer", generation: 3 },
+  { id: "rashida-hameed", name: "Rashida Hameed", branch: "partner", generation: 3 },
+  { id: "talat-jameel-sohail", name: "Talat Jameel (Sohail)", branch: "basheer", generation: 3 },
+  { id: "tayaba", name: "Tayaba", branch: "partner", generation: 3 },
+  { id: "anjum", name: "Anjum", branch: "basheer", generation: 3 },
 
-  { id: "m-abid-ali", name: "M. Abid Ali", branch: "zakiya", generation: 3, layout: xy(2, 2300) },
-  { id: "mohammad-khalid", name: "Mohammad Khalid", branch: "zakiya", generation: 3, layout: xy(2, 2385) },
-  { id: "m-jafer", name: "M. Jafer", branch: "zakiya", generation: 3, layout: xy(2, 2470) },
-  { id: "fareeda", name: "Fareeda", branch: "zakiya", generation: 3, layout: xy(2, 2555) },
-  { id: "naheed-akhter", name: "Naheed Akhter", branch: "zakiya", generation: 3, layout: xy(2, 2640) },
-  { id: "rukhsana-kausar", name: "Rukhsana Kausar", branch: "zakiya", generation: 3, layout: xy(2, 2725) },
-  { id: "fakhara-parveen", name: "Fakhara Parveen", branch: "zakiya", generation: 3, layout: xy(2, 2810) },
-  { id: "ghazala-parveen", name: "Ghazala Parveen", branch: "zakiya", generation: 3, layout: xy(2, 2895) },
-  { id: "raheela-tabassum", name: "Raheela Tabassum", branch: "zakiya", generation: 3, layout: xy(2, 2980) },
-  { id: "mohammad-irfan-qureshi", name: "Mohammad Irfan Qureshi", branch: "partner", generation: 3, layout: partnerXy(2, 2980) },
-  { id: "m-tariq", name: "M. Tariq", branch: "zakiya", generation: 3, layout: xy(2, 3065) },
-  { id: "sami-ul-haq", name: "Sami-ul-Haq", branch: "zakiya", generation: 3, layout: xy(2, 3150) },
+  { id: "m-abid-ali", name: "M. Abid Ali", branch: "zakiya", generation: 3 },
+  { id: "mohammad-khalid", name: "Mohammad Khalid", branch: "zakiya", generation: 3 },
+  { id: "m-jafer", name: "M. Jafer", branch: "zakiya", generation: 3 },
+  { id: "fareeda", name: "Fareeda", branch: "zakiya", generation: 3 },
+  { id: "naheed-akhter", name: "Naheed Akhter", branch: "zakiya", generation: 3 },
+  { id: "rukhsana-kausar", name: "Rukhsana Kausar", branch: "zakiya", generation: 3 },
+  { id: "fakhara-parveen", name: "Fakhara Parveen", branch: "zakiya", generation: 3 },
+  { id: "ghazala-parveen", name: "Ghazala Parveen", branch: "zakiya", generation: 3 },
+  { id: "raheela-tabassum", name: "Raheela Tabassum", branch: "zakiya", generation: 3 },
+  { id: "mohammad-irfan-qureshi", name: "Mohammad Irfan Qureshi", branch: "partner", generation: 3 },
+  { id: "m-tariq", name: "M. Tariq", branch: "zakiya", generation: 3 },
+  { id: "sami-ul-haq", name: "Sami-ul-Haq", branch: "zakiya", generation: 3 },
 
-  { id: "gulrez-khan", name: "Gulrez Khan", branch: "naseer", generation: 3, layout: xy(2, 3240) },
-  { id: "nuzat-khan", name: "Nuzat Khan", branch: "naseer", generation: 3, layout: xy(2, 3330) },
-  { id: "faisal-khan", name: "Faisal Khan", branch: "naseer", generation: 3, layout: xy(2, 3420) },
-  { id: "raheel-khan", name: "Raheel Khan", branch: "naseer", generation: 3, layout: xy(2, 3510) },
+  { id: "gulrez-khan", name: "Gulrez Khan", branch: "naseer", generation: 3 },
+  { id: "nuzat-khan", name: "Nuzat Khan", branch: "naseer", generation: 3 },
+  { id: "faisal-khan", name: "Faisal Khan", branch: "naseer", generation: 3 },
+  { id: "raheel-khan", name: "Raheel Khan", branch: "naseer", generation: 3 },
 
-  { id: "dr-abdul-rehman", name: "Dr. Abdul Rehman", branch: "basheer", generation: 4, layout: xy(3, 760) },
-  { id: "saima-karim", name: "Saima Karim", branch: "basheer", generation: 4, layout: xy(3, 860) },
-  { id: "khawar-aziz", name: "Khawar Aziz", branch: "partner", generation: 4, layout: partnerXy(3, 860) },
-  { id: "vanees-karim", name: "Vanees Karim", branch: "basheer", generation: 4, layout: xy(3, 960) },
-  { id: "sadaf-nazli", name: "Sadaf Nazli", branch: "basheer", generation: 4, layout: xy(3, 1060) },
-  { id: "rehan-ahmed", name: "Rehan Ahmed", branch: "partner", generation: 4, layout: partnerXy(3, 1060) },
-  { id: "nasir-karim", name: "Nasir Karim", branch: "basheer", generation: 4, layout: xy(3, 1160) },
-  { id: "halima-younes", name: "Halima Younes", branch: "partner", generation: 4, layout: partnerXy(3, 1160) },
+  { id: "dr-abdul-rehman", name: "Dr. Abdul Rehman", branch: "basheer", generation: 4 },
+  { id: "saima-karim", name: "Saima Karim", branch: "basheer", generation: 4 },
+  { id: "khawar-aziz", name: "Khawar Aziz", branch: "partner", generation: 4 },
+  { id: "vanees-karim", name: "Vanees Karim", branch: "basheer", generation: 4 },
+  { id: "sadaf-nazli", name: "Sadaf Nazli", branch: "basheer", generation: 4 },
+  { id: "rehan-ahmed", name: "Rehan Ahmed", branch: "partner", generation: 4 },
+  { id: "nasir-karim", name: "Nasir Karim", branch: "basheer", generation: 4 },
+  { id: "halima-younes", name: "Halima Younes", branch: "partner", generation: 4 },
 
-  { id: "hammad-amjad-khan", name: "Hammad Amjad Khan", branch: "basheer", generation: 4, layout: xy(3, 1300) },
-  { id: "farjad-amjad-khan", name: "Farjad Amjad Khan", branch: "basheer", generation: 4, layout: xy(3, 1400) },
-  { id: "saima-farjad", name: "Saima", branch: "partner", generation: 4, layout: partnerXy(3, 1400) },
-  { id: "atika-amjad", name: "Atika Amjad", branch: "basheer", generation: 4, layout: xy(3, 1500) },
-  { id: "arshia-amjad", name: "Arshia Amjad", branch: "basheer", generation: 4, layout: xy(3, 1600) },
-  { id: "faisal-bhatti", name: "Faisal Bhatti", branch: "partner", generation: 4, layout: partnerXy(3, 1600) },
-  { id: "samiha-amjad", name: "Samiha Amjad", branch: "basheer", generation: 4, layout: xy(3, 1700) },
-  { id: "nauman-qureshi", name: "Nauman Qureshi", branch: "partner", generation: 4, layout: partnerXy(3, 1700) },
+  { id: "hammad-amjad-khan", name: "Hammad Amjad Khan", branch: "basheer", generation: 4 },
+  { id: "farjad-amjad-khan", name: "Farjad Amjad Khan", branch: "basheer", generation: 4 },
+  { id: "saima-farjad", name: "Saima", branch: "partner", generation: 4 },
+  { id: "atika-amjad", name: "Atika Amjad", branch: "basheer", generation: 4 },
+  { id: "arshia-amjad", name: "Arshia Amjad", branch: "basheer", generation: 4 },
+  { id: "faisal-bhatti", name: "Faisal Bhatti", branch: "partner", generation: 4 },
+  { id: "samiha-amjad", name: "Samiha Amjad", branch: "basheer", generation: 4 },
+  { id: "nauman-qureshi", name: "Nauman Qureshi", branch: "partner", generation: 4 },
 
-  { id: "shaila-khan", name: "Shaila Khan", branch: "basheer", generation: 4, layout: xy(3, 1820) },
-  { id: "nudrat", name: "Nudrat", branch: "basheer", generation: 4, layout: xy(3, 1920) },
-  { id: "yousef", name: "Yousef", branch: "partner", generation: 4, layout: partnerXy(3, 1920) },
-  { id: "imran-khalid", name: "Imran Khalid", branch: "basheer", generation: 4, layout: xy(3, 2020) },
-  { id: "samina", name: "Samina", branch: "partner", generation: 4, layout: partnerXy(3, 2020) },
-  { id: "usman-khalid", name: "Usman Khalid", branch: "basheer", generation: 4, layout: xy(3, 2120) },
-  { id: "sumiera", name: "Sumiera", branch: "partner", generation: 4, layout: partnerXy(3, 2120) },
-  { id: "nosheen-afza", name: "Nosheen Afza", branch: "basheer", generation: 4, layout: xy(3, 2220) },
-  { id: "jamil", name: "Jamil", branch: "partner", generation: 4, layout: partnerXy(3, 2220) },
+  { id: "shaila-khan", name: "Shaila Khan", branch: "basheer", generation: 4 },
+  { id: "nudrat", name: "Nudrat", branch: "basheer", generation: 4 },
+  { id: "yousef", name: "Yousef", branch: "partner", generation: 4 },
+  { id: "imran-khalid", name: "Imran Khalid", branch: "basheer", generation: 4 },
+  { id: "samina", name: "Samina", branch: "partner", generation: 4 },
+  { id: "usman-khalid", name: "Usman Khalid", branch: "basheer", generation: 4 },
+  { id: "sumiera", name: "Sumiera", branch: "partner", generation: 4 },
+  { id: "nosheen-afza", name: "Nosheen Afza", branch: "basheer", generation: 4 },
+  { id: "jamil", name: "Jamil", branch: "partner", generation: 4 },
 
-  { id: "farina-azhar-khan", name: "Farina Azhar Khan", branch: "basheer", generation: 4, layout: xy(3, 2340) },
-  { id: "saad-azhar-khan", name: "Saad Azhar Khan", branch: "basheer", generation: 4, layout: xy(3, 2440) },
-  { id: "irum-fatima", name: "Irum Fatima", branch: "partner", generation: 4, layout: partnerXy(3, 2440) },
-  { id: "tehmina-azhar-khan", name: "Tehmina Azhar Khan", branch: "basheer", generation: 4, layout: xy(3, 2540) },
-  { id: "shahzad-hashmi", name: "Shahzad Hashmi", branch: "partner", generation: 4, layout: partnerXy(3, 2540) },
-  { id: "raziqa-azhar-khan", name: "Raziqa Azhar Khan", branch: "basheer", generation: 4, layout: xy(3, 2640) },
-  { id: "syed-said-shah", name: "Syed Said Shah", branch: "partner", generation: 4, layout: partnerXy(3, 2640) },
-  { id: "jawad-azhar-khan", name: "Jawad Azhar Khan", branch: "basheer", generation: 4, layout: xy(3, 2740) },
-  { id: "nazish-ijaz", name: "Nazish Ijaz", branch: "partner", generation: 4, layout: partnerXy(3, 2740) },
+  { id: "farina-azhar-khan", name: "Farina Azhar Khan", branch: "basheer", generation: 4 },
+  { id: "saad-azhar-khan", name: "Saad Azhar Khan", branch: "basheer", generation: 4 },
+  { id: "irum-fatima", name: "Irum Fatima", branch: "partner", generation: 4 },
+  { id: "tehmina-azhar-khan", name: "Tehmina Azhar Khan", branch: "basheer", generation: 4 },
+  { id: "shahzad-hashmi", name: "Shahzad Hashmi", branch: "partner", generation: 4 },
+  { id: "raziqa-azhar-khan", name: "Raziqa Azhar Khan", branch: "basheer", generation: 4 },
+  { id: "syed-said-shah", name: "Syed Said Shah", branch: "partner", generation: 4 },
+  { id: "jawad-azhar-khan", name: "Jawad Azhar Khan", branch: "basheer", generation: 4 },
+  { id: "nazish-ijaz", name: "Nazish Ijaz", branch: "partner", generation: 4 },
 
-  { id: "madiha-sohail", name: "Madiha Sohail Khan", branch: "basheer", generation: 4, layout: xy(3, 2860) },
-  { id: "fayaz", name: "Fayaz", branch: "partner", generation: 4, layout: partnerXy(3, 2860) },
-  { id: "fahad-sohail", name: "Fahad Sohail", branch: "basheer", generation: 4, layout: xy(3, 2960) },
-  { id: "sumbal-sohail", name: "Sumbal Sohail Khan", branch: "basheer", generation: 4, layout: xy(3, 3060) },
-  { id: "inaam", name: "Inaam", branch: "partner", generation: 4, layout: partnerXy(3, 3060) },
-  { id: "zohaib-sohail", name: "Zohaib Sohail Khan", branch: "basheer", generation: 4, layout: xy(3, 3160) },
-  { id: "rubina", name: "Rubina", branch: "partner", generation: 4, layout: partnerXy(3, 3160) },
-  { id: "uzair-sohail", name: "Uzair Sohail Khan", branch: "basheer", generation: 4, layout: xy(3, 3260) },
-  { id: "afza-arif", name: "Afza Arif", branch: "partner", generation: 4, layout: partnerXy(3, 3260) },
+  { id: "madiha-sohail", name: "Madiha Sohail Khan", branch: "basheer", generation: 4 },
+  { id: "fayaz", name: "Fayaz", branch: "partner", generation: 4 },
+  { id: "fahad-sohail", name: "Fahad Sohail", branch: "basheer", generation: 4 },
+  { id: "sumbal-sohail", name: "Sumbal Sohail Khan", branch: "basheer", generation: 4 },
+  { id: "inaam", name: "Inaam", branch: "partner", generation: 4 },
+  { id: "zohaib-sohail", name: "Zohaib Sohail Khan", branch: "basheer", generation: 4 },
+  { id: "rubina", name: "Rubina", branch: "partner", generation: 4 },
+  { id: "uzair-sohail", name: "Uzair Sohail Khan", branch: "basheer", generation: 4 },
+  { id: "afza-arif", name: "Afza Arif", branch: "partner", generation: 4 },
 
-  { id: "abdul-aziz", name: "Abdul Aziz", branch: "basheer", generation: 5, layout: xy(4, 1140) },
-  { id: "hafsa-vanees", name: "Hafsa Vanees", branch: "basheer", generation: 5, layout: xy(4, 1240) },
-  { id: "abdul-mueez", name: "Abdul Mueez", branch: "partner", generation: 5, layout: partnerXy(4, 1240) },
-  { id: "affan", name: "Affan", branch: "basheer", generation: 5, layout: xy(4, 1340) },
-  { id: "shahmir", name: "Shahmir", branch: "basheer", generation: 5, layout: xy(4, 1440) },
+  { id: "abdul-aziz", name: "Abdul Aziz", branch: "basheer", generation: 5 },
+  { id: "hafsa-vanees", name: "Hafsa Vanees", branch: "basheer", generation: 5 },
+  { id: "abdul-mueez", name: "Abdul Mueez", branch: "partner", generation: 5 },
+  { id: "affan", name: "Affan", branch: "basheer", generation: 5 },
+  { id: "shahmir", name: "Shahmir", branch: "basheer", generation: 5 },
 
-  { id: "mohammad-essa-farjad-khan", name: "Mohammad Essa Farjad Khan", branch: "basheer", generation: 5, layout: xy(4, 1540) },
-  { id: "mohammad-zakariyya-farjad-khan", name: "Mohammad Zakariyya Farjad Khan", branch: "basheer", generation: 5, layout: xy(4, 1640) },
+  { id: "mohammad-essa-farjad-khan", name: "Mohammad Essa Farjad Khan", branch: "basheer", generation: 5 },
+  { id: "mohammad-zakariyya-farjad-khan", name: "Mohammad Zakariyya Farjad Khan", branch: "basheer", generation: 5 },
 
-  { id: "aleeza-noor", name: "Aleeza Noor", branch: "basheer", generation: 5, layout: xy(4, 1760) },
-  { id: "jazim-hammad-khan", name: "Jazim Hammad Khan", branch: "basheer", generation: 5, layout: xy(4, 1860), isFocus: true },
-  { id: "basmah-athar", name: "Basmah Athar", branch: "partner", generation: 5, layout: partnerXy(4, 1860) },
-  { id: "azlan-hammad", name: "Azlan Hammad", branch: "basheer", generation: 5, layout: xy(4, 1960) },
+  { id: "aleeza-noor", name: "Aleeza Noor", branch: "basheer", generation: 5 },
+  { id: "jazim-hammad-khan", name: "Jazim Hammad Khan", branch: "basheer", generation: 5, isFocus: true },
+  { id: "basmah-athar", name: "Basmah Athar", branch: "partner", generation: 5 },
+  { id: "azlan-hammad", name: "Azlan Hammad", branch: "basheer", generation: 5 },
 
-  { id: "imaan-bhatti", name: "Imaan Bhatti", branch: "basheer", generation: 5, layout: xy(4, 2080) },
-  { id: "sameen-bhatti", name: "Sameen Bhatti", branch: "basheer", generation: 5, layout: xy(4, 2180) },
-  { id: "aiza-bhatti", name: "Aiza Bhatti", branch: "basheer", generation: 5, layout: xy(4, 2280) },
-  { id: "zayan-bhatti", name: "Zayan Bhatti", branch: "basheer", generation: 5, layout: xy(4, 2380) },
-  { id: "azaan", name: "Azaan", branch: "basheer", generation: 5, layout: xy(4, 2500) },
-  { id: "inaya", name: "Inaya", branch: "basheer", generation: 5, layout: xy(4, 2600) },
-  { id: "hannan", name: "Hannan", branch: "basheer", generation: 5, layout: xy(4, 2700) },
+  { id: "imaan-bhatti", name: "Imaan Bhatti", branch: "basheer", generation: 5 },
+  { id: "sameen-bhatti", name: "Sameen Bhatti", branch: "basheer", generation: 5 },
+  { id: "aiza-bhatti", name: "Aiza Bhatti", branch: "basheer", generation: 5 },
+  { id: "zayan-bhatti", name: "Zayan Bhatti", branch: "basheer", generation: 5 },
+  { id: "azaan", name: "Azaan", branch: "basheer", generation: 5 },
+  { id: "inaya", name: "Inaya", branch: "basheer", generation: 5 },
+  { id: "hannan", name: "Hannan", branch: "basheer", generation: 5 },
 
-  { id: "aavaiz-noor", name: "Aavaiz Noor", branch: "basheer", generation: 5, layout: xy(4, 2820) },
-  { id: "rijja-noor", name: "Rijja Noor", branch: "basheer", generation: 5, layout: xy(4, 2920) },
-  { id: "fatima-hashmi", name: "Fatima Hashmi", branch: "basheer", generation: 5, layout: xy(4, 3040) },
-  { id: "amjad-bilal-hashmi", name: "Amjad Bilal Hashmi", branch: "basheer", generation: 5, layout: xy(4, 3140) },
-  { id: "nafeesa-hashmi", name: "Nafeesa Hashmi", branch: "basheer", generation: 5, layout: xy(4, 3240) },
-  { id: "ghulam-fatima-hashmi", name: "Ghulam Fatima Hashmi", branch: "basheer", generation: 5, layout: xy(4, 3340) },
-  { id: "mohammad-saim", name: "Mohammad Saim", branch: "basheer", generation: 5, layout: xy(4, 3480) },
-  { id: "mohammad-abdul-rehman-shah", name: "Mohammad Abdul Rehman", branch: "basheer", generation: 5, layout: xy(4, 3580) },
-  { id: "ayesha-noor-jawad", name: "Ayesha Noor", branch: "basheer", generation: 5, layout: xy(4, 3720) },
-  { id: "maria-noor", name: "Maria Noor", branch: "basheer", generation: 5, layout: xy(4, 3820) },
-  { id: "romaisa", name: "Romaisa", branch: "basheer", generation: 5, layout: xy(4, 3920) },
-  { id: "zoha", name: "Zoha", branch: "basheer", generation: 5, layout: xy(4, 4020) },
-  { id: "subhan-madiha", name: "Subhan", branch: "basheer", generation: 5, layout: xy(4, 4160) },
-  { id: "fatima-madiha", name: "Fatima", branch: "basheer", generation: 5, layout: xy(4, 4260) },
-  { id: "khadija-sumbal", name: "Khadija", branch: "basheer", generation: 5, layout: xy(4, 4400) },
-  { id: "anabiya-afraima", name: "Anabiya Afraima", branch: "basheer", generation: 5, layout: xy(4, 4500) },
-  { id: "momin-khan", name: "Momin Khan", branch: "basheer", generation: 5, layout: xy(4, 4640) },
-  { id: "zarwa-khan", name: "Zarwa Khan", branch: "basheer", generation: 5, layout: xy(4, 4780) },
-  { id: "ashar-khan", name: "Ashar Khan", branch: "basheer", generation: 5, layout: xy(4, 4880) },
-  { id: "hamdan-khan", name: "Hamdan Khan", branch: "basheer", generation: 5, layout: xy(4, 4980) },
+  { id: "aavaiz-noor", name: "Aavaiz Noor", branch: "basheer", generation: 5 },
+  { id: "rijja-noor", name: "Rijja Noor", branch: "basheer", generation: 5 },
+  { id: "fatima-hashmi", name: "Fatima Hashmi", branch: "basheer", generation: 5 },
+  { id: "amjad-bilal-hashmi", name: "Amjad Bilal Hashmi", branch: "basheer", generation: 5 },
+  { id: "nafeesa-hashmi", name: "Nafeesa Hashmi", branch: "basheer", generation: 5 },
+  { id: "ghulam-fatima-hashmi", name: "Ghulam Fatima Hashmi", branch: "basheer", generation: 5 },
+  { id: "mohammad-saim", name: "Mohammad Saim", branch: "basheer", generation: 5 },
+  { id: "mohammad-abdul-rehman-shah", name: "Mohammad Abdul Rehman", branch: "basheer", generation: 5 },
+  { id: "ayesha-noor-jawad", name: "Ayesha Noor", branch: "basheer", generation: 5 },
+  { id: "maria-noor", name: "Maria Noor", branch: "basheer", generation: 5 },
+  { id: "romaisa", name: "Romaisa", branch: "basheer", generation: 5 },
+  { id: "zoha", name: "Zoha", branch: "basheer", generation: 5 },
+  { id: "subhan-madiha", name: "Subhan", branch: "basheer", generation: 5 },
+  { id: "fatima-madiha", name: "Fatima", branch: "basheer", generation: 5 },
+  { id: "khadija-sumbal", name: "Khadija", branch: "basheer", generation: 5 },
+  { id: "anabiya-afraima", name: "Anabiya Afraima", branch: "basheer", generation: 5 },
+  { id: "momin-khan", name: "Momin Khan", branch: "basheer", generation: 5 },
+  { id: "zarwa-khan", name: "Zarwa Khan", branch: "basheer", generation: 5 },
+  { id: "ashar-khan", name: "Ashar Khan", branch: "basheer", generation: 5 },
+  { id: "hamdan-khan", name: "Hamdan Khan", branch: "basheer", generation: 5 },
 ];
 
 const unions = [
@@ -447,7 +425,7 @@ const historicalRecords = {
     "history": [
       [
         "Family account",
-        "Father of Mohammad Sharif Khan, Razia Sultana, Mohammad Basheer Khan, Zakiya Sultana and Naseer Khan. His own parents, birthplace and migration date are not yet documented."
+        "Father of Mohammad Sharif Khan, Razia Sultana, Mohammad Bashir Khan, Zakiya Sultana and Naseer Khan. His own parents, birthplace and migration date are not yet documented."
       ],
       [
         "Research lead",
@@ -490,7 +468,7 @@ const historicalRecords = {
       ],
       [
         "Children's entries — partly uncertain",
-        "Page 2 records Nasira Zia (1941), a name possibly Amjed/Ahmed (6 May 1942), Tehsin (1944), and Asad/Assad Parvez (18 February 1946). The last name's identity is unverified; do not merge it with Azhar Iqbal Khan."
+        "Page 2 records Nasira Zia (1941), a name possibly Amjed/Ahmed (6 May 1942), Tehsin (1944), and Asad/Assad Parvez (1946). The last name's identity is unverified; do not merge it with Azhar Iqbal Khan."
       ]
     ]
   },
@@ -498,7 +476,8 @@ const historicalRecords = {
     "aliases": [
       "Mohammad Bashir Khan",
       "Mohamed Bashir Khan",
-      "Mohamed Basheer Khan"
+      "Mohamed Basheer Khan",
+      "Mohammad Basheer Khan"
     ],
     "history": [
       [
@@ -527,7 +506,7 @@ const historicalRecords = {
     "history": [
       [
         "Family account",
-        "Brother of Mohammad Basheer Khan and Zakiya Sultana."
+        "Brother of Mohammad Bashir Khan and Zakiya Sultana."
       ],
       [
         "Possible Gazette evidence",
@@ -535,7 +514,7 @@ const historicalRecords = {
       ],
       [
         "Possible Gazette evidence",
-        "13 Dec 1938 p. 156, M173: Mohamed Shariff Khan — clerk, Box 42, Nakuru. The shared Box 42 with the Basheer candidate is suggestive but may have been an institutional postal address."
+        "13 Dec 1938 p. 156, M173: Mohamed Shariff Khan — clerk, Box 42, Nakuru. The shared Box 42 with the Bashir candidate is suggestive but may have been an institutional postal address."
       ]
     ]
   },
@@ -575,7 +554,7 @@ const historicalRecords = {
     "history": [
       [
         "Historical source",
-        "Iqbal Begum's British Indian passport, p. 2, lists a child whose name appears Nasira Zia; 12 January 1941 is the tentative transcription."
+        "Iqbal Begum's British Indian passport, p. 2, lists a child whose name appears Nasira Zia; 1941 is the tentative transcription."
       ]
     ]
   },
@@ -584,7 +563,7 @@ const historicalRecords = {
     "history": [
       [
         "Historical source",
-        "Iqbal Begum's British Indian passport p. 2 lists the name Tehsin (spelling uncertain), apparently born 3 February 1944."
+        "Iqbal Begum's British Indian passport p. 2 lists the name Tehsin (spelling uncertain), apparently born 1944."
       ]
     ]
   },
@@ -596,7 +575,7 @@ const historicalRecords = {
       ],
       [
         "Unresolved identity",
-        "Iqbal Begum's passport contains a child's name apparently Asad/Assad Parvez, dated 18 February 1946. We have not established that this is Azhar; no alias or birth date has been assigned."
+        "Iqbal Begum's passport contains a child's name apparently Asad/Assad Parvez, dated 1946. We have not established that this is Azhar; no alias or birth date has been assigned."
       ]
     ]
   },
@@ -743,7 +722,7 @@ const historicalRecords = {
     "history": [
       [
         "Source",
-        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Khalid, apparently 25 February 1942."
+        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Khalid, apparently 1942."
       ]
     ]
   },
@@ -756,7 +735,7 @@ const historicalRecords = {
     "history": [
       [
         "Source",
-        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Jaffar, apparently 26 March 1943."
+        "Zakiya Sultana's British Indian passport p. 2 lists Mohamed Jaffar, apparently 1943."
       ]
     ]
   },
@@ -783,7 +762,7 @@ const historicalRecords = {
     "history": [
       [
         "Source",
-        "Zakiya Sultana's British Indian passport p. 2 lists Nahida Akhtar, apparently 25 May 1946."
+        "Zakiya Sultana's British Indian passport p. 2 lists Nahida Akhtar, apparently 1946."
       ]
     ]
   },
@@ -800,1111 +779,1224 @@ for (const person of peopleList) {
   if (historicalRecords[person.id]) Object.assign(person, historicalRecords[person.id]);
 }
 
-applyTopDownLayout(peopleList);
+// The family's moves, oldest first. "proof" says how sure we are of each one.
+const journey = [
+  { when: "1916", where: "Lahore", text: "Hakam Ali is born. He later marries Nathay Khan's daughter Zakiya.", proof: "Family account", ids: ["hakim-ali"] },
+  { when: "1918", where: "Kisumu, Kenya", text: "Zakiya Sultana is born by Lake Victoria. It is the earliest sign of the family in Africa found so far.", proof: "Passport", ids: ["zakiya-sultana"] },
+  { when: "1919", where: "Multan", text: "Iqbal Begum is born, the daughter of Abdul Ghani.", proof: "Passport", ids: ["iqbal-begum", "abdul-ghani"] },
+  { when: "1920", where: "Lahore to Kenya", text: "Muhammad Sadiq moves to Kenya with his young son Hakam Ali.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali"] },
+  { when: "1938", where: "Nakuru, Kenya", text: "Two clerks, Mohamed Basheer Khan and Mohamed Shariff Khan, are listed at the same postal box in the Kenya Gazette. Other railway staff used that box too, but they may be the brothers in this tree.", proof: "Possible match", ids: ["mohammad-basheer-khan", "mohammad-sharif-khan"] },
+  { when: "April 1940", where: "Lahore and Peshawar", text: "Zakiya and Iqbal are given passports for Kenya, 17 days apart.", proof: "Passport", ids: ["zakiya-sultana", "iqbal-begum"] },
+  { when: "18 May 1940", where: "Mombasa, Kenya", text: "Iqbal Begum's passport is stamped by the immigration office at the port.", proof: "Passport", ids: ["iqbal-begum"] },
+  { when: "May 1942", where: "Nakuru, Kenya", text: "Amjad Pervaiz Khan is born, the son of Mohammad Bashir Khan.", proof: "Passport", ids: ["amjad-pervaiz-khan", "mohammad-basheer-khan"] },
+  { when: "September 1946", where: "Mombasa to Bombay", text: "Iqbal Begum travels to India with four children, holding a permit to return to Kenya.", proof: "Passport", ids: ["iqbal-begum"] },
+  { when: "1947", where: "Kenya to Lahore", text: "Muhammad Sadiq retires, and Hakam Ali's family goes home with him to the old city.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali", "zakiya-sultana"] },
+  { when: "1983", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, is issued a Pakistani passport.", proof: "Passport", ids: ["amjad-pervaiz-khan"] },
+];
+
+/* ---------- Family links ---------- */
 
 const people = new Map(peopleList.map((person) => [person.id, person]));
-const linksEl = document.getElementById("links");
-const nodesEl = document.getElementById("nodes");
-const viewport = document.getElementById("viewport");
-const world = document.getElementById("world");
-const searchInput = document.getElementById("searchInput");
-const searchResults = document.getElementById("searchResults");
-const branchFilter = document.getElementById("branchFilter");
-const detailPanel = document.getElementById("detailPanel");
-const selectedPill = document.getElementById("selectedPill");
-const menuToggle = document.getElementById("menuToggle");
-const menuPanel = document.getElementById("menuPanel");
-
-let waterCanvas;
-let waterContext;
-
-const visiblePeople = peopleList.filter((person) => person.layout);
-const state = {
-  selectedId: null,
-  filter: "all",
-  zoom: 0.34,
-  panX: 0,
-  panY: 0,
-};
-let blockNodeClickUntil = 0;
-let renderLayouts = new Map();
-
-const parentUnions = new Map();
 const childUnions = new Map();
 const partnerUnions = new Map();
-
 for (const union of unions) {
-  for (const childId of union.children) {
-    const unionsForChild = childUnions.get(childId) || [];
-    unionsForChild.push(union);
-    childUnions.set(childId, unionsForChild);
-  }
+  for (const id of union.children) push(childUnions, id, union);
+  for (const id of union.partners) push(partnerUnions, id, union);
+}
 
-  for (const partnerId of union.partners) {
-    const unionsForPartner = partnerUnions.get(partnerId) || [];
-    unionsForPartner.push(union);
-    partnerUnions.set(partnerId, unionsForPartner);
+// Everyone descended from Nathay Khan. Others join the river by marriage.
+const descendants = new Set([ROOT_ID]);
+(function collect(id) {
+  for (const childId of getChildren(id)) {
+    if (descendants.has(childId)) continue;
+    descendants.add(childId);
+    collect(childId);
   }
+})(ROOT_ID);
 
-  if (union.children.length) {
-    for (const partnerId of union.partners) {
-      const unionsForParent = parentUnions.get(partnerId) || [];
-      unionsForParent.push(union);
-      parentUnions.set(partnerId, unionsForParent);
-    }
+const crossPartners = new Map();
+for (const union of unions) {
+  const [first, second] = union.partners;
+  if (second && descendants.has(first) && descendants.has(second)) {
+    crossPartners.set(first, second);
+    crossPartners.set(second, first);
   }
 }
 
-const directFocusSet = new Set([
-  ...getAncestors(FOCUS_ID),
-  ...getParents(FOCUS_ID),
-  ...getSiblings(FOCUS_ID),
-  ...getSpouses(FOCUS_ID).filter((item) => item.id).map((item) => item.id),
-  FOCUS_ID,
-]);
+/* ---------- Page state ---------- */
 
-const crossMarriageSet = new Set();
-for (const union of unions.filter((item) => item.cross)) {
-  for (const id of [...union.partners, ...union.children]) {
-    crossMarriageSet.add(id);
-  }
-}
+const $ = (id) => document.getElementById(id);
+const linksEl = $("links");
+const nodesEl = $("nodes");
+const viewport = $("viewport");
+const world = $("world");
+const searchInput = $("searchInput");
+const searchResults = $("searchResults");
+const detailPanel = $("detailPanel");
+const dock = $("dock");
+const generationsEl = $("generations");
+const branchNamesEl = $("branchNames");
+const journeyPanel = $("journeyPanel");
+const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-init();
+const CARD = { width: 208, height: 70, spouse: 42, spouseGap: 6 };
+const GAP = { x: 26, side: 34, row: 264, stack: 10 };
+const ZOOM = { min: 0.08, max: 1.5 };
+const MAIN_OPEN = [ROOT_ID, "mohammad-basheer-khan", "amjad-pervaiz-khan", "azhar-iqbal-khan", "hammad-amjad-khan"];
+const BRANCH_ROOTS = {
+  sharif: "mohammad-sharif-khan",
+  razia: "razia-sultana",
+  basheer: "mohammad-basheer-khan",
+  zakiya: "zakiya-sultana",
+  naseer: "naseer-khan",
+};
+const VIEWS = [
+  ["main", "Main line"],
+  ["sharif", "Sharif"],
+  ["razia", "Razia"],
+  ["basheer", "Bashir"],
+  ["zakiya", "Zakiya"],
+  ["naseer", "Naseer"],
+  ["all", "Everyone"],
+  ["direct", "Direct ancestors"],
+  ["connected", "Marriages within the family"],
+];
+
+const state = { view: "main", selectedId: null, path: null, open: new Set(MAIN_OPEN), included: null, zoom: 0.6, panX: 0, panY: 0 };
+let layout = new Map(); // id -> { x, y, height, anchor }
+let toggles = []; // { id, x, y, count, isOpen }
+let streams = []; // { from, to, x1, y1, x2, y2, kind }
+const nodeEls = new Map();
+
 
 function init() {
-  linksEl.setAttribute("viewBox", `0 0 ${WORLD.width} ${WORLD.height}`);
-  world.style.width = `${WORLD.width}px`;
-  world.style.height = `${WORLD.height}px`;
-  branchFilter.value = state.filter;
-
   renderStats();
-  renderLineage();
-  renderTree();
-  hideDetails();
-  bindEvents();
-  startWaterCanvas();
-
-  requestAnimationFrame(() => fitVisible());
+  renderDock();
+  bindControls();
+  bindGestures();
+  renderJourney();
+  startCurrents();
+  const linkedId = decodeURIComponent(location.hash.slice(1));
+  setView("main");
+  if (people.has(linkedId)) selectPerson(linkedId);
 }
 
-function bindEvents() {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuPanel.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  });
+function setView(view) {
+  state.view = view;
+  state.selectedId = null;
+  state.path = null;
+  state.included = null;
+  setLink(null);
+  const everyone = peopleList.map((person) => person.id);
 
-  document.getElementById("focusMeButton").addEventListener("click", () => {
-    branchFilter.value = "all";
-    state.filter = "all";
-    state.selectedId = null;
-    hideDetails();
-    renderLineage();
-    renderTree();
-    fitVisible();
-  });
+  if (view === "main") state.open = new Set(MAIN_OPEN);
+  else if (view === "all") state.open = new Set(everyone);
+  else if (view === "direct") {
+    state.included = new Set([FOCUS_ID, ...getAncestors(FOCUS_ID), ...getSiblings(FOCUS_ID), ...getSpouseIds(FOCUS_ID)]);
+    state.open = new Set(everyone);
+  } else if (view === "connected") {
+    state.included = new Set();
+    for (const id of crossPartners.keys()) {
+      for (const relative of [id, ...getAncestors(id), ...getChildren(id)]) state.included.add(relative);
+    }
+    state.open = new Set(everyone);
+  } else {
+    const root = BRANCH_ROOTS[view];
+    state.open = new Set([ROOT_ID, root, ...getDescendants(root)]);
+  }
 
-  document.getElementById("fitButton").addEventListener("click", () => {
-    branchFilter.value = "all";
-    state.filter = "all";
-    state.selectedId = null;
-    hideDetails();
-    renderLineage();
-    renderTree();
-    fitVisible();
-  });
+  hideDetails();
+  render();
+  const branchRoot = BRANCH_ROOTS[view];
+  frame(branchRoot ? [branchRoot, ...getSpouseIds(branchRoot), ...getDescendants(branchRoot)] : [...layout.keys()], branchRoot || ROOT_ID);
+}
 
-  document.getElementById("directButton").addEventListener("click", () => {
-    branchFilter.value = "direct";
-    state.filter = "direct";
-    renderTree();
-    fitVisible();
-  });
+const FOCUS_PARENT = "hammad-amjad-khan";
+const siblingOrder = arrangeSiblings();
 
-  document.getElementById("zoomOut").addEventListener("click", () => zoomBy(0.86));
-  document.getElementById("zoomIn").addEventListener("click", () => zoomBy(1.16));
-  document.getElementById("zoomReset").addEventListener("click", () => {
-    state.zoom = 0.58;
-    centerOn(state.selectedId || FOCUS_ID, state.zoom);
-  });
+/* ---------- Layout: children sit under their parents ---------- */
 
-  branchFilter.addEventListener("change", () => {
-    state.filter = branchFilter.value;
-    renderTree();
-    if (state.filter === "all") {
-      fitVisible();
-    } else if (state.filter === "direct") {
-      fitVisible();
-    } else {
-      fitVisible();
+function buildLayout() {
+  const shown = (id) => !state.included || state.included.has(id);
+  const placed = new Set();
+  layout = new Map();
+  toggles = [];
+  streams = [];
+
+  function makeUnit(id) {
+    placed.add(id);
+    const unit = { id, stacked: [], side: [], kin: [], kids: [], inLaws: [] };
+    let childCount = 0;
+    const childIds = [];
+
+    for (const union of partnerUnions.get(id) || []) {
+      for (const partnerId of union.partners) {
+        if (partnerId === id || placed.has(partnerId) || !shown(partnerId) || descendants.has(partnerId)) continue;
+        placed.add(partnerId);
+        const birth = (childUnions.get(partnerId) || [])[0];
+        const inLawIds = birth ? birth.partners.filter(shown) : [];
+        if (!inLawIds.length || !descendants.has(id)) {
+          unit.stacked.push(partnerId);
+          continue;
+        }
+        unit.side.push(partnerId);
+        inLawIds.forEach((inLawId) => placed.add(inLawId));
+        const siblings = birth.children.filter((childId) => childId !== partnerId && shown(childId));
+        const isOpen = state.open.has(inLawIds[0]) && siblings.length > 0;
+        if (isOpen) {
+          unit.kin.push(...siblings);
+          siblings.forEach((siblingId) => placed.add(siblingId));
+        }
+        unit.inLaws.push({ ids: inLawIds, partnerId, siblings, isOpen });
+      }
+      if (unionAnchor(union, shown) === id) {
+        const visible = union.children.filter(shown);
+        childCount += visible.length;
+        childIds.push(...visible);
+      }
+    }
+
+    unit.childCount = childCount;
+    unit.isOpen = state.open.has(id);
+    if (unit.isOpen) {
+      const order = siblingOrder.get(id) || childIds;
+      const kids = [...childIds].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(makeUnit);
+      unit.kids = people.get(id).generation === 4 ? kids : groupSingles(kids);
+    }
+    return unit;
+  }
+
+  // Children with no family of their own share a column, which keeps wide rows compact.
+  function groupSingles(kids) {
+    const isSingle = (kid) => !kid.stacked.length && !kid.side.length && !kid.childCount && !crossPartners.has(kid.id);
+    const singles = kids.filter(isSingle);
+    if (singles.length < 2) return kids;
+    const columns = [];
+    for (let index = 0; index < singles.length; index += 3) {
+      const [first, ...below] = singles.slice(index, index + 3);
+      first.below = below;
+      columns.push(first);
+    }
+    return [...kids.filter((kid) => !isSingle(kid)), ...columns];
+  }
+
+  const root = makeUnit(ROOT_ID);
+  measure(root);
+  position(root, 0, 0);
+
+  function measure(unit) {
+    const half = CARD.width / 2;
+    unit.left = -half;
+    unit.right = half;
+    if (unit.side.length) {
+      unit.left = -(CARD.width + GAP.side / 2);
+      unit.right = CARD.width + GAP.side / 2;
+    }
+    unit.right += unit.kin.length * (CARD.width + GAP.x);
+
+    const generation = people.get(unit.id).generation;
+    const bareLeaves = unit.kids.length > 2 && generation === 4;
+    const contour = [[unit.left, unit.right]];
+
+    if (bareLeaves) {
+      unit.columns = unit.kids.length > 3 ? 2 : 1;
+      const width = unit.columns * CARD.width + (unit.columns - 1) * GAP.x;
+      contour.push([-width / 2, width / 2]);
+      return contour;
+    }
+    if (!unit.kids.length) return contour;
+
+    const merged = [];
+    const offsets = [];
+    unit.kids.forEach((kid, index) => {
+      const kidContour = measure(kid);
+      let shift = 0;
+      if (index) {
+        shift = -Infinity;
+        kidContour.forEach(([left], depth) => {
+          if (merged[depth]) shift = Math.max(shift, merged[depth][1] + GAP.x + (depth ? 26 : 0) - left);
+        });
+      }
+      offsets.push(shift);
+      kidContour.forEach(([left, right], depth) => {
+        if (!merged[depth]) merged[depth] = [left + shift, right + shift];
+        else merged[depth][1] = Math.max(merged[depth][1], right + shift);
+      });
+    });
+    const middle = (offsets[0] + offsets[offsets.length - 1]) / 2;
+    unit.kids.forEach((kid, index) => (kid.dx = offsets[index] - middle));
+    merged.forEach(([left, right]) => contour.push([left - middle, right - middle]));
+    return contour;
+  }
+
+  function put(id, centreX, y, height = CARD.height) {
+    layout.set(id, { x: centreX - CARD.width / 2, y, height });
+  }
+
+  function stack(ids, centreX, y) {
+    ids.forEach((id, index) => put(id, centreX, y + CARD.height + CARD.spouseGap + index * (CARD.spouse + CARD.spouseGap), CARD.spouse));
+    return y + CARD.height + ids.length * (CARD.spouse + CARD.spouseGap);
+  }
+
+  function position(unit, centreX, y) {
+    const pairShift = unit.side.length ? (CARD.width + GAP.side) / 2 : 0;
+    const ownX = centreX - pairShift;
+    put(unit.id, ownX, y);
+    const bottom = stack(unit.stacked, ownX, y);
+
+    unit.side.forEach((partnerId) => {
+      put(partnerId, centreX + pairShift, y);
+      streams.push({ kind: "marriage", from: unit.id, to: partnerId, x1: ownX + CARD.width / 2, y1: y + CARD.height / 2, x2: centreX + pairShift - CARD.width / 2, y2: y + CARD.height / 2 });
+    });
+    unit.kin.forEach((id, index) => put(id, centreX + pairShift + (index + 1) * (CARD.width + GAP.x), y));
+
+    const sourceY = bottom + 16;
+    if (unit.childCount) toggles.push({ id: unit.id, x: centreX, y: sourceY, count: unit.childCount, isOpen: unit.isOpen });
+
+    if (unit.columns) {
+      const nextY = Array(unit.columns).fill(y + GAP.row);
+      unit.kids.forEach((kid, index) => {
+        const column = index % unit.columns;
+        const row = Math.floor(index / unit.columns);
+        const kidX = centreX + (column - (unit.columns - 1) / 2) * (CARD.width + GAP.x);
+        const kidY = nextY[column];
+        position(kid, kidX, kidY);
+        nextY[column] += CARD.height + kid.stacked.length * (CARD.spouse + CARD.spouseGap) + GAP.stack;
+        const fromY = row ? kidY - GAP.stack : sourceY + 12;
+        streams.push({ kind: "child", from: unit.id, to: kid.id, x1: row ? kidX : centreX, y1: fromY, x2: kidX, y2: kidY });
+      });
+      return;
+    }
+    unit.kids.forEach((kid) => {
+      const kidShift = kid.side.length ? (CARD.width + GAP.side) / 2 : 0;
+      const kidX = centreX + kid.dx;
+      position(kid, kidX, y + GAP.row);
+      streams.push({ kind: "child", from: unit.id, to: kid.id, x1: centreX, y1: sourceY + 12, x2: kidX - kidShift, y2: y + GAP.row });
+      (kid.below || []).forEach((single, index) => {
+        const singleY = y + GAP.row + (index + 1) * (CARD.height + GAP.stack);
+        put(single.id, kidX, singleY);
+        streams.push({ kind: "child", from: unit.id, to: single.id, x1: kidX, y1: singleY - GAP.stack, x2: kidX, y2: singleY });
+      });
+    });
+    if (unit.inLaws.length) lateUnits.push({ unit, y });
+  }
+}
+
+const lateUnits = [];
+
+// Parents of people who married in go on the row above, in the nearest free space.
+function placeInLaws() {
+  for (const { unit, y } of lateUnits.splice(0)) {
+    for (const group of unit.inLaws) {
+      const [mainId, ...others] = group.ids;
+      const target = layout.get(group.partnerId);
+      const rowY = y - GAP.row;
+      const taken = [...layout.values()].filter((box) => Math.abs(box.y - rowY) < CARD.height);
+      const wanted = target.x;
+      const step = 20;
+      let x = wanted;
+      for (let offset = 0; offset < 200; offset += 1) {
+        const options = [wanted + offset * step, wanted - offset * step];
+        const free = options.find((option) => taken.every((box) => Math.abs(box.x - option) >= CARD.width + 44));
+        if (free !== undefined) {
+          x = free;
+          break;
+        }
+      }
+      layout.set(mainId, { x, y: rowY, height: CARD.height });
+      others.forEach((id, index) =>
+        layout.set(id, { x, y: rowY + CARD.height + CARD.spouseGap + index * (CARD.spouse + CARD.spouseGap), height: CARD.spouse }),
+      );
+      const bottom = rowY + CARD.height + others.length * (CARD.spouse + CARD.spouseGap);
+      const centre = x + CARD.width / 2;
+      const hasToggle = group.siblings.length > 0;
+      if (hasToggle) toggles.push({ id: mainId, x: centre, y: bottom + 16, count: group.siblings.length + 1, isOpen: group.isOpen });
+      const startY = hasToggle ? bottom + 28 : bottom;
+      for (const childId of [group.partnerId, ...(group.isOpen ? group.siblings : [])]) {
+        const box = layout.get(childId);
+        streams.push({ kind: "child", from: mainId, to: childId, x1: centre, y1: startY, x2: box.x + CARD.width / 2, y2: box.y });
+      }
+    }
+  }
+}
+
+function addCrossMarriages() {
+  const done = new Set();
+  for (const [first, second] of crossPartners) {
+    if (done.has(second) || !layout.has(first) || !layout.has(second)) continue;
+    done.add(first);
+    const [a, b] = [layout.get(first), layout.get(second)].sort((one, two) => one.x - two.x);
+    streams.push({ kind: "cross", from: first, to: second, x1: a.x + CARD.width - 24, y1: a.y, x2: b.x + 24, y2: b.y });
+  }
+}
+
+// Siblings are arranged so that cousins who married sit as close together as possible.
+// Nathay Khan's own children always keep the order they have in the data.
+function arrangeSiblings() {
+  const order = new Map();
+  for (const id of descendants) {
+    const ids = (partnerUnions.get(id) || []).filter((union) => unionAnchor(union) === id).flatMap((union) => union.children);
+    if (ids.length) order.set(id, ids);
+  }
+  const pairs = [...crossPartners].filter(([first, second]) => first < second);
+  const cost = () => {
+    const position = new Map();
+    (function walk(id) {
+      const kids = order.get(id) || [];
+      const start = position.size;
+      kids.forEach(walk);
+      position.set(id, kids.length ? (start + position.size) / 2 : position.size);
+    })(ROOT_ID);
+    return pairs.reduce((sum, [first, second]) => {
+      const weight = first === FOCUS_PARENT || second === FOCUS_PARENT ? 4 : 1;
+      return sum + weight * Math.abs(position.get(first) - position.get(second));
+    }, 0);
+  };
+
+  let best = cost();
+  for (let round = 0, improved = true; improved && round < 6; round += 1) {
+    improved = false;
+    for (const [parentId, original] of order) {
+      if (parentId === ROOT_ID) continue;
+      for (const id of original) {
+        const current = order.get(parentId);
+        const others = current.filter((childId) => childId !== id);
+        let choice = current;
+        for (let slot = 0; slot <= others.length; slot += 1) {
+          const attempt = [...others.slice(0, slot), id, ...others.slice(slot)];
+          order.set(parentId, attempt);
+          const attemptCost = cost();
+          if (attemptCost < best - 0.001) {
+            best = attemptCost;
+            choice = attempt;
+            improved = true;
+          }
+        }
+        order.set(parentId, choice);
+      }
+    }
+  }
+  return order;
+}
+
+function unionAnchor(union, shown = () => true) {
+  const blood = union.partners.filter((id) => descendants.has(id) && shown(id));
+  if (blood.length < 2) return blood[0] || union.partners.find(shown);
+  const childLine = familyLineById[union.children[0]];
+  return blood.find((id) => familyLineById[id] === childLine) || blood[0];
+}
+
+// Nathay Khan down to this person, one ancestor per generation.
+function bloodLine(id) {
+  const line = [id];
+  let current = id;
+  while (childUnions.has(current)) {
+    current = unionAnchor(childUnions.get(current)[0]);
+    line.unshift(current);
+  }
+  return line;
+}
+
+/* ---------- Drawing ---------- */
+
+function render() {
+  const before = new Map([...layout].map(([id, box]) => [id, box]));
+  buildLayout();
+  placeInLaws();
+  addCrossMarriages();
+  renderStreams();
+  renderNodes(before);
+  renderToggles();
+  renderDockState();
+}
+
+function branchOf(id) {
+  const person = people.get(id);
+  if (person.branch !== "partner") return person.branch;
+  const partnerId = getSpouseIds(id).find((spouseId) => people.get(spouseId).branch !== "partner");
+  return partnerId ? people.get(partnerId).branch : "root";
+}
+
+function highlighted() {
+  if (state.path) return state.path;
+  if (!state.selectedId) return null;
+  const id = state.selectedId;
+  return new Set([id, ...getAncestors(id), ...getSpouseIds(id), ...getChildren(id)]);
+}
+
+function renderNodes(before) {
+  const lit = highlighted();
+  for (const [id, element] of nodeEls) {
+    if (layout.has(id)) continue;
+    element.remove();
+    nodeEls.delete(id);
+  }
+
+  for (const [id, box] of layout) {
+    const person = people.get(id);
+    let element = nodeEls.get(id);
+    if (!element) {
+      element = document.createElement("button");
+      element.type = "button";
+      element.dataset.id = id;
+      element.innerHTML = `<span class="node-name">${escapeHtml(person.name)}</span>${nodeNote(id)}`;
+      nodesEl.append(element);
+      nodeEls.set(id, element);
+      const parentId = childUnions.has(id) ? unionAnchor(childUnions.get(id)[0]) : null;
+      const start = before.get(parentId) || layout.get(parentId) || box;
+      element.style.transform = `translate(${start.x}px, ${start.y}px) scale(0.9)`;
+      element.style.opacity = "0";
+      element.offsetWidth; // start the glide from the parent
+    }
+    const isSpouse = box.height === CARD.spouse;
+    element.className = [
+      "person-node",
+      `branch-${branchOf(id)}`,
+      isSpouse ? "is-spouse" : "",
+      id === state.selectedId ? "is-selected" : "",
+      lit?.has(id) ? "is-lit" : "",
+      lit && !lit.has(id) ? "is-muted" : "",
+      id === FOCUS_ID ? "is-focus" : "",
+    ].join(" ");
+    element.style.height = `${box.height}px`;
+    element.style.transform = `translate(${box.x}px, ${box.y}px)`;
+    element.style.opacity = "";
+  }
+}
+
+function nodeNote(id) {
+  const person = people.get(id);
+  const crossId = crossPartners.get(id);
+  const years = lifeYears(person);
+  const parts = [];
+  if (crossId) parts.push(`married ${people.get(crossId).name}`);
+  else if (years) parts.push(years);
+  return parts.length ? `<span class="node-note">${escapeHtml(parts.join(" · "))}</span>` : "";
+}
+
+function lifeYears(person) {
+  const year = (value) => (String(value || "").match(/\d{4}/) || [])[0];
+  const born = year(person.born);
+  const died = year(person.died);
+  if (born && died) return `${born}–${died}`;
+  if (born) return `born ${born}`;
+  return died ? `died ${died}` : "";
+}
+
+function renderToggles() {
+  nodesEl.querySelectorAll(".toggle").forEach((element) => element.remove());
+  const lit = highlighted();
+  for (const toggle of toggles) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = `toggle branch-${branchOf(toggle.id)}${toggle.isOpen ? " is-open" : ""}${lit && !lit.has(toggle.id) ? " is-muted" : ""}`;
+    element.dataset.toggle = toggle.id;
+    element.style.left = `${toggle.x}px`;
+    element.style.top = `${toggle.y}px`;
+    element.setAttribute("aria-expanded", String(toggle.isOpen));
+    element.setAttribute("aria-label", `${toggle.isOpen ? "Hide" : "Show"} children of ${people.get(toggle.id).name}`);
+    element.textContent = toggle.isOpen ? "–" : `${toggle.count} ${toggle.count === 1 ? "child" : "children"}`;
+    nodesEl.append(element);
+  }
+}
+
+function renderStreams() {
+  const lit = highlighted();
+  const shapes = streams.map((stream) => {
+    const isLit = lit?.has(stream.from) && lit.has(stream.to);
+    const branch = stream.kind === "cross" ? "cross" : branchOf(stream.to);
+    const classes = `stream ${stream.kind} branch-${branch}${isLit ? " is-lit" : ""}${lit && !isLit ? " is-muted" : ""}`;
+    if (stream.kind === "marriage") return `<path class="${classes} thread" d="M ${stream.x1} ${stream.y1} L ${stream.x2} ${stream.y2}"/>`;
+    if (stream.kind === "cross") {
+      const lift = Math.min(150, 46 + Math.abs(stream.x2 - stream.x1) * 0.08);
+      return `<path class="${classes} thread" d="M ${stream.x1} ${stream.y1} C ${stream.x1 + 30} ${stream.y1 - lift}, ${stream.x2 - 30} ${stream.y2 - lift}, ${stream.x2} ${stream.y2}"/>`;
+    }
+    const current = isLit ? `<path class="current" d="${centreLine(stream)}"/>` : "";
+    return `<path class="${classes}" d="${ribbon(stream)}"/>${current}`;
+  });
+  linksEl.innerHTML = shapes.join("");
+  linksEl.classList.remove("is-fresh");
+  linksEl.getBoundingClientRect();
+  linksEl.classList.add("is-fresh");
+}
+
+function centreLine({ x1, y1, x2, y2 }) {
+  const middle = (y1 + y2) / 2;
+  return `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}`;
+}
+
+// A stream that starts wide at the parents and narrows towards the child.
+function ribbon({ x1, y1, x2, y2 }) {
+  const wide = 8;
+  const thin = 2.4;
+  const middle = (y1 + y2) / 2;
+  const lean = Math.sign(x2 - x1) * 5;
+  return `M ${x1 - wide} ${y1} C ${x1 - wide} ${middle + lean}, ${x2 - thin} ${middle + lean}, ${x2 - thin} ${y2} L ${x2 + thin} ${y2} C ${x2 + thin} ${middle - lean}, ${x1 + wide} ${middle - lean}, ${x1 + wide} ${y1} Z`;
+}
+
+/* ---------- Moving around ---------- */
+
+function applyTransform(glide = false) {
+  world.classList.toggle("is-gliding", glide);
+  world.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+  renderGenerations(glide);
+  renderBranchNames(glide);
+}
+
+// When cards are too small to read, name the branches instead.
+function renderBranchNames(glide) {
+  if (!branchNamesEl.children.length) {
+    branchNamesEl.innerHTML = Object.entries(BRANCH_ROOTS).map(([branch, id]) => `<li class="branch-${branch}" data-root="${id}">${escapeHtml(people.get(id).name)}</li>`).join("");
+  }
+  branchNamesEl.classList.toggle("is-shown", state.zoom < 0.34 && state.view === "all" && !highlighted());
+  for (const item of branchNamesEl.children) {
+    const box = layout.get(item.dataset.root);
+    item.hidden = !box;
+    if (!box) continue;
+    item.classList.toggle("is-gliding", glide);
+    item.style.transform = `translate(${state.panX + (box.x + CARD.width / 2) * state.zoom}px, ${state.panY + (box.y + box.height / 2) * state.zoom}px) translate(-50%, -50%)`;
+  }
+}
+
+function renderGenerations(glide) {
+  if (!generationsEl.children.length) {
+    const words = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"];
+    const count = Math.max(...peopleList.map((person) => person.generation));
+    generationsEl.innerHTML = words.slice(0, count).map((word) => `<li>${word} generation</li>`).join("");
+  }
+  const last = Math.max(...[...layout.keys()].map((id) => people.get(id).generation));
+  [...generationsEl.children].forEach((item, index) => {
+    item.hidden = index >= last || GAP.row * state.zoom < 70;
+    item.classList.toggle("is-gliding", glide);
+    item.style.transform = `translateY(${state.panY + index * GAP.row * state.zoom - 30}px)`;
+  });
+}
+
+function safeArea() {
+  const phone = window.innerWidth <= 760;
+  const area = { left: 24, right: window.innerWidth - 24, top: phone ? 136 : 112, bottom: window.innerHeight - 92 };
+  if (detailPanel.classList.contains("is-open")) {
+    if (phone) area.bottom = window.innerHeight * 0.46;
+    else area.right = window.innerWidth - 420;
+  }
+  return area;
+}
+
+function frame(ids, anchorId, smallest) {
+  const boxes = ids.map((id) => layout.get(id)).filter(Boolean);
+  if (!boxes.length) return;
+  const left = Math.min(...boxes.map((box) => box.x));
+  const right = Math.max(...boxes.map((box) => box.x + CARD.width));
+  const top = Math.min(...boxes.map((box) => box.y));
+  const bottom = Math.max(...boxes.map((box) => box.y + box.height));
+  const area = safeArea();
+  const fit = Math.min((area.right - area.left) / (right - left), (area.bottom - area.top) / (bottom - top), 1);
+  const readable = window.innerWidth <= 760 ? 0.66 : 0.68;
+  const wantsOverview = state.view === "all";
+
+  state.zoom = clamp(Math.max(fit, smallest ?? (wantsOverview ? (window.innerWidth <= 760 ? 0.3 : 0) : readable)), ZOOM.min, ZOOM.max);
+  const fits = fit >= state.zoom - 0.001;
+  const anchor = layout.get(anchorId);
+  const focusX = fits || !anchor ? (left + right) / 2 : anchor.x + CARD.width / 2;
+  state.panX = (area.left + area.right) / 2 - focusX * state.zoom;
+  state.panY = fits ? (area.top + area.bottom) / 2 - ((top + bottom) / 2) * state.zoom : area.top - top * state.zoom;
+  applyTransform(true);
+}
+
+function centreOn(id, zoom) {
+  const box = layout.get(id);
+  if (!box) return;
+  const area = safeArea();
+  state.zoom = clamp(zoom, ZOOM.min, ZOOM.max);
+  state.panX = (area.left + area.right) / 2 - (box.x + CARD.width / 2) * state.zoom;
+  state.panY = (area.top + area.bottom) / 2 - (box.y + box.height / 2) * state.zoom;
+  applyTransform(true);
+}
+
+function zoomAt(x, y, factor, glide = false) {
+  const zoom = clamp(state.zoom * factor, ZOOM.min, ZOOM.max);
+  state.panX = x - ((x - state.panX) / state.zoom) * zoom;
+  state.panY = y - ((y - state.panY) / state.zoom) * zoom;
+  state.zoom = zoom;
+  applyTransform(glide);
+}
+
+function toggleBranch(id) {
+  const old = layout.get(id);
+  if (state.open.has(id)) state.open.delete(id);
+  else state.open.add(id);
+  render();
+  const now = layout.get(id);
+  // Keep the card you tapped still while the rest flows around it.
+  state.panX += (old.x - now.x) * state.zoom;
+  state.panY += (old.y - now.y) * state.zoom;
+  applyTransform(true);
+}
+
+function showEveryoneIfHidden(ids) {
+  if (!state.included || ids.every((id) => state.included.has(id))) return;
+  state.included = null;
+  state.view = "main";
+  state.open = new Set(MAIN_OPEN);
+}
+
+function selectPerson(id) {
+  closeJourney();
+  showEveryoneIfHidden([id]);
+  reveal(id);
+  state.selectedId = id;
+  state.path = null;
+  render();
+  renderDetails(id);
+  centreOn(id, Math.max(state.zoom, 0.72));
+  setLink(id);
+}
+
+/* ---------- Links to one person ---------- */
+
+function setLink(id) {
+  const link = id ? `#${id}` : location.pathname + location.search;
+  if ((location.hash.slice(1) || null) !== id) history.pushState(null, "", link);
+}
+
+function openFromLink() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (people.has(id)) selectPerson(id);
+  else if (state.selectedId || state.path) clearSelection();
+}
+
+async function copyLink(button) {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    button.textContent = "Link copied";
+  } catch {
+    button.textContent = "Copy the address from your browser";
+  }
+}
+
+/* ---------- How two people are related ---------- */
+
+// Every ancestor of a person with the steps back to them, closest route first.
+function routesUp(id) {
+  const routes = new Map([[id, [id]]]);
+  const queue = [id];
+  while (queue.length) {
+    const current = queue.shift();
+    for (const parentId of getParents(current)) {
+      if (routes.has(parentId)) continue;
+      routes.set(parentId, [...routes.get(current), parentId]);
+      queue.push(parentId);
+    }
+  }
+  return routes;
+}
+
+function bloodRelation(fromId, toId) {
+  const from = routesUp(fromId);
+  const to = routesUp(toId);
+  let best = null;
+  for (const [sharedId, up] of from) {
+    const down = to.get(sharedId);
+    if (!down) continue;
+    const length = up.length + down.length;
+    if (!best || length < best.length) best = { length, up, down };
+  }
+  if (!best) return null;
+  return { word: kinWord(best.up.length - 1, best.down.length - 1), route: [...best.up, ...best.down.slice(0, -1).reverse()] };
+}
+
+function kinWord(up, down) {
+  const greats = (count) => "great-".repeat(Math.max(0, count));
+  if (!up && !down) return "the same person";
+  if (!down) return up === 1 ? "parent" : `${greats(up - 2)}grandparent`;
+  if (!up) return down === 1 ? "child" : `${greats(down - 2)}grandchild`;
+  if (up === 1 && down === 1) return "brother or sister";
+  if (down === 1) return `${greats(up - 2)}aunt or ${greats(up - 2)}uncle`;
+  if (up === 1) return `${greats(down - 2)}niece or ${greats(down - 2)}nephew`;
+  const degree = ["", "first", "second", "third", "fourth", "fifth"][Math.min(up, down) - 1];
+  const removed = Math.abs(up - down);
+  return `${degree} cousin${removed ? `, ${["", "once", "twice", "three times", "four times"][removed]} removed` : ""}`;
+}
+
+function describeRelation(fromId, toId) {
+  const from = people.get(fromId).name;
+  const to = people.get(toId).name;
+  const blood = bloodRelation(fromId, toId);
+  if (getSpouseIds(fromId).includes(toId)) {
+    const also = blood ? ` They are also ${blood.word.replace("cousin", "cousins")}.` : "";
+    return { text: `${to} and ${from} are married.${also}`, route: blood ? blood.route : [fromId, toId] };
+  }
+  if (blood) return { text: `${to} is ${from}'s ${blood.word}.`, route: blood.route };
+
+  const options = [];
+  for (const spouseId of getSpouseIds(toId)) {
+    const link = bloodRelation(fromId, spouseId);
+    if (link) options.push({ text: `${to} is married to ${people.get(spouseId).name}, who is ${from}'s ${link.word}.`, route: [...link.route, toId] });
+  }
+  for (const spouseId of getSpouseIds(fromId)) {
+    const link = bloodRelation(spouseId, toId);
+    if (link) options.push({ text: `${to} is the ${link.word} of ${from}'s spouse, ${people.get(spouseId).name}.`, route: [fromId, ...link.route] });
+  }
+  if (options.length) return options.sort((a, b) => a.route.length - b.route.length)[0];
+  return { text: `${from} and ${to} are connected through marriage.`, route: shortestRoute(fromId, toId) };
+}
+
+function shortestRoute(fromId, toId) {
+  const routes = new Map([[fromId, [fromId]]]);
+  const queue = [fromId];
+  while (queue.length) {
+    const current = queue.shift();
+    if (current === toId) return routes.get(current);
+    for (const nextId of [...getParents(current), ...getSpouseIds(current), ...getChildren(current)]) {
+      if (routes.has(nextId)) continue;
+      routes.set(nextId, [...routes.get(current), nextId]);
+      queue.push(nextId);
+    }
+  }
+  return [fromId, toId];
+}
+
+function showRelation(fromId, toId) {
+  const relation = describeRelation(fromId, toId);
+  const { route } = relation;
+  showEveryoneIfHidden(route);
+  route.forEach(reveal);
+  state.selectedId = null;
+  state.path = new Set(route);
+  // Streams leave from the parent on the tree's own side, so light that parent too.
+  route.forEach((id, index) => {
+    for (const nearId of [route[index - 1], route[index + 1]]) {
+      const birth = (childUnions.get(id) || [])[0];
+      if (birth?.partners.includes(nearId)) state.path.add(unionAnchor(birth));
     }
   });
+
+  detailPanel.className = "detail-panel is-open branch-root";
+  detailPanel.innerHTML = `
+    <div class="detail-head relation-head">
+      <h2>${escapeHtml(relation.text)}</h2>
+      ${closeButton}
+    </div>
+    <section><h3>How they connect</h3><ol class="descent">${route.map((id, index) => `<li class="branch-${branchOf(id)}">${personButton(id)}${index ? `<small>${stepWord(route[index - 1], id)}</small>` : ""}</li>`).join("")}</ol></section>
+    ${relationForm(fromId, "Compare with someone else")}
+  `;
+  detailPanel.scrollTop = 0;
+  setLink(null);
+  render();
+  frame([...state.path], route[Math.floor(route.length / 2)], 0.2);
+}
+
+function stepWord(previousId, id) {
+  const name = people.get(previousId).name;
+  if (getParents(previousId).includes(id)) return `parent of ${escapeHtml(name)}`;
+  if (getChildren(previousId).includes(id)) return `child of ${escapeHtml(name)}`;
+  return `married to ${escapeHtml(name)}`;
+}
+
+function relationForm(fromId, label) {
+  return `<section class="relate" data-from="${fromId}"><label for="relateInput">${escapeHtml(label)}</label><input id="relateInput" type="search" autocomplete="off" placeholder="Type a name" /><div class="relate-results"></div></section>`;
+}
+
+/* ---------- Our journey ---------- */
+
+function renderJourney() {
+  $("journeyList").innerHTML = journey
+    .map((stop, index) => {
+      const bend = index % 2 ? "M 74 0 C 74 45, 26 55, 26 100" : "M 26 0 C 26 45, 74 55, 74 100";
+      return `
+        <li>
+          <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${bend}"/><path class="current" d="${bend}"/></svg>
+          <div class="stop">
+            <p class="when">${escapeHtml(stop.when)}</p>
+            <h3>${escapeHtml(stop.where)}</h3>
+            <p>${escapeHtml(stop.text)}</p>
+            <p class="proof${stop.proof === "Possible match" ? " is-unsure" : ""}">${escapeHtml(stop.proof)}</p>
+            <div class="people-row">${stop.ids.map(personButton).join("")}</div>
+          </div>
+        </li>`;
+    })
+    .join("");
+}
+
+function openJourney() {
+  journeyPanel.classList.add("is-open");
+  journeyPanel.scrollTop = 0;
+  $("journeyClose").focus();
+}
+
+function closeJourney() {
+  journeyPanel.classList.remove("is-open");
+}
+
+function reveal(id) {
+  const spouseInTree = getSpouseIds(id).find((spouseId) => descendants.has(spouseId));
+  if (descendants.has(id)) bloodLine(id).slice(0, -1).forEach((ancestorId) => state.open.add(ancestorId));
+  else if (spouseInTree) reveal(spouseInTree);
+  else {
+    // Relatives of someone who married in.
+    const birth = (childUnions.get(id) || [])[0];
+    if (birth) state.open.add(birth.partners[0]);
+    const linkId = (birth ? birth.children : getChildren(id)).find((childId) => getSpouseIds(childId).some((spouseId) => descendants.has(spouseId)));
+    if (linkId) reveal(linkId);
+  }
+}
+
+function clearSelection() {
+  state.selectedId = null;
+  state.path = null;
+  hideDetails();
+  render();
+  setLink(null);
+}
+
+function bindControls() {
+  $("journeyButton").addEventListener("click", openJourney);
+  $("journeyClose").addEventListener("click", () => {
+    closeJourney();
+    $("journeyButton").focus();
+  });
+  journeyPanel.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-select-id]");
+    if (link) selectPerson(link.dataset.selectId);
+  });
+  window.addEventListener("popstate", openFromLink);
+  dock.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-view]");
+    if (chip) setView(chip.dataset.view);
+  });
+  $("homeButton").addEventListener("click", () => setView("main"));
+  $("zoomOut").addEventListener("click", () => zoomAt(window.innerWidth / 2, window.innerHeight / 2, 0.78, true));
+  $("zoomIn").addEventListener("click", () => zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1.28, true));
+  $("zoomFit").addEventListener("click", () => frame([...layout.keys()], state.selectedId || ROOT_ID));
 
   searchInput.addEventListener("input", renderSearch);
+  searchInput.addEventListener("focus", renderSearch);
   searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      searchInput.value = "";
-      searchResults.classList.remove("is-open");
+    if (event.key === "Escape") closeSearch();
+    if (event.key === "Enter") searchResults.querySelector("button")?.click();
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      searchResults.querySelector("button")?.focus();
     }
   });
+  searchResults.addEventListener("click", (event) => {
+    const result = event.target.closest("[data-select-id]");
+    if (!result) return;
+    closeSearch();
+    searchInput.value = "";
+    selectPerson(result.dataset.selectId);
+  });
 
-  const activePointers = new Map();
+  detailPanel.addEventListener("click", (event) => {
+    if (event.target.closest(".detail-close")) clearSelection();
+    const copy = event.target.closest(".copy-link");
+    if (copy) copyLink(copy);
+    const relative = event.target.closest("[data-relate-id]");
+    if (relative) {
+      showRelation(relative.closest(".relate").dataset.from, relative.dataset.relateId);
+      return;
+    }
+    const link = event.target.closest("[data-select-id]");
+    if (link) selectPerson(link.dataset.selectId);
+  });
+  detailPanel.addEventListener("input", (event) => {
+    const form = event.target.closest(".relate");
+    if (!form) return;
+    const found = findPeople(event.target.value).filter((person) => person.id !== form.dataset.from).slice(0, 5);
+    form.querySelector(".relate-results").innerHTML = found.map((person) => resultButton(person, "relate-id")).join("");
+    form.scrollIntoView({ block: "nearest" });
+  });
+  detailPanel.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.id === "relateInput") detailPanel.querySelector("[data-relate-id]")?.click();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || document.activeElement === searchInput) return;
+    if (journeyPanel.classList.contains("is-open")) closeJourney();
+    else if (state.selectedId || state.path) clearSelection();
+  });
+  window.addEventListener("resize", () => (state.selectedId ? centreOn(state.selectedId, state.zoom) : frame([...layout.keys()], BRANCH_ROOTS[state.view] || ROOT_ID)));
+}
+
+function bindGestures() {
+  const pointers = new Map();
   let gesture = null;
-  let tapCandidateId = null;
-  let movedDuringGesture = false;
+  let tapTarget = null;
+  let moved = false;
+
+  const activate = (target) => {
+    if (target?.dataset.toggle) toggleBranch(target.dataset.toggle);
+    else if (target?.dataset.id) selectPerson(target.dataset.id);
+  };
+
+  // Keyboard activation. Taps are handled below so that dragging never opens a card.
+  nodesEl.addEventListener("click", (event) => {
+    if (event.detail === 0) activate(event.target.closest("button"));
+  });
+
+  const begin = () => {
+    const points = [...pointers.values()];
+    if (points.length >= 2) {
+      const [a, b] = points;
+      gesture = { distance: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    } else gesture = points.length ? { ...points[0] } : null;
+  };
 
   viewport.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    if (!activePointers.size) {
-      tapCandidateId = event.target.closest(".person-node")?.dataset.id || null;
-      movedDuringGesture = false;
-    } else {
-      tapCandidateId = null;
-      movedDuringGesture = true;
-    }
-
-    activePointers.set(event.pointerId, pointFromEvent(event));
-    viewport.classList.add("is-dragging");
-    try {
-      viewport.setPointerCapture(event.pointerId);
-    } catch {
-      // Synthetic tests and some interrupted touch gestures may not allow capture.
-    }
-    startGesture();
+    if (event.button > 0) return;
+    closeSearch();
+    searchInput.blur();
+    if (!pointers.size) {
+      tapTarget = event.target.closest("button");
+      moved = false;
+    } else moved = true;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY });
+    viewport.setPointerCapture?.(event.pointerId);
+    begin();
   });
 
   viewport.addEventListener("pointermove", (event) => {
-    if (!activePointers.has(event.pointerId)) return;
-    event.preventDefault();
-    activePointers.set(event.pointerId, pointFromEvent(event));
-
-    if (activePointers.size >= 2 && gesture?.mode === "pinch") {
-      const [first, second] = getPointerPair();
-      const mid = midpoint(first, second);
-      const distanceNow = Math.max(12, distanceBetween(first, second));
-      state.zoom = clamp(gesture.zoom * (distanceNow / gesture.distance), MIN_ZOOM, 1.35);
-      state.panX = mid.x - gesture.worldMid.x * state.zoom;
-      state.panY = mid.y - gesture.worldMid.y * state.zoom;
-      movedDuringGesture = true;
-      blockNodeClickUntil = Date.now() + 350;
-      applyTransform();
+    const point = pointers.get(event.pointerId);
+    if (!point) return;
+    point.x = event.clientX;
+    point.y = event.clientY;
+    if (!moved && Math.hypot(point.x - point.startX, point.y - point.startY) < 6) return;
+    if (!moved) {
+      moved = true;
+      begin();
+      viewport.classList.add("is-dragging");
+    }
+    const points = [...pointers.values()];
+    if (points.length >= 2) {
+      const [a, b] = points;
+      const distance = Math.max(12, Math.hypot(a.x - b.x, a.y - b.y));
+      const x = (a.x + b.x) / 2;
+      const y = (a.y + b.y) / 2;
+      state.panX += x - gesture.x;
+      state.panY += y - gesture.y;
+      zoomAt(x, y, distance / gesture.distance);
+      gesture = { distance, x, y };
       return;
     }
-
-    if (activePointers.size === 1 && gesture?.mode === "drag") {
-      const point = [...activePointers.values()][0];
-      const dx = point.x - gesture.start.x;
-      const dy = point.y - gesture.start.y;
-      if (Math.hypot(dx, dy) > 6) {
-        movedDuringGesture = true;
-        blockNodeClickUntil = Date.now() + 350;
-      }
-      state.panX = gesture.panX + dx;
-      state.panY = gesture.panY + dy;
-      applyTransform();
-    }
+    state.panX += point.x - gesture.x;
+    state.panY += point.y - gesture.y;
+    gesture = { x: point.x, y: point.y };
+    applyTransform();
   });
 
-  viewport.addEventListener("pointerup", endPointer);
-  viewport.addEventListener("pointercancel", endPointer);
-
+  const end = (event) => {
+    if (!pointers.delete(event.pointerId)) return;
+    if (!pointers.size) {
+      viewport.classList.remove("is-dragging");
+      if (!moved && event.type === "pointerup") activate(tapTarget);
+      tapTarget = null;
+    }
+    begin();
+  };
+  viewport.addEventListener("pointerup", end);
+  viewport.addEventListener("pointercancel", end);
+  viewport.addEventListener("scroll", () => viewport.scrollTo(0, 0));
   viewport.addEventListener(
     "wheel",
     (event) => {
       event.preventDefault();
-      const rect = viewport.getBoundingClientRect();
-      const worldX = (event.clientX - rect.left - state.panX) / state.zoom;
-      const worldY = (event.clientY - rect.top - state.panY) / state.zoom;
-      const factor = event.deltaY < 0 ? 1.08 : 0.92;
-      state.zoom = clamp(state.zoom * factor, MIN_ZOOM, 1.35);
-      state.panX = event.clientX - rect.left - worldX * state.zoom;
-      state.panY = event.clientY - rect.top - worldY * state.zoom;
-      applyTransform();
+      zoomAt(event.clientX, event.clientY, Math.exp(-clamp(event.deltaY, -120, 120) * 0.0014));
     },
     { passive: false },
   );
-
-  window.addEventListener("resize", () => {
-    renderTree();
-    fitVisible();
-    resizeWaterCanvas();
-  });
-
-  function startGesture() {
-    if (activePointers.size >= 2) {
-      const [first, second] = getPointerPair();
-      const mid = midpoint(first, second);
-      const rect = viewport.getBoundingClientRect();
-      gesture = {
-        mode: "pinch",
-        distance: Math.max(12, distanceBetween(first, second)),
-        zoom: state.zoom,
-        worldMid: {
-          x: (mid.x - rect.left - state.panX) / state.zoom,
-          y: (mid.y - rect.top - state.panY) / state.zoom,
-        },
-      };
-      blockNodeClickUntil = Date.now() + 350;
-      return;
-    }
-
-    const point = [...activePointers.values()][0];
-    gesture = {
-      mode: "drag",
-      start: point,
-      panX: state.panX,
-      panY: state.panY,
-    };
-  }
-
-  function endPointer(event) {
-    const shouldTap = activePointers.size === 1 && activePointers.has(event.pointerId) && !movedDuringGesture && tapCandidateId;
-    activePointers.delete(event.pointerId);
-    try {
-      viewport.releasePointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture may already be gone after a system-level gesture cancel.
-    }
-
-    if (!activePointers.size) {
-      gesture = null;
-      viewport.classList.remove("is-dragging");
-      if (shouldTap) {
-        blockNodeClickUntil = Date.now() + 350;
-        selectPerson(tapCandidateId, true);
-      }
-      tapCandidateId = null;
-      return;
-    }
-
-    startGesture();
-  }
-
-  function pointFromEvent(event) {
-    return { x: event.clientX, y: event.clientY };
-  }
-
-  function getPointerPair() {
-    return [...activePointers.values()].slice(0, 2);
-  }
-
-  function midpoint(first, second) {
-    return {
-      x: (first.x + second.x) / 2,
-      y: (first.y + second.y) / 2,
-    };
-  }
-
-  function distanceBetween(first, second) {
-    return Math.hypot(first.x - second.x, first.y - second.y);
-  }
 }
 
-function renderTree() {
-  updateRenderLayout();
-  renderLinks();
-  renderNodes();
-  updateSelectedPill();
-}
-
-function updateRenderLayout() {
-  const active = visiblePeople.filter((person) => passesFilter(person.id));
-  renderLayouts = new Map();
-
-  if (!active.length) {
-    syncWorldSize(WORLD.width, WORLD.height);
-    return;
-  }
-
-  const rows = new Map();
-  for (const person of active) {
-    const row = person.layout.seedGeneration ?? Math.max(0, person.generation - 1);
-    const rowItems = rows.get(row) || [];
-    rowItems.push(person);
-    rows.set(row, rowItems);
-  }
-
-  const slot = NODE.width + COMPACT_LAYOUT.slotGap;
-  const orderById = new Map();
-  const rowPlans = [];
-  const sortedRows = [...rows.keys()].sort((a, b) => a - b);
-
-  for (const row of sortedRows) {
-    const items = rows.get(row).sort((a, b) => {
-      const memo = new Map();
-      return (
-        rowSortKey(a, row, orderById, memo) - rowSortKey(b, row, orderById, memo) ||
-        a.layout.x - b.layout.x ||
-        (a.layout.partnerLane || 0) - (b.layout.partnerLane || 0) ||
-        a.name.localeCompare(b.name)
-      );
-    });
-    const width = Math.max(NODE.width, (items.length - 1) * slot + NODE.width);
-    rowPlans.push({ items, width });
-    items.forEach((person, index) => orderById.set(person.id, index));
-  }
-
-  const widest = Math.max(...rowPlans.map((row) => row.width), NODE.width);
-  const width = Math.ceil(widest + COMPACT_LAYOUT.sideMargin * 2);
-  let y = COMPACT_LAYOUT.top;
-
-  for (const plan of rowPlans) {
-    const startX = (width - plan.width) / 2;
-    plan.items.forEach((person, index) => {
-      renderLayouts.set(person.id, {
-        x: Math.round(startX + index * slot),
-        y: Math.round(y),
-      });
-    });
-    y += COMPACT_LAYOUT.rowGap;
-  }
-
-  syncWorldSize(width, Math.ceil(y - COMPACT_LAYOUT.rowGap + NODE.height + COMPACT_LAYOUT.bottom));
-}
-
-function rowSortKey(person, row, orderById, memo, visiting = new Set()) {
-  if (memo.has(person.id)) return memo.get(person.id);
-  if (visiting.has(person.id)) return person.layout.x;
-  visiting.add(person.id);
-
-  let key = null;
-
-  for (const union of partnerUnions.get(person.id) || []) {
-    if (!union.children.length) continue;
-    const anchorId = getUnionAnchorParent(union);
-    if (!anchorId || anchorId === person.id) continue;
-    const anchor = people.get(anchorId);
-    if (!anchor?.layout) continue;
-    const anchorRow = anchor.layout.seedGeneration ?? Math.max(0, anchor.generation - 1);
-    if (anchorRow !== row) continue;
-    const anchorKey = rowSortKey(anchor, row, orderById, memo, visiting);
-    key = anchorKey + 0.35 + (person.layout.partnerLane || 1) * 0.08;
-    break;
-  }
-
-  const birthUnion = (childUnions.get(person.id) || [])[0];
-  if (key === null && birthUnion) {
-    const anchorId = getUnionAnchorParent(birthUnion);
-    const parentOrder = orderById.get(anchorId);
-    if (parentOrder !== undefined) {
-      key = parentOrder * 1000 + Math.max(0, birthUnion.children.indexOf(person.id)) * 12;
-    }
-  }
-
-  if (key === null) {
-    for (const union of partnerUnions.get(person.id) || []) {
-      const sameRowPartnerId = union.partners.find((partnerId) => {
-        if (partnerId === person.id) return false;
-        const partner = people.get(partnerId);
-        return partner?.layout && (partner.layout.seedGeneration ?? Math.max(0, partner.generation - 1)) === row;
-      });
-      const partnerBirthUnion = sameRowPartnerId ? (childUnions.get(sameRowPartnerId) || [])[0] : null;
-      if (!partnerBirthUnion) continue;
-      const anchorId = getUnionAnchorParent(partnerBirthUnion);
-      const parentOrder = orderById.get(anchorId);
-      if (parentOrder === undefined) continue;
-      key =
-        parentOrder * 1000 +
-        Math.max(0, partnerBirthUnion.children.indexOf(sameRowPartnerId)) * 12 +
-        0.35 +
-        (person.layout.partnerLane || 1) * 0.08;
-      break;
-    }
-  }
-
-  if (key === null) key = person.layout.x;
-  memo.set(person.id, key);
-  visiting.delete(person.id);
-  return key;
-}
-
-function getUnionAnchorParent(union) {
-  if (union.partners.length <= 1 || !union.children.length) return union.partners[0];
-
-  const childLineCounts = new Map();
-  for (const childId of union.children) {
-    const label = getFamilyLineLabel(childId);
-    childLineCounts.set(label, (childLineCounts.get(label) || 0) + 1);
-  }
-
-  const dominantLine = [...childLineCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-  return union.partners.find((partnerId) => getFamilyLineLabel(partnerId) === dominantLine) || union.partners[0];
-}
-
-function syncWorldSize(width, height) {
-  WORLD.width = Math.max(Math.ceil(width), NODE.width + COMPACT_LAYOUT.sideMargin * 2);
-  WORLD.height = Math.max(Math.ceil(height), NODE.height + COMPACT_LAYOUT.top + COMPACT_LAYOUT.bottom);
-  linksEl.setAttribute("viewBox", `0 0 ${WORLD.width} ${WORLD.height}`);
-  world.style.width = `${WORLD.width}px`;
-  world.style.height = `${WORLD.height}px`;
-}
-
-function renderNodes() {
-  const activeLineage = getActiveLineageSet();
-  const html = visiblePeople
-    .map((person) => {
-      const hidden = !passesFilter(person.id);
-      const layout = getRenderLayout(person.id);
-      const spouses = getSpouses(person.id).map((item) => item.name || item.label).filter(Boolean);
-      const familyLine = getFamilyLineLabel(person.id);
-      const classes = [
-        "person-node",
-        person.id === state.selectedId ? "is-selected" : "",
-        activeLineage.has(person.id) ? "is-direct" : "",
-        person.isFocus ? "is-focus" : "",
-        hidden ? "is-hidden" : "",
-        shouldMute(person.id) ? "is-muted" : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-
-      return `
-        <button class="${classes}" type="button" data-id="${person.id}" style="left:${layout.x}px;top:${layout.y}px">
-          <span class="node-name">${escapeHtml(person.name)}</span>
-          <span class="node-branch">${escapeHtml(familyLine)}</span>
-          ${person.born ? `<span class="node-birth">Born ${escapeHtml(person.born)}</span>` : ""}
-          ${spouses.length ? `<span class="node-spouses">${escapeHtml(spouses.join(", "))}</span>` : ""}
-        </button>
-      `;
-    })
-    .join("");
-
-  nodesEl.innerHTML = html;
-  nodesEl.querySelectorAll(".person-node").forEach((node) => {
-    node.addEventListener("click", (event) => {
-      if (Date.now() < blockNodeClickUntil) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-
-      selectPerson(node.dataset.id, true);
-    });
-  });
-}
-
-function renderLinks() {
-  const activeLineage = getActiveLineageSet();
-  const paths = [];
-  for (const union of unions) {
-    const visiblePartners = union.partners.filter((id) => people.get(id)?.layout && passesFilter(id));
-    const cross = union.cross ? " cross" : "";
-      const marriageDirect = state.selectedId && union.partners.includes(state.selectedId) ? " direct" : "";
-
-    if (visiblePartners.length >= 2) {
-      const [first, second] = visiblePartners;
-      paths.push(pathElement(spousePath(centerOf(first), centerOf(second)), `link marriage${cross}${marriageDirect}`));
-    }
-
-    if (!union.children.length || !visiblePartners.length) continue;
-
-    const anchorId = getUnionAnchorParent(union);
-    const start = visiblePartners.includes(anchorId) ? centerOf(anchorId) : unionCenter(visiblePartners);
-    for (const childId of union.children) {
-      const child = people.get(childId);
-      if (!child?.layout || !passesFilter(childId)) continue;
-      const childCenter = centerOf(childId);
-      const isDirect = activeLineage.has(childId) && union.partners.some((id) => activeLineage.has(id));
-      paths.push(pathElement(parentPath(start, childCenter), `link parent${isDirect ? " direct" : ""}`));
-    }
-  }
-
-  linksEl.innerHTML = paths.join("");
-}
-
-function pathElement(d, className) {
-  return `<path class="${className}" d="${d}"></path>`;
-}
-
-function applyTopDownLayout(records) {
-  const rows = new Map();
-  const slot = NODE.width + LAYOUT.slotGap;
-
-  for (const person of records) {
-    if (!person.layout) continue;
-    const override = layoutOverrides[person.id];
-    if (override) person.layout = { ...person.layout, ...override };
-    const row = person.layout.seedGeneration ?? Math.max(0, person.generation - 1);
-    const rowItems = rows.get(row) || [];
-    rowItems.push(person);
-    rows.set(row, rowItems);
-  }
-
-  const sortedRows = [...rows.keys()].sort((a, b) => a - b);
-  const rowWidths = new Map();
-  let widestRow = 0;
-
-  for (const row of sortedRows) {
-    const rowItems = rows.get(row);
-    rowItems.sort((a, b) => {
-      const first = a.layout;
-      const second = b.layout;
-      return (
-        first.seedOrder - second.seedOrder ||
-        first.partnerLane - second.partnerLane ||
-        a.name.localeCompare(b.name)
-      );
-    });
-
-    const rowWidth = Math.max(NODE.width, (rowItems.length - 1) * slot + NODE.width);
-    rowWidths.set(row, rowWidth);
-    widestRow = Math.max(widestRow, rowWidth);
-  }
-
-  WORLD.width = Math.ceil(widestRow + LAYOUT.sideMargin * 2);
-  WORLD.height = Math.max(...ROW) + NODE.height + 180;
-
-  for (const row of sortedRows) {
-    const rowItems = rows.get(row);
-    const rowWidth = rowWidths.get(row);
-    const startX = (WORLD.width - rowWidth) / 2;
-    const y = ROW[row] ?? ROW[ROW.length - 1] + (row - ROW.length + 1) * 440;
-
-    rowItems.forEach((person, index) => {
-      person.layout = {
-        x: Math.round(startX + index * slot),
-        y,
-        seedGeneration: row,
-        seedOrder: person.layout.seedOrder,
-        partnerLane: person.layout.partnerLane,
-      };
-    });
-  }
-}
-
-function parentPath(start, end) {
-  const startY = start.y + NODE.height / 2;
-  const endY = end.y - NODE.height / 2;
-  const distance = Math.max(120, Math.abs(endY - startY));
-  const c1y = startY + distance * 0.45;
-  const c2y = endY - distance * 0.45;
-  const drift = Math.min(120, Math.abs(end.x - start.x) * 0.05);
-  return `M ${start.x} ${startY} C ${start.x + drift} ${c1y}, ${end.x - drift} ${c2y}, ${end.x} ${endY}`;
-}
-
-function spousePath(start, end) {
-  const direction = end.x >= start.x ? 1 : -1;
-  const startX = start.x + (NODE.width / 2) * direction;
-  const endX = end.x - (NODE.width / 2) * direction;
-  const dx = endX - startX;
-  const dy = end.y - start.y;
-  const bend = Math.max(70, Math.abs(dx) * 0.28);
-  const arc = Math.min(130, Math.max(42, Math.abs(dx) * 0.045));
-  return `M ${startX} ${start.y} C ${startX + bend * direction} ${start.y - arc + dy * 0.1}, ${endX - bend * direction} ${end.y - arc - dy * 0.1}, ${endX} ${end.y}`;
-}
-
-function centerOf(id) {
-  const layout = getRenderLayout(id);
-  return {
-    x: layout.x + NODE.width / 2,
-    y: layout.y + NODE.height / 2,
-  };
-}
-
-function getRenderLayout(id) {
-  return renderLayouts.get(id) || people.get(id)?.layout || { x: 0, y: 0 };
-}
-
-function unionCenter(partnerIds) {
-  const points = partnerIds.map(centerOf);
-  return {
-    x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
-    y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
-  };
-}
-
-function renderDetails(id) {
-  const person = people.get(id);
-  if (!person) {
-    hideDetails();
-    return;
-  }
-
-  const parents = getParents(id);
-  const spouses = getSpouses(id);
-  const children = getChildren(id);
-  const siblings = getSiblings(id).filter((siblingId) => siblingId !== id);
-  const relation = relationToFocus(id);
-  const familyLine = getFamilyLineLabel(id);
-  const initials = person.name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("");
-
-  detailPanel.innerHTML = `
-    <div class="detail-card">
-      <div class="detail-head">
-        <div>
-          <p class="detail-kicker">${escapeHtml(relation)}</p>
-          <h2>${escapeHtml(person.name)}</h2>
-          <p class="detail-subtle">${escapeHtml(familyLine)}</p>
-        </div>
-        <button class="detail-close" type="button" title="Close details" aria-label="Close details">x</button>
-      </div>
-      <div class="photo-slot" aria-label="Photo placeholder">${escapeHtml(initials)}</div>
-      <div class="detail-grid">
-        ${detailTextRow("Born", person.born || "Not added yet")}
-        ${person.died ? detailTextRow("Died", person.died) : ""}
-        ${person.birthplace ? detailTextRow("Birthplace", person.birthplace) : ""}
-        ${person.occupation ? detailTextRow("Occupation", person.occupation) : ""}
-        ${person.aliases?.length ? detailTextRow("Other spellings", person.aliases.join(" · ")) : ""}
-        ${person.reportedNames?.length ? detailTextRow("Reported birth name — unverified", person.reportedNames[0]) : ""}
-        ${detailTextRow("Family line", familyLine)}
-        ${detailButtonsRow("Parents", parents)}
-        ${detailSpouseRow(spouses)}
-        ${detailButtonsRow("Children", children)}
-        ${detailButtonsRow("Siblings", siblings)}
-        ${person.history?.length ? `<section class="history-section" aria-label="Historical records"><h3>Historical records &amp; research</h3>${person.history.map(([label, description]) => detailTextRow(label, description)).join("")}</section>` : ""}
-      </div>
-    </div>
-  `;
-  detailPanel.classList.add("is-open");
-
-  detailPanel.querySelectorAll("[data-select-id]").forEach((button) => {
-    button.addEventListener("click", () => selectPerson(button.dataset.selectId, true));
-  });
-
-  detailPanel.querySelector(".detail-close").addEventListener("click", () => {
-    state.selectedId = null;
-    hideDetails();
-    renderLineage();
-    renderTree();
-    updateSelectedPill();
-    fitVisible();
-  });
-}
-
-function hideDetails() {
-  detailPanel.classList.remove("is-open");
-  detailPanel.innerHTML = "";
-}
-
-function detailTextRow(label, value) {
-  return `
-    <div class="detail-row">
-      <strong>${escapeHtml(label)}</strong>
-      <span class="detail-subtle">${escapeHtml(value)}</span>
-    </div>
-  `;
-}
-
-function detailButtonsRow(label, ids) {
-  const knownIds = ids.filter((id) => people.has(id));
-  const body = knownIds.length
-    ? `<div class="detail-list">${knownIds.map((id) => personButton(id)).join("")}</div>`
-    : `<span class="empty-list">Not listed</span>`;
-
-  return `
-    <div class="detail-row">
-      <strong>${escapeHtml(label)}</strong>
-      ${body}
-    </div>
-  `;
-}
-
-function detailSpouseRow(spouses) {
-  const body = spouses.length
-    ? `<div class="detail-list">${spouses
-        .map((item) => (item.id ? personButton(item.id) : `<span class="empty-list">${escapeHtml(item.label)}</span>`))
-        .join("")}</div>`
-    : `<span class="empty-list">Not listed</span>`;
-
-  return `
-    <div class="detail-row">
-      <strong>Spouses</strong>
-      ${body}
-    </div>
-  `;
-}
-
-function personButton(id) {
-  const person = people.get(id);
-  return `<button class="name-button" type="button" data-select-id="${id}">${escapeHtml(person.name)}</button>`;
-}
+/* ---------- Header, dock and search ---------- */
 
 function renderStats() {
-  document.getElementById("personCount").textContent = peopleList.length;
-  document.getElementById("unionCount").textContent = unions.filter((union) => union.partners.length >= 2 || union.spouseLabel).length;
-  document.getElementById("generationCount").textContent = Math.max(...peopleList.map((person) => person.generation));
+  const marriages = unions.filter((union) => union.partners.length >= 2 || union.spouseLabel).length;
+  const generations = Math.max(...peopleList.map((person) => person.generation));
+  $("stats").textContent = `${peopleList.length} people, ${marriages} marriages, ${generations} generations`;
 }
 
-function renderLineage() {
-  const lineageTitle = document.getElementById("lineageTitle");
-  const lineage = getLineageListFor(state.selectedId);
-  lineageTitle.textContent = state.selectedId ? "Selected Line" : "Main Line";
+function renderDock() {
+  dock.innerHTML = VIEWS.map(([view, label]) => {
+    const dot = BRANCH_ROOTS[view] ? `<i class="dot branch-${view}" aria-hidden="true"></i>` : "";
+    return `<button type="button" data-view="${view}">${dot}${escapeHtml(label)}</button>`;
+  }).join("");
+}
 
-  document.getElementById("lineageList").innerHTML = lineage
-    .map((id) => {
-      const person = people.get(id);
-      if (!person) return "";
-      return `
-        <div class="lineage-item">
-          <span class="lineage-dot" aria-hidden="true"></span>
-          <button type="button" data-select-id="${id}">${escapeHtml(person.name)}</button>
-        </div>
-      `;
-    })
-    .join("");
-
-  document.querySelectorAll(".lineage-item button").forEach((button) => {
-    button.addEventListener("click", () => selectPerson(button.dataset.selectId, true));
+function renderDockState() {
+  dock.querySelectorAll("[data-view]").forEach((chip) => {
+    const isActive = chip.dataset.view === state.view;
+    chip.setAttribute("aria-pressed", String(isActive));
+    if (isActive) dock.scrollTo({ left: chip.offsetLeft - dock.clientWidth / 2 + chip.offsetWidth / 2, behavior: calmMotion.matches ? "auto" : "smooth" });
   });
 }
 
-function getLineageListFor(id) {
-  if (!id) {
-    return [
-      "nathay-khan",
-      "wazeer-begum",
-      "abdul-ghani",
-      "mohammad-basheer-khan",
-      "iqbal-begum",
-      "amjad-pervaiz-khan",
-      "tahira-ilyas",
-      "hammad-amjad-khan",
-      "farina-azhar-khan",
-      "jazim-hammad-khan",
-    ];
-  }
-
-  const ids = [
-    ...getAncestors(id),
-    ...getParents(id),
-    id,
-    ...getSpouses(id).filter((item) => item.id).map((item) => item.id),
-    ...getChildren(id),
-  ];
-
-  return unique(ids)
-    .filter((personId) => people.has(personId))
-    .sort((a, b) => {
-      const first = people.get(a);
-      const second = people.get(b);
-      return first.generation - second.generation || (first.layout?.y || 0) - (second.layout?.y || 0);
-    });
+function closeSearch() {
+  searchResults.classList.remove("is-open");
 }
 
 function renderSearch() {
   const query = searchInput.value.trim().toLowerCase();
   if (!query) {
-    searchResults.classList.remove("is-open");
-    searchResults.innerHTML = "";
+    closeSearch();
     return;
   }
 
-  const matches = peopleList
+  const matches = findPeople(query).slice(0, 8);
+  searchResults.innerHTML = matches.length
+    ? matches.map((person) => resultButton(person, "select-id")).join("")
+    : `<p>No one by that name yet. Try a first name or another spelling.</p>`;
+  searchResults.classList.add("is-open");
+}
+
+function resultButton(person, key) {
+  return `<button type="button" data-${key}="${person.id}"><i class="dot branch-${branchOf(person.id)}" aria-hidden="true"></i><span>${escapeHtml(person.name)}<small>${escapeHtml(searchNote(person))}</small></span></button>`;
+}
+
+function findPeople(text) {
+  const query = text.trim().toLowerCase();
+  if (!query) return [];
+  return peopleList
     .map((person) => {
       const name = person.name.toLowerCase();
-      const alternateNames = [...(person.aliases || []), ...(person.reportedNames || [])].join(" ").toLowerCase();
-      const spouseNames = getSpouses(person.id)
-        .map((item) => item.name || item.label)
-        .join(" ");
-      const branch = (branchLabels[person.branch] || "").toLowerCase();
-      const familyLine = getFamilyLineLabel(person.id).toLowerCase();
-      const spouseText = spouseNames.toLowerCase();
+      const otherNames = [...(person.aliases || []), ...(person.reportedNames || [])].join(" ").toLowerCase();
+      const spouses = getSpouses(person.id).map((item) => item.name || item.label).join(" ").toLowerCase();
       let score = null;
-
       if (name.startsWith(query)) score = 0;
-      else if (name.includes(query) || alternateNames.includes(query)) score = 1;
-      else if (spouseText.includes(query)) score = 2;
-      else if (familyLine.includes(query)) score = 3;
-      else if (branch.includes(query)) score = 4;
-
+      else if (name.includes(query) || otherNames.includes(query)) score = 1;
+      else if (spouses.includes(query)) score = 2;
+      else if (getFamilyLineLabel(person.id).toLowerCase().includes(query)) score = 3;
+      else if ((branchLabels[person.branch] || "").toLowerCase().includes(query)) score = 4;
       return { person, score };
     })
     .filter((item) => item.score !== null)
     .sort((a, b) => a.score - b.score || a.person.name.localeCompare(b.person.name))
-    .map((item) => item.person)
-    .slice(0, 8);
-
-  searchResults.innerHTML = matches
-    .map((person) => {
-      return `
-        <button class="search-result" type="button" data-id="${person.id}">
-          ${escapeHtml(person.name)}
-          <small>${escapeHtml(getFamilyLineLabel(person.id))}</small>
-        </button>
-      `;
-    })
-    .join("");
-
-  searchResults.classList.toggle("is-open", matches.length > 0);
-  searchResults.querySelectorAll(".search-result").forEach((button) => {
-    button.addEventListener("click", () => {
-      searchInput.value = "";
-      searchResults.classList.remove("is-open");
-      menuPanel.classList.remove("is-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open menu");
-      selectPerson(button.dataset.id, true);
-    });
-  });
+    .map((item) => item.person);
 }
 
-function selectPerson(id, shouldCenterNode) {
-  const anchorId = nearestAnyAnchor(id);
-  state.selectedId = id;
-
-  if (shouldCenterNode && anchorId && state.filter !== "explorer" && !passesFilter(anchorId)) {
-    state.filter = "all";
-    branchFilter.value = "all";
-  }
-
-  renderLineage();
-  renderTree();
-  renderDetails(id);
-  updateSelectedPill();
-
-  if (shouldCenterNode) {
-    centerOn(nearestVisibleAnchor(id), Math.max(state.zoom, selectedNodeZoom()));
-  }
+// Several people share a first name, so say whose child or spouse each one is.
+function searchNote(person) {
+  const parents = getParents(person.id).map((id) => people.get(id).name);
+  if (parents.length) return `Child of ${parents.join(" and ")}`;
+  const spouses = getSpouses(person.id).map((item) => item.name).filter(Boolean);
+  if (spouses.length) return `Married ${spouses.join(" and ")}`;
+  const children = getChildren(person.id).map((id) => people.get(id).name);
+  return children.length ? `Parent of ${children.join(" and ")}` : getFamilyLineLabel(person.id);
 }
 
-function updateSelectedPill() {
-  const person = people.get(state.selectedId);
-  selectedPill.textContent = person ? person.name : state.filter === "explorer" ? "Branch explorer" : "Full family";
-}
+/* ---------- Person details ---------- */
 
-function passesFilter(id) {
+const closeButton = `<button class="detail-close" type="button" aria-label="Close details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>`;
+
+function renderDetails(id) {
   const person = people.get(id);
-  if (!person?.layout) return false;
+  const line = descendants.has(id) ? bloodLine(id) : [];
+  const facts = [
+    ["Born", [person.born, person.birthplace].filter(Boolean).join(", ")],
+    ["Died", person.died],
+    ["Work", person.occupation],
+    ["Other spellings", person.aliases?.join(", ")],
+    ["Reported birth name, unverified", person.reportedNames?.[0]],
+  ].filter(([, value]) => value);
+  const spouses = getSpouses(id);
 
-  if (state.filter === "explorer") return getExplorerSet().has(id);
-  if (state.filter === "all") return true;
-  if (state.filter === "direct") return getActiveLineageSet().has(id);
-  if (state.filter === "connected") return crossMarriageSet.has(id);
-
-  if (person.branch === state.filter) return true;
-  return isPartnerOfBranch(id, state.filter);
+  detailPanel.className = `detail-panel is-open branch-${branchOf(id)}`;
+  detailPanel.innerHTML = `
+    <div class="detail-head">
+      <span class="medallion" aria-hidden="true">${escapeHtml(initials(person.name))}</span>
+      <div>
+        <h2>${escapeHtml(person.name)}</h2>
+        <p>${escapeHtml(getFamilyLineLabel(id))}</p>
+      </div>
+      ${closeButton}
+    </div>
+    ${line.length > 1 ? `<section><h3>Line from ${escapeHtml(people.get(line[0]).name)}</h3><ol class="descent">${line.map((lineId) => `<li>${lineId === id ? `<strong>${escapeHtml(people.get(lineId).name)}</strong>` : personButton(lineId)}</li>`).join("")}</ol></section>` : ""}
+    ${facts.length ? `<dl>${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : ""}
+    ${peopleRow("Parents", getParents(id).map(personButton))}
+    ${peopleRow(spouses.length > 1 ? "Spouses" : "Spouse", spouses.map((item) => (item.id ? personButton(item.id) : `<span>${escapeHtml(item.label)}</span>`)))}
+    ${peopleRow("Children", getChildren(id).map(personButton))}
+    ${peopleRow("Brothers and sisters", getSiblings(id).map(personButton))}
+    ${person.history?.length ? `<details><summary>Sources and research (${person.history.length})</summary>${person.history.map(([label, text]) => `<div class="source"><h4>${escapeHtml(label)}</h4><p>${escapeHtml(text)}</p></div>`).join("")}</details>` : ""}
+    ${relationForm(id, `How is ${person.name} related to someone?`)}
+    <button class="copy-link" type="button">Copy a link to this person</button>
+  `;
+  detailPanel.scrollTop = 0;
 }
 
-function getExplorerSet() {
-  if (!state.selectedId) return getRootExplorerSet();
-
-  const ids = new Set([
-    state.selectedId,
-    ...getAncestors(state.selectedId),
-    ...getParents(state.selectedId),
-    ...getSiblings(state.selectedId),
-    ...getSpouses(state.selectedId).filter((item) => item.id).map((item) => item.id),
-    ...getChildren(state.selectedId),
-  ]);
-
-  addVisibleSpouses(ids, [...ids]);
-  for (const childId of getChildren(state.selectedId)) {
-    addVisibleSpouses(ids, [childId]);
-  }
-
-  return ids;
+function hideDetails() {
+  detailPanel.classList.remove("is-open");
 }
 
-function getRootExplorerSet() {
-  const ids = new Set(["nathay-khan", "wazeer-begum", ...getChildren("nathay-khan")]);
-  addVisibleSpouses(ids, [...ids]);
-  return ids;
+function peopleRow(label, items) {
+  return items.length ? `<section><h3>${label}</h3><div class="people-row">${items.join("")}</div></section>` : "";
 }
 
-function addVisibleSpouses(target, sourceIds) {
-  for (const id of sourceIds) {
-    for (const spouse of getSpouses(id)) {
-      if (spouse.id && people.get(spouse.id)?.layout) target.add(spouse.id);
-    }
-  }
+function personButton(id) {
+  return `<button class="name-button" type="button" data-select-id="${id}">${escapeHtml(people.get(id).name)}</button>`;
 }
 
-function shouldMute(id) {
-  if (state.filter !== "all") return false;
-  if (!state.selectedId || id === state.selectedId) return false;
-
-  return !getActiveLineageSet().has(id);
+function initials(name) {
+  return name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("");
 }
 
-function getActiveLineageSet() {
-  if (state.selectedId) return getSelectedLineageSet(state.selectedId);
-  if (state.filter === "direct") return new Set(directFocusSet);
-  return new Set();
-}
-
-function getSelectedLineageSet(id) {
-  return new Set([
-    ...getAncestors(id),
-    id,
-    ...getSpouses(id).filter((item) => item.id).map((item) => item.id),
-    ...getChildren(id),
-  ]);
-}
-
-function isPartnerOfBranch(id, branch) {
-  const unionsForPartner = partnerUnions.get(id) || [];
-  return unionsForPartner.some((union) => union.partners.some((partnerId) => people.get(partnerId)?.branch === branch));
-}
+/* ---------- Relationships ---------- */
 
 function getParents(id) {
-  const unionsForChild = childUnions.get(id) || [];
-  const parents = [];
-  for (const union of unionsForChild) {
-    parents.push(...union.partners);
-  }
-  return unique(parents);
+  return unique((childUnions.get(id) || []).flatMap((union) => union.partners));
 }
 
 function getChildren(id) {
-  const unionsForParent = parentUnions.get(id) || [];
-  return unique(unionsForParent.flatMap((union) => union.children));
+  return unique((partnerUnions.get(id) || []).flatMap((union) => union.children));
 }
 
 function getSpouses(id) {
-  const unionsForPartner = partnerUnions.get(id) || [];
-  const spouses = [];
-  for (const union of unionsForPartner) {
-    const partnerIds = union.partners.filter((partnerId) => partnerId !== id);
-    for (const partnerId of partnerIds) {
-      const person = people.get(partnerId);
-      if (person) spouses.push({ id: partnerId, name: person.name });
-    }
+  return (partnerUnions.get(id) || []).flatMap((union) => {
+    const others = union.partners.filter((partnerId) => partnerId !== id);
+    if (!others.length) return union.spouseLabel ? [{ label: union.spouseLabel }] : [];
+    return others.map((partnerId) => ({ id: partnerId, name: people.get(partnerId).name }));
+  });
+}
 
-    if (!partnerIds.length && union.spouseLabel) {
-      spouses.push({ label: union.spouseLabel });
-    }
-  }
-  return spouses;
+function getSpouseIds(id) {
+  return getSpouses(id).map((item) => item.id).filter(Boolean);
 }
 
 function getSiblings(id) {
-  const parents = getParents(id);
-  const siblings = new Set();
-  for (const parentId of parents) {
-    for (const childId of getChildren(parentId)) {
-      if (childId !== id) siblings.add(childId);
-    }
+  return unique(getParents(id).flatMap(getChildren)).filter((childId) => childId !== id);
+}
+
+function getAncestors(id, found = new Set()) {
+  for (const parentId of getParents(id)) {
+    if (found.has(parentId)) continue;
+    found.add(parentId);
+    getAncestors(parentId, found);
   }
-  return [...siblings];
+  return [...found];
 }
 
-function getAncestors(id, visited = new Set()) {
-  const parents = getParents(id);
-  for (const parentId of parents) {
-    if (visited.has(parentId)) continue;
-    visited.add(parentId);
-    getAncestors(parentId, visited);
+function getDescendants(id, found = new Set()) {
+  for (const childId of getChildren(id)) {
+    if (found.has(childId)) continue;
+    found.add(childId);
+    getDescendants(childId, found);
   }
-  return [...visited];
-}
-
-function nearestVisibleAnchor(id) {
-  if (people.get(id)?.layout && passesFilter(id)) return id;
-
-  const candidates = [
-    ...getSpouses(id).filter((item) => item.id).map((item) => item.id),
-    ...getParents(id),
-    ...getChildren(id),
-    FOCUS_ID,
-  ];
-
-  return candidates.find((candidateId) => people.get(candidateId)?.layout && passesFilter(candidateId)) || FOCUS_ID;
-}
-
-function nearestAnyAnchor(id) {
-  if (people.get(id)?.layout) return id;
-
-  const candidates = [
-    ...getSpouses(id).filter((item) => item.id).map((item) => item.id),
-    ...getParents(id),
-    ...getChildren(id),
-    FOCUS_ID,
-  ];
-
-  return candidates.find((candidateId) => people.get(candidateId)?.layout) || FOCUS_ID;
-}
-
-function relationToFocus(id) {
-  if (id === state.selectedId) return "Selected person";
-  if (state.selectedId && getSpouses(state.selectedId).some((item) => item.id === id)) return "Spouse";
-  if (state.selectedId && getParents(state.selectedId).includes(id)) return "Parent";
-  if (state.selectedId && getChildren(state.selectedId).includes(id)) return "Child";
-  if (state.selectedId && getAncestors(state.selectedId).includes(id)) return "Ancestor";
-  if (crossMarriageSet.has(id)) return "Cross-branch connection";
-  return branchLabels[people.get(id)?.branch] || "Family record";
+  return [...found];
 }
 
 function getFamilyLineLabel(id) {
   return familyLineById[id] || branchLabels[people.get(id)?.branch] || "Family line unknown";
 }
 
+/* ---------- Helpers ---------- */
+
+function push(map, key, value) {
+  if (!map.has(key)) map.set(key, []);
+  map.get(key).push(value);
+}
+
 function unique(items) {
   return [...new Set(items)];
 }
 
-function centerOn(id, zoom = state.zoom) {
-  const person = people.get(id);
-  if (!person?.layout) return;
-  const layout = getRenderLayout(id);
-
-  state.zoom = clamp(zoom, MIN_ZOOM, 1.35);
-  const rect = viewport.getBoundingClientRect();
-  const targetX = rect.width / 2;
-  const targetY = window.innerWidth <= 760 ? rect.height * 0.26 : rect.height / 2;
-  state.panX = targetX - (layout.x + NODE.width / 2) * state.zoom;
-  state.panY = targetY - (layout.y + NODE.height / 2) * state.zoom;
-  applyTransform();
-}
-
-function fitVisible() {
-  const active = visiblePeople.filter((person) => passesFilter(person.id));
-  if (!active.length) return;
-
-  const bounds = active.reduce(
-    (box, person) => {
-      const layout = getRenderLayout(person.id);
-      box.minX = Math.min(box.minX, layout.x);
-      box.minY = Math.min(box.minY, layout.y);
-      box.maxX = Math.max(box.maxX, layout.x + NODE.width);
-      box.maxY = Math.max(box.maxY, layout.y + NODE.height);
-      return box;
-    },
-    { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity },
-  );
-
-  const rect = viewport.getBoundingClientRect();
-  const padding = window.innerWidth <= 760 ? 80 : 160;
-  const zoomX = rect.width / (bounds.maxX - bounds.minX + padding * 2);
-  const zoomY = rect.height / (bounds.maxY - bounds.minY + padding * 2);
-  const fitZoom = Math.min(zoomX, zoomY);
-
-  const wideTree = active.length > 32;
-  const heightFitZoom = window.innerWidth <= 760 ? clamp(zoomY * 0.9, 0.26, 0.4) : clamp(zoomY * 0.9, 0.28, 0.48);
-  state.zoom = wideTree ? heightFitZoom : clamp(fitZoom, MIN_ZOOM, 0.78);
-  state.panX = rect.width / 2 - ((bounds.minX + bounds.maxX) / 2) * state.zoom;
-  state.panY = rect.height / 2 - ((bounds.minY + bounds.maxY) / 2) * state.zoom;
-  applyTransform();
-}
-
-function zoomBy(factor) {
-  const rect = viewport.getBoundingClientRect();
-  const pivotX = rect.width / 2;
-  const pivotY = rect.height / 2;
-  const worldX = (pivotX - state.panX) / state.zoom;
-  const worldY = (pivotY - state.panY) / state.zoom;
-
-  state.zoom = clamp(state.zoom * factor, MIN_ZOOM, 1.35);
-  state.panX = pivotX - worldX * state.zoom;
-  state.panY = pivotY - worldY * state.zoom;
-  applyTransform();
-}
-
-function applyTransform() {
-  world.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
-}
-
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
-}
-
-function selectedNodeZoom() {
-  return window.innerWidth <= 760 ? 0.82 : 0.62;
 }
 
 function escapeHtml(value) {
@@ -1916,46 +2008,51 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function startWaterCanvas() {
-  waterCanvas = document.getElementById("waterCanvas");
-  waterContext = waterCanvas.getContext("2d");
-  resizeWaterCanvas();
+/* ---------- Background: slow currents, one per branch ---------- */
+
+function startCurrents() {
+  const canvas = $("waterCanvas");
+  const context = canvas.getContext("2d");
+  const colours = ["232,170,98", "222,138,166", "106,219,207", "173,158,236", "160,206,128"];
+  let lastDraw = 0;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    draw(performance.now());
+  }
+
+  function draw(time) {
+    const { width, height } = canvas;
+    const t = calmMotion.matches ? 0 : time / 9000;
+    context.clearRect(0, 0, width, height);
+    context.lineWidth = 1.2;
+    colours.forEach((colour, band) => {
+      for (let strand = 0; strand < 7; strand += 1) {
+        const base = height * (0.12 + band * 0.19) + strand * 11;
+        context.strokeStyle = `rgba(${colour}, ${0.15 - strand * 0.017})`;
+        context.beginPath();
+        for (let x = -40; x <= width + 40; x += 36) {
+          const y = base + Math.sin(x / 310 + band * 1.7 + t + strand * 0.09) * 46 + Math.sin(x / 127 - t * 1.4 + band + strand * 0.16) * 13;
+          if (x === -40) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        context.stroke();
+      }
+    });
+  }
+
+  function tick(time) {
+    if (!document.hidden && !calmMotion.matches && time - lastDraw > 40) {
+      lastDraw = time;
+      draw(time);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(tick);
 }
 
-function resizeWaterCanvas() {
-  if (!waterCanvas) return;
-  const ratio = window.devicePixelRatio || 1;
-  waterCanvas.width = Math.floor(window.innerWidth * ratio);
-  waterCanvas.height = Math.floor(window.innerHeight * ratio);
-  waterCanvas.style.width = `${window.innerWidth}px`;
-  waterCanvas.style.height = `${window.innerHeight}px`;
-  waterContext?.setTransform(ratio, 0, 0, ratio, 0, 0);
-  drawWater();
-}
-
-function drawWater() {
-  if (!waterContext) return;
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-
-  const base = waterContext.createLinearGradient(0, 0, width, height);
-  base.addColorStop(0, "rgba(11, 10, 8, 0.94)");
-  base.addColorStop(0.48, "rgba(18, 15, 12, 0.88)");
-  base.addColorStop(1, "rgba(7, 6, 4, 0.94)");
-  waterContext.fillStyle = base;
-  waterContext.fillRect(0, 0, width, height);
-
-  drawGlow(width * 0.18, height * 0.18, width * 0.42, "197,139,94", 0.18);
-  drawGlow(width * 0.78, height * 0.2, width * 0.36, "106,219,207", 0.14);
-  drawGlow(width * 0.58, height * 0.82, width * 0.44, "207,123,157", 0.09);
-  drawGlow(width * 0.45, height * 0.45, width * 0.58, "244,236,220", 0.045);
-}
-
-function drawGlow(x, y, radius, color, alpha) {
-  const glow = waterContext.createRadialGradient(x, y, 0, x, y, radius);
-  glow.addColorStop(0, `rgba(${color}, ${alpha})`);
-  glow.addColorStop(0.48, `rgba(${color}, ${alpha * 0.36})`);
-  glow.addColorStop(1, `rgba(${color}, 0)`);
-  waterContext.fillStyle = glow;
-  waterContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
-}
+init();

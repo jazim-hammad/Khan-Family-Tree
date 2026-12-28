@@ -2,96 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1514" />
     <title>Khan Family Tree</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <canvas id="waterCanvas" aria-hidden="true"></canvas>
 
-    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu" title="Open menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <main class="shell">
-      <aside id="menuPanel" class="menu-panel" aria-label="Family tree controls">
-        <div class="brand">
-          <p class="eyebrow">Khan Family</p>
-          <h1>Khan Family Tree</h1>
-          <p class="focus-copy">Branches, names, and connections</p>
-        </div>
-
-        <label class="search-field">
-          <span>Search</span>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="Name, spouse, branch" />
-        </label>
-
-        <div id="searchResults" class="search-results" aria-live="polite"></div>
-
-        <label class="select-field">
-          <span>View</span>
-          <select id="branchFilter">
-            <option value="all">Full family rows</option>
-            <option value="explorer">Branch explorer</option>
-            <option value="direct">Lineage view</option>
-            <option value="connected">Connected marriages</option>
-            <option value="sharif">Mohammad Sharif Khan branch</option>
-            <option value="razia">Razia Sultana branch</option>
-            <option value="basheer">Mohammad Basheer Khan branch</option>
-            <option value="zakiya">Zakiya Sultana branch</option>
-            <option value="naseer">Naseer Khan branch</option>
-          </select>
-        </label>
-
-        <div class="quick-row" aria-label="Tree shortcuts">
-          <button id="focusMeButton" type="button" title="Center the founding generation">Root</button>
-          <button id="fitButton" type="button" title="Show full family rows">All</button>
-          <button id="directButton" type="button" title="Show lineage view">Line</button>
-        </div>
-
-        <section class="stats" aria-label="Family tree stats">
-          <div>
-            <strong id="personCount">0</strong>
-            <span>People</span>
-          </div>
-          <div>
-            <strong id="unionCount">0</strong>
-            <span>Marriages</span>
-          </div>
-          <div>
-            <strong id="generationCount">0</strong>
-            <span>Generations</span>
-          </div>
-        </section>
-
-        <section class="lineage-card" aria-label="Direct lineage">
-          <h2 id="lineageTitle">Main Line</h2>
-          <div id="lineageList" class="lineage-list"></div>
-        </section>
-      </aside>
-
-      <section class="tree-panel" aria-label="Interactive family tree">
-        <div class="tree-toolbar">
-          <div class="toolbar-group" aria-label="Zoom controls">
-            <button id="zoomOut" type="button" title="Zoom out">-</button>
-            <button id="zoomReset" type="button" title="Reset zoom">1:1</button>
-            <button id="zoomIn" type="button" title="Zoom in">+</button>
-          </div>
-          <div class="selected-pill" id="selectedPill">Khan Family Tree</div>
-        </div>
-
-        <div id="viewport" class="viewport">
-          <div id="world" class="world">
-            <svg id="links" class="links" aria-hidden="true"></svg>
-            <div id="nodes" class="nodes"></div>
-          </div>
+    <main>
+      <ol id="generations" class="generations" aria-hidden="true"></ol>
+      <section id="viewport" class="viewport" aria-label="Family tree. Drag to move, scroll or pinch to zoom.">
+        <div id="world" class="world">
+          <svg id="links" class="links" aria-hidden="true"></svg>
+          <div id="nodes" class="nodes"></div>
         </div>
       </section>
-
-      <aside id="detailPanel" class="detail-panel" aria-label="Person details"></aside>
+      <ol id="branchNames" class="branch-names" aria-hidden="true"></ol>
     </main>
+
+    <header class="topbar">
+      <button id="homeButton" class="brand" type="button" title="Back to the main line">
+        <h1>Khan Family Tree</h1>
+        <span id="stats"></span>
+      </button>
+      <button id="journeyButton" class="journey-button" type="button">Our journey</button>
+      <div class="search">
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Find someone" aria-label="Find someone" />
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <nav id="dock" class="dock" aria-label="Choose what to show"></nav>
+
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+      <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <button id="zoomFit" type="button" aria-label="Fit to screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg></button>
+    </div>
+
+    <aside id="detailPanel" class="detail-panel" aria-label="Person details"></aside>
+
+    <section id="journeyPanel" class="journey" aria-label="Our journey">
+      <div class="journey-inner">
+        <button id="journeyClose" class="journey-close" type="button">Back to the tree</button>
+        <h2>Our journey</h2>
+        <p class="journey-intro">From Punjab to Kenya and home again, pieced together from old passports, the Kenya Gazette and family memory.</p>
+        <ol id="journeyList"></ol>
+        <p class="journey-end">Where Nathay Khan came from is still unknown. If you have an old passport, letter or photo, share it with the family.</p>
+      </div>
+    </section>
 
     <script src="app.js"></script>
   </body>
