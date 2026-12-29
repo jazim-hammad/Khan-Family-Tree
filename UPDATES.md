@@ -10,12 +10,12 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 4. Never add passport numbers or full passport scans. This repository is public.
 5. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 6)
+## Where the site stands (after update 7)
 
 - 157 people, 42 marriages, 5 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
 - Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
-- Portraits so far: Amjad Pervaiz Khan, Tahira Ilyas, Azhar Iqbal Khan, Nasira Zia, Hammad Amjad Khan, Farjad Amjad Khan, Atika Amjad.
+- 28 people have portraits. Four whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
 - To add a portrait: put `name.jpg` and a square `name-face.jpg` in `photos/`, then add `"photo": "name"` to that person's entry in `historicalRecords`.
 
 ## Still unknown
@@ -27,6 +27,13 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 7. 29 December 2026, Claude (photos and names from Jazim)
+- Added 21 portraits: Abdul Ghani and his children, Hurmat Bano, Jahan Ara (wife of Abdul Aziz Siddique), Alia, Samahat, Abid, Firasat, Mohammad Bashir Khan, Tehsin Afza, Sohail, Tayyaba, Rashida, Farina and Dr. Abdul Karim. (`app.js`, `photos/`)
+- Added whole family photos to the details panel. (`app.js`, `styles.css`, `photos/family/`)
+- Corrected Samahat: he was a brother of Tahira Ilyas, not a sister. Abid's full name is Abid Samim. Firasat is the youngest brother.
+- Photo correction: in the studio photo of three children, Alia is on the left, Samahat in the middle and Tahira on the right.
+- Not known yet: the three children in Dr. Abdul Karim's family photo, and the child Tayyaba is holding.
 
 ### 6. 29 December 2026, Claude (evidence gathered by Jazim, his family and ChatGPT)
 - Added 16 people from Abdul Ghani's Qureshi family: six more children, two wives and eight more grandchildren. Source: Jazim's grandmother. New IDs only; no existing ID changed. (`app.js`)

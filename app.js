@@ -340,7 +340,7 @@ const peopleList = [
   { id: "alia-bashir-ahmed-qureshi", name: "Alia", branch: "qureshi", generation: 3 },
   { id: "samahat-bashir-ahmed-qureshi", name: "Samahat", branch: "qureshi", generation: 3 },
   { id: "qudsia-bashir-ahmed-qureshi", name: "Qudsia", branch: "qureshi", generation: 3 },
-  { id: "abid-bashir-ahmed-qureshi", name: "Abid", branch: "qureshi", generation: 3 },
+  { id: "abid-bashir-ahmed-qureshi", name: "Abid Samim", branch: "qureshi", generation: 3 },
   { id: "sadia-bashir-ahmed-qureshi", name: "Sadia", branch: "qureshi", generation: 3 },
   { id: "tahir-waseem-qureshi", name: "Tahir Waseem", branch: "qureshi", generation: 3 },
   { id: "afia-bashir-ahmed-qureshi", name: "Afia", branch: "qureshi", generation: 3 },
@@ -462,13 +462,39 @@ const unions = [
 // Historical sources and family testimony are deliberately kept separate from graph links.
 // Full passport scans and passport numbers are not published in this public repository.
 const historicalRecords = {
+  "farina-azhar-khan": {
+    "photo": "farina-azhar-khan"
+  },
+  "firasat-bashir-ahmed-qureshi": {
+    "photo": "firasat-bashir-ahmed-qureshi",
+    "history": [
+      [
+        "Family account",
+        "Youngest of the nine children and a brother of Tahira Ilyas."
+      ]
+    ]
+  },
+  "alia-bashir-ahmed-qureshi": {
+    "photo": "alia-bashir-ahmed-qureshi"
+  },
+  "abid-bashir-ahmed-qureshi": {
+    "photo": "abid-bashir-ahmed-qureshi",
+    "history": [
+      [
+        "Family account",
+        "Fifth of the nine children and a brother of Tahira Ilyas."
+      ]
+    ]
+  },
   "tayaba": {
+    "photo": "tayaba",
     "aliases": [
       "Tayaba",
       "Tayyaba Sohail"
     ]
   },
   "talat-jameel-sohail": {
+    "photo": "talat-jameel-sohail",
     "aliases": [
       "Talat Jameel",
       "Suhail"
@@ -481,6 +507,7 @@ const historicalRecords = {
     ]
   },
   "rashida-hameed": {
+    "photo": "rashida-hameed",
     "aliases": [
       "Rashida Azhar"
     ],
@@ -492,6 +519,7 @@ const historicalRecords = {
     ]
   },
   "dr-abdul-karim": {
+    "photo": "dr-abdul-karim",
     "history": [
       [
         "Family account",
@@ -500,14 +528,16 @@ const historicalRecords = {
     ]
   },
   "samahat-bashir-ahmed-qureshi": {
+    "photo": "samahat-bashir-ahmed-qureshi",
     "history": [
       [
         "Family account",
-        "Third of Bashir Ahmed Qureshi and Hurmat Bano's nine children. The family says she has passed away; the date is not known."
+        "Third of Bashir Ahmed Qureshi and Hurmat Bano's nine children, and a brother of Tahira Ilyas. The family says he has passed away; the date is not known."
       ]
     ]
   },
   "hurmat-bano": {
+    "photo": "hurmat-bano",
     "history": [
       [
         "Family account",
@@ -516,6 +546,7 @@ const historicalRecords = {
     ]
   },
   "jahan-ara-aziz-siddique": {
+    "photo": "jahan-ara-aziz-siddique",
     "history": [
       [
         "Family account",
@@ -524,6 +555,7 @@ const historicalRecords = {
     ]
   },
   "abdul-aziz-siddique": {
+    "photo": "abdul-aziz-siddique",
     "history": [
       [
         "Family account",
@@ -532,6 +564,7 @@ const historicalRecords = {
     ]
   },
   "safoora-begum": {
+    "photo": "safoora-begum",
     "history": [
       [
         "Family account",
@@ -540,6 +573,7 @@ const historicalRecords = {
     ]
   },
   "abdul-majeed-qureshi": {
+    "photo": "abdul-majeed-qureshi",
     "history": [
       [
         "Family account",
@@ -548,6 +582,7 @@ const historicalRecords = {
     ]
   },
   "bashir-ahmed-qureshi": {
+    "photo": "bashir-ahmed-qureshi",
     "history": [
       [
         "Family account",
@@ -556,6 +591,7 @@ const historicalRecords = {
     ]
   },
   "bilquees-abdul-ghani": {
+    "photo": "bilquees-abdul-ghani",
     "aliases": [
       "Bilqees"
     ],
@@ -567,6 +603,7 @@ const historicalRecords = {
     ]
   },
   "shafeeque-ahmed-qureshi": {
+    "photo": "shafeeque-ahmed-qureshi",
     "occupation": "Aeronautical engineer (family account)",
     "history": [
       [
@@ -640,6 +677,7 @@ const historicalRecords = {
     ]
   },
   "abdul-ghani": {
+    "photo": "abdul-ghani",
     "occupation": "Overseer, Public Works Department (P.W.D.)",
     "history": [
       [
@@ -657,6 +695,7 @@ const historicalRecords = {
     ]
   },
   "iqbal-begum": {
+    "photo": "iqbal-begum",
     "born": "July 1919",
     "birthplace": "Multan (handwriting tentative)",
     "history": [
@@ -675,6 +714,7 @@ const historicalRecords = {
     ]
   },
   "mohammad-basheer-khan": {
+    "photo": "mohammad-basheer-khan",
     "aliases": [
       "Mohammad Bashir Khan",
       "Mohamed Bashir Khan",
@@ -797,6 +837,7 @@ const historicalRecords = {
     ]
   },
   "tehsin-afza": {
+    "photo": "tehsin-afza",
     "born": "1944 (passport entry)",
     "history": [
       [
@@ -1025,6 +1066,14 @@ const historicalRecords = {
 for (const person of peopleList) {
   if (historicalRecords[person.id]) Object.assign(person, historicalRecords[person.id]);
 }
+
+// Whole photos, shown in the details panel of everyone listed in ids.
+const familyPhotos = [
+  { file: "abdul-ghani-and-children", caption: "Seated, left to right: Abdul Majeed Qureshi, Abdul Ghani, Abdul Aziz Siddique and Bashir Ahmed Qureshi. In front: Bilquees and Shafeeque Ahmed.", ids: ["abdul-ghani", "abdul-majeed-qureshi", "abdul-aziz-siddique", "bashir-ahmed-qureshi", "bilquees-abdul-ghani", "shafeeque-ahmed-qureshi"] },
+  { file: "amjad-with-baby-hammad", caption: "Amjad Pervaiz Khan holding his son Hammad.", ids: ["amjad-pervaiz-khan", "hammad-amjad-khan"] },
+  { file: "bashir-iqbal-garlands", caption: "Mohammad Bashir Khan and Iqbal Begum in garlands, with Sohail on the left and Tayyaba on the right.", ids: ["mohammad-basheer-khan", "iqbal-begum", "talat-jameel-sohail", "tayaba"] },
+  { file: "rashida-farina-azhar", caption: "Rashida and Azhar Iqbal Khan with their daughter Farina.", ids: ["rashida-hameed", "farina-azhar-khan", "azhar-iqbal-khan"] },
+];
 
 // The family's moves, oldest first. "proof" says how sure we are of each one.
 const journey = [
@@ -2225,6 +2274,7 @@ function renderDetails(id) {
     ${peopleRow(spouses.length > 1 ? "Spouses" : "Spouse", spouses.map((item) => (item.id ? personButton(item.id) : `<span>${escapeHtml(item.label)}</span>`)))}
     ${peopleRow("Children", getChildren(id).map(personButton))}
     ${peopleRow("Brothers and sisters", getSiblings(id).map(personButton))}
+    ${familyPhotos.filter((photo) => photo.ids.includes(id)).map((photo) => `<figure class="family-photo"><a href="photos/family/${photo.file}.jpg" target="_blank" rel="noopener" aria-label="Open the full photo"><img src="photos/family/${photo.file}.jpg" alt="${escapeHtml(photo.caption)}" /></a><figcaption>${escapeHtml(photo.caption)}</figcaption></figure>`).join("")}
     ${person.history?.length ? `<details><summary>Sources and research (${person.history.length})</summary>${person.history.map(([label, text]) => `<div class="source"><h4>${escapeHtml(label)}</h4><p>${escapeHtml(text)}</p></div>`).join("")}</details>` : ""}
     ${relationForm(id, `How is ${person.name} related to someone?`)}
     <button class="copy-link" type="button">Copy a link to this person</button>

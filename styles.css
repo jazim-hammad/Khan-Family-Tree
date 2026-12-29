@@ -297,6 +297,9 @@ svg path { stroke-linecap: round; }
 .detail-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .detail-head h2 { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1.05; text-wrap: balance; }
 .detail-head p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.family-photo { margin: 20px 0 0; }
+.family-photo img { display: block; width: 100%; max-height: 420px; border-radius: 22px; object-fit: cover; object-position: top; }
+.family-photo figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .portrait { width: 104px; height: 130px; border-radius: 22px; object-fit: cover; }
 .medallion {
   display: grid;
