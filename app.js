@@ -8,10 +8,27 @@ const branchLabels = {
   basheer: "Mohammad Bashir Khan branch",
   zakiya: "Zakiya Sultana branch",
   naseer: "Naseer Khan branch",
+  qureshi: "Abdul Ghani's Qureshi family",
   partner: "Family by marriage",
 };
 
 const familyLineById = {
+  "abdul-aziz-siddique": "Qureshi family",
+  "safoora-begum": "Qureshi family",
+  "abdul-majeed-qureshi": "Qureshi family",
+  "bashir-ahmed-qureshi": "Qureshi family",
+  "bilquees-abdul-ghani": "Qureshi family",
+  "shafeeque-ahmed-qureshi": "Qureshi family",
+  "jahan-ara-aziz-siddique": "Qureshi family",
+  "hurmat-bano": "Qureshi family",
+  "alia-bashir-ahmed-qureshi": "Qureshi family",
+  "samahat-bashir-ahmed-qureshi": "Qureshi family",
+  "qudsia-bashir-ahmed-qureshi": "Qureshi family",
+  "abid-bashir-ahmed-qureshi": "Qureshi family",
+  "sadia-bashir-ahmed-qureshi": "Qureshi family",
+  "tahir-waseem-qureshi": "Qureshi family",
+  "afia-bashir-ahmed-qureshi": "Qureshi family",
+  "firasat-bashir-ahmed-qureshi": "Qureshi family",
   "nathay-khan": "Khan family",
   "wazeer-begum": "Khan family",
   "mohammad-sharif-khan": "Khan family",
@@ -69,7 +86,7 @@ const familyLineById = {
   "saeeda-begum": "Ali family",
   "nasir-ali": "Ali family",
   "rasheeda-begum": "Ali family",
-  "abdul-ghani": "Iqbal Begum's parental line",
+  "abdul-ghani": "Qureshi family",
   "m-abid-ali": "Ali family",
   "m-jafer": "Ali family",
   "fareeda": "Ali family",
@@ -154,8 +171,8 @@ const familyLineById = {
 
 const peopleList = [
   { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1 },
-  { id: "wazeer-begum", name: "Naseer / Nazeer Begum", branch: "root", generation: 1 },
-  { id: "abdul-ghani", name: "Abdul Ghani", branch: "basheer", generation: 1 },
+  { id: "wazeer-begum", name: "Nazeer Begum", branch: "root", generation: 1 },
+  { id: "abdul-ghani", name: "Abdul Ghani", branch: "qureshi", generation: 1 },
   { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1 },
   { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1 },
 
@@ -193,13 +210,13 @@ const peopleList = [
 
   { id: "nasira-zia", name: "Nasira Zia", branch: "basheer", generation: 3 },
   { id: "dr-abdul-karim", name: "Dr. Abdul Karim", branch: "partner", generation: 3 },
-  { id: "amjad-pervaiz-khan", name: "Amjad Pervaiz Khan", branch: "basheer", generation: 3, born: "5 May 1942" },
+  { id: "amjad-pervaiz-khan", name: "Amjad Pervaiz Khan", branch: "basheer", generation: 3, born: "15 May 1942" },
   { id: "tahira-ilyas", name: "Tahira Ilyas", branch: "partner", generation: 3, born: "1946" },
   { id: "tehsin-afza", name: "Tehsin Afza", branch: "basheer", generation: 3 },
   { id: "azhar-iqbal-khan", name: "Azhar Iqbal Khan", branch: "basheer", generation: 3 },
   { id: "rashida-hameed", name: "Rashida Hameed", branch: "partner", generation: 3 },
-  { id: "talat-jameel-sohail", name: "Talat Jameel (Sohail)", branch: "basheer", generation: 3 },
-  { id: "tayaba", name: "Tayaba", branch: "partner", generation: 3 },
+  { id: "talat-jameel-sohail", name: "Sohail Ahmed", branch: "basheer", generation: 3 },
+  { id: "tayaba", name: "Tayyaba", branch: "partner", generation: 3 },
   { id: "anjum", name: "Anjum", branch: "basheer", generation: 3 },
 
   { id: "m-abid-ali", name: "M. Abid Ali", branch: "zakiya", generation: 3 },
@@ -310,6 +327,24 @@ const peopleList = [
   { id: "zarwa-khan", name: "Zarwa Khan", branch: "basheer", generation: 5 },
   { id: "ashar-khan", name: "Ashar Khan", branch: "basheer", generation: 5 },
   { id: "hamdan-khan", name: "Hamdan Khan", branch: "basheer", generation: 5 },
+
+  // Abdul Ghani's family: relatives of both Iqbal Begum and Tahira Ilyas.
+  { id: "abdul-aziz-siddique", name: "Abdul Aziz Siddique", branch: "qureshi", generation: 2 },
+  { id: "safoora-begum", name: "Safoora Begum", branch: "qureshi", generation: 2 },
+  { id: "abdul-majeed-qureshi", name: "Abdul Majeed Qureshi", branch: "qureshi", generation: 2 },
+  { id: "bashir-ahmed-qureshi", name: "Bashir Ahmed Qureshi", branch: "qureshi", generation: 2 },
+  { id: "bilquees-abdul-ghani", name: "Bilquees", branch: "qureshi", generation: 2 },
+  { id: "shafeeque-ahmed-qureshi", name: "Shafeeque Ahmed Qureshi", branch: "qureshi", generation: 2 },
+  { id: "jahan-ara-aziz-siddique", name: "Jahan Ara", branch: "qureshi", generation: 2 },
+  { id: "hurmat-bano", name: "Hurmat Bano", branch: "qureshi", generation: 2 },
+  { id: "alia-bashir-ahmed-qureshi", name: "Alia", branch: "qureshi", generation: 3 },
+  { id: "samahat-bashir-ahmed-qureshi", name: "Samahat", branch: "qureshi", generation: 3 },
+  { id: "qudsia-bashir-ahmed-qureshi", name: "Qudsia", branch: "qureshi", generation: 3 },
+  { id: "abid-bashir-ahmed-qureshi", name: "Abid", branch: "qureshi", generation: 3 },
+  { id: "sadia-bashir-ahmed-qureshi", name: "Sadia", branch: "qureshi", generation: 3 },
+  { id: "tahir-waseem-qureshi", name: "Tahir Waseem", branch: "qureshi", generation: 3 },
+  { id: "afia-bashir-ahmed-qureshi", name: "Afia", branch: "qureshi", generation: 3 },
+  { id: "firasat-bashir-ahmed-qureshi", name: "Firasat", branch: "qureshi", generation: 3 },
 ];
 
 const unions = [
@@ -321,7 +356,13 @@ const unions = [
   {
     id: "abdul-ghani-iqbal",
     partners: ["abdul-ghani"],
-    children: ["iqbal-begum"],
+    children: ["abdul-aziz-siddique", "safoora-begum", "abdul-majeed-qureshi", "bashir-ahmed-qureshi", "iqbal-begum", "bilquees-abdul-ghani", "shafeeque-ahmed-qureshi"],
+  },
+  { id: "aziz-jahan-ara", partners: ["abdul-aziz-siddique", "jahan-ara-aziz-siddique"], children: [] },
+  {
+    id: "bashir-ahmed-hurmat",
+    partners: ["bashir-ahmed-qureshi", "hurmat-bano"],
+    children: ["tahira-ilyas", "alia-bashir-ahmed-qureshi", "samahat-bashir-ahmed-qureshi", "qudsia-bashir-ahmed-qureshi", "abid-bashir-ahmed-qureshi", "sadia-bashir-ahmed-qureshi", "tahir-waseem-qureshi", "afia-bashir-ahmed-qureshi", "firasat-bashir-ahmed-qureshi"],
   },
   {
     id: "sadiq-ameer",
@@ -421,10 +462,134 @@ const unions = [
 // Historical sources and family testimony are deliberately kept separate from graph links.
 // Full passport scans and passport numbers are not published in this public repository.
 const historicalRecords = {
+  "tayaba": {
+    "aliases": [
+      "Tayaba",
+      "Tayyaba Sohail"
+    ]
+  },
+  "talat-jameel-sohail": {
+    "aliases": [
+      "Talat Jameel",
+      "Suhail"
+    ],
+    "history": [
+      [
+        "Family account",
+        "The family knows him as Sohail Ahmed, the youngest brother of Amjad and Azhar. Talat Jameel may be his formal name; the spelling is not confirmed."
+      ]
+    ]
+  },
+  "rashida-hameed": {
+    "aliases": [
+      "Rashida Azhar"
+    ],
+    "history": [
+      [
+        "Name",
+        "The family calls her Rashida Azhar, and a birth certificate for one of her children uses that name. Hameed may be her name before marriage; this is not confirmed."
+      ]
+    ]
+  },
+  "dr-abdul-karim": {
+    "history": [
+      [
+        "Family account",
+        "Husband of Nasira Zia. The family says he was the younger brother of Jahan Ara, wife of Abdul Aziz Siddique."
+      ]
+    ]
+  },
+  "samahat-bashir-ahmed-qureshi": {
+    "history": [
+      [
+        "Family account",
+        "Third of Bashir Ahmed Qureshi and Hurmat Bano's nine children. The family says she has passed away; the date is not known."
+      ]
+    ]
+  },
+  "hurmat-bano": {
+    "history": [
+      [
+        "Family account",
+        "Wife of Bashir Ahmed Qureshi and mother of nine, the eldest of them Tahira Ilyas. Her parents and birthplace are not known."
+      ]
+    ]
+  },
+  "jahan-ara-aziz-siddique": {
+    "history": [
+      [
+        "Family account",
+        "Wife of Abdul Aziz Siddique, known in the family as Bari Chachiji. The family says she was the older sister of Dr. Abdul Karim, Nasira Zia's husband. Their parents' names are not known, so the tree does not draw that link. She is a different person from the Jahan Ara married to Dr. Arshad Khan."
+      ]
+    ]
+  },
+  "abdul-aziz-siddique": {
+    "history": [
+      [
+        "Family account",
+        "Eldest of Abdul Ghani's seven children. He is a different person from the younger Abdul Aziz in this tree."
+      ]
+    ]
+  },
+  "safoora-begum": {
+    "history": [
+      [
+        "Family account",
+        "Second of Abdul Ghani's seven children, known in the family as Bari Khalaji. She did not marry and lived with her sister Bilquees in Raj Garh, Lahore."
+      ]
+    ]
+  },
+  "abdul-majeed-qureshi": {
+    "history": [
+      [
+        "Family account",
+        "Third of Abdul Ghani's seven children."
+      ]
+    ]
+  },
+  "bashir-ahmed-qureshi": {
+    "history": [
+      [
+        "Family account",
+        "Fourth of Abdul Ghani's seven children and the next older brother of Iqbal Begum. Father of Tahira Ilyas. He is a different person from Mohammad Bashir Khan, Iqbal's husband."
+      ]
+    ]
+  },
+  "bilquees-abdul-ghani": {
+    "aliases": [
+      "Bilqees"
+    ],
+    "history": [
+      [
+        "Family account",
+        "Sixth of Abdul Ghani's seven children. Lived in Raj Garh, Lahore."
+      ]
+    ]
+  },
+  "shafeeque-ahmed-qureshi": {
+    "occupation": "Aeronautical engineer (family account)",
+    "history": [
+      [
+        "Family account",
+        "Youngest of Abdul Ghani's seven children. The family says he was an aeronautical engineer who flew on aircraft carrying President Ayub Khan. His employer, role and dates are not known."
+      ]
+    ]
+  },
   "tahira-ilyas": {
     "photo": "tahira-ilyas",
+    "birthplace": "Narowal (family account)",
     "aliases": [
       "Tahira Amjad"
+    ],
+    "history": [
+      [
+        "Family account",
+        "Eldest of the nine children of Bashir Ahmed Qureshi and Hurmat Bano. She married Amjad Pervaiz Khan in November 1967, and they first lived in Chuharkana, now Farooqabad."
+      ],
+      [
+        "First cousins",
+        "Her father, Bashir Ahmed Qureshi, and Amjad's mother, Iqbal Begum, were brother and sister, both children of Abdul Ghani."
+      ]
     ]
   },
   "hammad-amjad-khan": {
@@ -437,7 +602,18 @@ const historicalRecords = {
     "photo": "atika-amjad"
   },
   "nathay-khan": {
+    "aliases": [
+      "Jeeran"
+    ],
     "history": [
+      [
+        "Nickname, family account",
+        "Remembered in the family as Jeeran, or Pua Jeeran. The spelling is uncertain."
+      ],
+      [
+        "Lahore, family account",
+        "The family says Nathay Khan and Muhammad Sadiq were cousins and that both lived in Mohallah Said Mitha, inside Lohari Gate, Lahore. How they were cousins is not known. It is not proof of the family's ancestral village."
+      ],
       [
         "Family account",
         "Father of Mohammad Sharif Khan, Razia Sultana, Mohammad Bashir Khan, Zakiya Sultana and Naseer Khan. His own parents, birthplace and migration date are not yet documented."
@@ -450,8 +626,7 @@ const historicalRecords = {
   },
   "wazeer-begum": {
     "aliases": [
-      "Naseer Begum",
-      "Nazeer Begum"
+      "Naseer Begum"
     ],
     "history": [
       [
@@ -460,13 +635,17 @@ const historicalRecords = {
       ],
       [
         "Name",
-        "Jazim's father and chachu give her name as Naseer or Nazeer Begum. An earlier version of this tree had Wazeer Begum. No document showing her name has been found yet."
+        "Jazim's father, chachu and grandmother all give her name as Nazeer Begum. Earlier versions of this tree had Wazeer Begum. No document showing her name has been found yet."
       ]
     ]
   },
   "abdul-ghani": {
     "occupation": "Overseer, Public Works Department (P.W.D.)",
     "history": [
+      [
+        "Family account",
+        "He had seven children. In order: Abdul Aziz Siddique, Safoora Begum, Abdul Majeed, Bashir Ahmed, Iqbal Begum, Bilquees and Shafeeque Ahmed. He is an ancestor of Jazim's family twice over, through Iqbal Begum and through Tahira Ilyas."
+      ],
       [
         "Documented relationship",
         "Iqbal Begum's British Indian passport, issued Peshawar, 19 April 1940, p. 5, identifies her father as Mr. Abdul Ghani and gives his occupation and address at Tank, D.I. Khan, North-West Frontier Province (now Khyber Pakhtunkhwa, Pakistan)."
@@ -504,12 +683,16 @@ const historicalRecords = {
     ],
     "history": [
       [
+        "Hajj, family account",
+        "He and Iqbal Begum performed Hajj together, returning in about 1980 or 1981. A family photo shows them garlanded on their return."
+      ],
+      [
         "Documented relationship",
         "Amjad Pervaiz Khan's 1983 Pakistani passport identifies his father as Mohammad Bashir Khan and gives Amjad's birthplace as Nakuru."
       ],
       [
         "Family account",
-        "Son of Nathay Khan and Naseer / Nazeer Begum; worked for the railway in Kenya, reportedly Mombasa. Exact employment history is not confirmed."
+        "Son of Nathay Khan and Nazeer Begum; worked for the railway in Kenya, reportedly Mombasa. Exact employment history is not confirmed."
       ],
       [
         "Possible Gazette evidence",
@@ -544,9 +727,11 @@ const historicalRecords = {
   "amjad-pervaiz-khan": {
     "photo": "amjad-pervaiz-khan",
     "born": "15 May 1942",
+    "died": "8 August 1988, Lahore",
     "birthplace": "Nakuru, Kenya",
-    "occupation": "Electrical engineer (WAPDA, family account)",
+    "occupation": "Electrical engineer; WAPDA overseer (family account)",
     "aliases": [
+      "Amjad Perwaiz Khan",
       "Amjad Parvez Khan",
       "Amjad Pervaiz"
     ],
@@ -556,8 +741,32 @@ const historicalRecords = {
     ],
     "history": [
       [
+        "WAPDA medal",
+        "A medal from the West Pakistan Water and Power Development Authority names Mr Amjad Pervaiz, for meritorious services on the Indus Basin Project, inaugurated November 1967. It does not say which canal or works he served on."
+      ],
+      [
+        "Which canal? Not confirmed",
+        "The Qadirabad–Balloki Link Canal is the strongest candidate, because it was built in the 1960s and he was living near it, at Chuharkana. The family also remembers a canal in Rahim Yar Khan. No record of his posting has been found."
+      ],
+      [
+        "School certificate",
+        "Passed the matriculation examination of March 1957 from No. 4 Government High School, Peshawar Cantt. The University of Peshawar certificate, dated 31 May 1957, gives his birth date as 15 May 1942 and his father as Mohammad Bashir Khan."
+      ],
+      [
+        "Training, partly documented",
+        "A Government of Pakistan technical training certificate survives, but its trade, date and centre are too faint to read. The family says he studied for his FSc at Islamia College, Peshawar, and then trained in Lahore."
+      ],
+      [
+        "Early work and marriage, family account",
+        "Worked as an overseer at WAPDA House, Lahore. He married Tahira Ilyas in November 1967 and moved into a company house in Chuharkana, now Farooqabad."
+      ],
+      [
+        "Death",
+        "A hospital certificate records his death in Lahore on 8 August 1988. He was 46."
+      ],
+      [
         "Work in Doha, family account",
-        "Worked as an electrical engineer on the Sheraton hotel in Doha, Qatar, known for its pyramid shape. The hotel opened in February 1982. His exact role, employer and dates are not yet documented."
+        "Worked as an electrical engineer on the Sheraton hotel in Doha, Qatar, known for its pyramid shape. The hotel opened in February 1982. The family remembers his employer in Qatar as SED and says he inspected electrical wiring in buildings. His exact role, employer and dates are not yet documented."
       ],
       [
         "Documented source",
@@ -569,7 +778,7 @@ const historicalRecords = {
       ],
       [
         "Conflicting birth dates",
-        "The earlier family tree recorded 5 May 1942; Iqbal Begum's passport p. 2 lists a child whose name appears Amjed/Ahmed with 6 May 1942. The 1983 passport date is used for display, not as a conclusion that the birth registration matches."
+        "The earlier family tree recorded 5 May 1942; Iqbal Begum's passport p. 2 lists a child whose name appears Amjed/Ahmed with 6 May 1942. The 1957 school certificate and the 1983 passport both say 15 May 1942, so that date is shown. His birth registration has not been found."
       ],
       [
         "Research lead",
@@ -599,6 +808,10 @@ const historicalRecords = {
   "azhar-iqbal-khan": {
     "photo": "azhar-iqbal-khan",
     "history": [
+      [
+        "Documented relationship",
+        "A Punjab birth certificate for one of his children, registered late in 2013, names his father as Muhammad Bashir Khan."
+      ],
       [
         "Family account",
         "Born in Kenya; brother of Amjad Pervaiz Khan."
@@ -670,6 +883,10 @@ const historicalRecords = {
     "born": "1897",
     "died": "1968",
     "history": [
+      [
+        "Link to Nathay Khan, family account",
+        "The family says he and Nathay Khan were cousins and that both lived in Mohallah Said Mitha, inside Lohari Gate, Lahore. Their shared ancestor is not known, so the tree does not draw that link."
+      ],
       [
         "Family account",
         "Father of Hakam Ali. Migrated to Kenya in 1920, retired in 1947 and returned to his ancestral house in Sayed Mitha Bazaar, Lahore, before Partition."
@@ -819,9 +1036,14 @@ const journey = [
   { when: "April 1940", where: "Lahore and Peshawar", text: "Zakiya and Iqbal are given passports for Kenya, 17 days apart.", proof: "Passport", ids: ["zakiya-sultana", "iqbal-begum"] },
   { when: "18 May 1940", where: "Mombasa, Kenya", text: "Iqbal Begum's passport is stamped by the immigration office at the port.", proof: "Passport", ids: ["iqbal-begum"] },
   { when: "May 1942", where: "Nakuru, Kenya", text: "Amjad Pervaiz Khan is born, the son of Mohammad Bashir Khan.", proof: "Passport", ids: ["amjad-pervaiz-khan", "mohammad-basheer-khan"] },
+  { when: "1946", where: "Narowal", text: "Tahira Ilyas is born, the eldest of Bashir Ahmed Qureshi and Hurmat Bano's nine children.", proof: "Family account", ids: ["tahira-ilyas", "bashir-ahmed-qureshi", "hurmat-bano"] },
   { when: "September 1946", where: "Mombasa to Bombay", text: "Iqbal Begum travels to India with four children, holding a permit to return to Kenya.", proof: "Passport", ids: ["iqbal-begum"] },
   { when: "1947", where: "Kenya to Lahore", text: "Muhammad Sadiq retires, and Hakam Ali's family goes home with him to the old city.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali", "zakiya-sultana"] },
+  { when: "March 1957", where: "Peshawar", text: "Amjad Pervaiz Khan passes his matriculation from No. 4 Government High School.", proof: "School certificate", ids: ["amjad-pervaiz-khan"] },
+  { when: "November 1967", where: "Chuharkana, now Farooqabad", text: "Amjad marries his cousin Tahira, and they move into a company house. A WAPDA medal honours his service on the Indus Basin Project, inaugurated the same month.", proof: "Medal and family account", ids: ["amjad-pervaiz-khan", "tahira-ilyas"] },
+  { when: "About 1980", where: "Return from Hajj", text: "Mohammad Bashir Khan and Iqbal Begum come home from Hajj and are welcomed with garlands.", proof: "Family photo and account", ids: ["mohammad-basheer-khan", "iqbal-begum"] },
   { when: "Early 1980s", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, works on the pyramid-shaped Sheraton hotel. His Pakistani passport is issued in Doha in April 1983.", proof: "Passport and family account", ids: ["amjad-pervaiz-khan"] },
+  { when: "August 1988", where: "Lahore", text: "Amjad Pervaiz Khan dies in Lahore, aged 46.", proof: "Hospital certificate", ids: ["amjad-pervaiz-khan"] },
 ];
 
 /* ---------- Family links ---------- */
@@ -879,7 +1101,10 @@ const BRANCH_ROOTS = {
   basheer: "mohammad-basheer-khan",
   zakiya: "zakiya-sultana",
   naseer: "naseer-khan",
+  qureshi: "abdul-ghani",
 };
+// Where each branch is named on the full map, if not on its first person.
+const BRANCH_LABEL_AT = { qureshi: "bashir-ahmed-qureshi" };
 const VIEWS = [
   ["main", "Main line"],
   ["sharif", "Sharif"],
@@ -887,6 +1112,7 @@ const VIEWS = [
   ["basheer", "Bashir"],
   ["zakiya", "Zakiya"],
   ["naseer", "Naseer"],
+  ["qureshi", "Qureshi"],
   ["all", "Everyone"],
   ["direct", "Direct ancestors"],
   ["connected", "Marriages within the family"],
@@ -930,6 +1156,13 @@ function setView(view) {
       for (const relative of [id, ...getAncestors(id), ...getChildren(id)]) state.included.add(relative);
     }
     state.open = new Set(everyone);
+  } else if (view === "qureshi") {
+    // Abdul Ghani's children and grandchildren. Of Iqbal Begum's children, only Tahira's husband is
+    // shown here; the rest are in the Bashir view.
+    const children = getChildren(BRANCH_ROOTS.qureshi);
+    const grandchildren = children.flatMap(getChildren).filter((id) => !descendants.has(id));
+    state.included = new Set([ROOT_ID, BRANCH_ROOTS.qureshi, ...[ROOT_ID, ...children, ...grandchildren].flatMap(getSpouseIds), ...children, ...grandchildren]);
+    state.open = new Set(everyone);
   } else {
     const root = BRANCH_ROOTS[view];
     state.open = new Set([ROOT_ID, root, ...getDescendants(root)]);
@@ -938,7 +1171,7 @@ function setView(view) {
   hideDetails();
   render();
   const branchRoot = BRANCH_ROOTS[view];
-  frame(branchRoot ? [branchRoot, ...getSpouseIds(branchRoot), ...getDescendants(branchRoot)] : [...layout.keys()], branchRoot || ROOT_ID);
+  frame(branchRoot ? [branchRoot, ...getSpouseIds(branchRoot), ...getDescendants(branchRoot)] : [...layout.keys()], branchRoot || ROOT_ID, view === "qureshi" && window.innerWidth > 760 ? 0.55 : undefined);
 }
 
 const FOCUS_PARENT = "hammad-amjad-khan";
@@ -953,6 +1186,8 @@ function buildLayout() {
   toggles = [];
   streams = [];
 
+  const marriedIn = (id) => !descendants.has(id) && getSpouseIds(id).some((spouseId) => descendants.has(spouseId) && shown(spouseId));
+
   function makeUnit(id) {
     placed.add(id);
     const unit = { id, stacked: [], side: [], kin: [], kids: [], inLaws: [] };
@@ -965,6 +1200,12 @@ function buildLayout() {
         placed.add(partnerId);
         const birth = (childUnions.get(partnerId) || [])[0];
         const inLawIds = birth ? birth.partners.filter(shown) : [];
+        if (inLawIds.length && descendants.has(id) && placed.has(inLawIds[0])) {
+          // Their parents are already on the tree as someone else's relatives.
+          unit.side.push(partnerId);
+          farBirths.push({ parentId: inLawIds[0], childId: partnerId });
+          continue;
+        }
         if (!inLawIds.length || !descendants.has(id)) {
           unit.stacked.push(partnerId);
           continue;
@@ -973,16 +1214,18 @@ function buildLayout() {
         inLawIds.forEach((inLawId) => placed.add(inLawId));
         const siblings = birth.children.filter((childId) => childId !== partnerId && shown(childId));
         const isOpen = state.open.has(inLawIds[0]) && siblings.length > 0;
-        if (isOpen) {
-          unit.kin.push(...siblings);
-          siblings.forEach((siblingId) => placed.add(siblingId));
-        }
-        unit.inLaws.push({ ids: inLawIds, partnerId, siblings, isOpen });
+        // Closed families still show anyone whose own child married back into the tree.
+        const visible = siblings.filter((siblingId) => isOpen || getChildren(siblingId).some(marriedIn));
+        const kin = visible.map(makeUnit);
+        unit.kin.push(...kin.filter((item) => !item.kids.length), ...kin.filter((item) => item.kids.length));
+        unit.inLaws.push({ ids: inLawIds, partnerId, siblings, visible, isOpen });
       }
       if (unionAnchor(union, shown) === id) {
         const visible = union.children.filter(shown);
-        childCount += visible.length;
-        childIds.push(...visible);
+        // Someone who married into the tree is drawn beside their spouse instead.
+        const here = descendants.has(id) ? visible : visible.filter((childId) => !marriedIn(childId));
+        if (here.length) childCount += visible.length;
+        childIds.push(...here);
       }
     }
 
@@ -1010,11 +1253,29 @@ function buildLayout() {
     return [...kids.filter((kid) => !isSingle(kid)), ...columns];
   }
 
+  farBirths.length = 0;
   const root = makeUnit(ROOT_ID);
   measure(root);
   position(root, 0, 0);
 
+  // The unit with its children, then any relatives of a spouse in the free space to the right.
   function measure(unit) {
+    const contour = measureOwn(unit);
+    for (const kin of unit.kin) {
+      const kinContour = measure(kin);
+      kin.dx = -Infinity;
+      kinContour.forEach(([left], depth) => {
+        if (contour[depth]) kin.dx = Math.max(kin.dx, contour[depth][1] + GAP.x + (depth ? 26 : 0) - left);
+      });
+      kinContour.forEach(([left, right], depth) => {
+        if (!contour[depth]) contour[depth] = [left + kin.dx, right + kin.dx];
+        else contour[depth][1] = Math.max(contour[depth][1], right + kin.dx);
+      });
+    }
+    return contour;
+  }
+
+  function measureOwn(unit) {
     const half = CARD.width / 2;
     unit.left = -half;
     unit.right = half;
@@ -1022,7 +1283,6 @@ function buildLayout() {
       unit.left = -(CARD.width + GAP.side / 2);
       unit.right = CARD.width + GAP.side / 2;
     }
-    unit.right += unit.kin.length * (CARD.width + GAP.x);
 
     const generation = people.get(unit.id).generation;
     const bareLeaves = unit.kids.length > 2 && generation === 4;
@@ -1078,7 +1338,7 @@ function buildLayout() {
       put(partnerId, centreX + pairShift, y);
       streams.push({ kind: "marriage", from: unit.id, to: partnerId, x1: ownX + CARD.width / 2, y1: y + CARD.height / 2, x2: centreX + pairShift - CARD.width / 2, y2: y + CARD.height / 2 });
     });
-    unit.kin.forEach((id, index) => put(id, centreX + pairShift + (index + 1) * (CARD.width + GAP.x), y));
+    unit.kin.forEach((kin) => position(kin, centreX + kin.dx, y));
 
     const sourceY = bottom + 16;
     if (unit.childCount) toggles.push({ id: unit.id, x: centreX, y: sourceY, count: unit.childCount, isOpen: unit.isOpen });
@@ -1113,6 +1373,7 @@ function buildLayout() {
 }
 
 const lateUnits = [];
+const farBirths = []; // people who married in, whose parents are drawn elsewhere on the tree
 
 // Parents of people who married in go on the row above, in the nearest free space.
 function placeInLaws() {
@@ -1142,11 +1403,23 @@ function placeInLaws() {
       const hasToggle = group.siblings.length > 0;
       if (hasToggle) toggles.push({ id: mainId, x: centre, y: bottom + 16, count: group.siblings.length + 1, isOpen: group.isOpen });
       const startY = hasToggle ? bottom + 28 : bottom;
-      for (const childId of [group.partnerId, ...(group.isOpen ? group.siblings : [])]) {
+      for (const childId of [group.partnerId, ...group.visible]) {
         const box = layout.get(childId);
         streams.push({ kind: "child", from: mainId, to: childId, x1: centre, y1: startY, x2: box.x + CARD.width / 2, y2: box.y });
       }
     }
+  }
+}
+
+function addFarBirths() {
+  for (const { parentId, childId } of farBirths) {
+    const parent = layout.get(parentId);
+    const child = layout.get(childId);
+    if (!parent || !child) continue;
+    const toggle = toggles.find((item) => item.id === parentId);
+    const spouses = getSpouseIds(parentId).filter((id) => layout.has(id)).length;
+    const startY = toggle ? toggle.y + 12 : parent.y + CARD.height + spouses * (CARD.spouse + CARD.spouseGap);
+    streams.push({ kind: "child", from: parentId, to: childId, x1: parent.x + CARD.width / 2, y1: startY, x2: child.x + CARD.width / 2, y2: child.y });
   }
 }
 
@@ -1233,6 +1506,7 @@ function render() {
   const before = new Map([...layout].map(([id, box]) => [id, box]));
   buildLayout();
   placeInLaws();
+  addFarBirths();
   addCrossMarriages();
   renderStreams();
   renderNodes(before);
@@ -1341,7 +1615,7 @@ function renderStreams() {
   const lit = highlighted();
   const shapes = streams.map((stream) => {
     const isLit = lit?.has(stream.from) && lit.has(stream.to);
-    const branch = stream.kind === "cross" ? "cross" : branchOf(stream.to);
+    const branch = stream.kind === "cross" ? "cross" : branchOf(descendants.has(stream.from) ? stream.to : stream.from);
     const classes = `stream ${stream.kind} branch-${branch}${isLit ? " is-lit" : ""}${lit && !isLit ? " is-muted" : ""}`;
     if (stream.kind === "marriage") return `<path class="${classes} thread" d="M ${stream.x1} ${stream.y1} L ${stream.x2} ${stream.y2}"/>`;
     if (stream.kind === "cross") {
@@ -1383,7 +1657,7 @@ function applyTransform(glide = false) {
 // When cards are too small to read, name the branches instead.
 function renderBranchNames(glide) {
   if (!branchNamesEl.children.length) {
-    branchNamesEl.innerHTML = Object.entries(BRANCH_ROOTS).map(([branch, id]) => `<li class="branch-${branch}" data-root="${id}">${escapeHtml(people.get(id).name)}</li>`).join("");
+    branchNamesEl.innerHTML = Object.entries(BRANCH_ROOTS).map(([branch, id]) => `<li class="branch-${branch}" data-root="${BRANCH_LABEL_AT[branch] || id}">${escapeHtml(people.get(BRANCH_LABEL_AT[branch] || id).name)}</li>`).join("");
   }
   branchNamesEl.classList.toggle("is-shown", state.zoom < 0.34 && state.view === "all" && !highlighted());
   for (const item of branchNamesEl.children) {
@@ -1675,6 +1949,7 @@ function reveal(id) {
     if (birth) state.open.add(birth.partners[0]);
     const linkId = (birth ? birth.children : getChildren(id)).find((childId) => getSpouseIds(childId).some((spouseId) => descendants.has(spouseId)));
     if (linkId) reveal(linkId);
+    else if (!birth) getSpouseIds(id).slice(0, 1).forEach(reveal);
   }
 }
 
@@ -1924,12 +2199,12 @@ const closeButton = `<button class="detail-close" type="button" aria-label="Clos
 
 function renderDetails(id) {
   const person = people.get(id);
-  const line = descendants.has(id) ? bloodLine(id) : [];
+  const line = bloodLine(id);
   const facts = [
     ["Born", [person.born, person.birthplace].filter(Boolean).join(", ")],
     ["Died", person.died],
     ["Work", person.occupation],
-    ["Other spellings", person.aliases?.join(", ")],
+    ["Also known as", person.aliases?.join(", ")],
     ["Reported birth name, unverified", person.reportedNames?.[0]],
   ].filter(([, value]) => value);
   const spouses = getSpouses(id);

@@ -10,22 +10,33 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 4. Never add passport numbers or full passport scans. This repository is public.
 5. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 5)
+## Where the site stands (after update 6)
 
-- 141 people, 40 marriages, 5 generations, starting from Nathay Khan.
+- 157 people, 42 marriages, 5 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
-- Features: flowing tree, nine views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
+- Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
 - Portraits so far: Amjad Pervaiz Khan, Tahira Ilyas, Azhar Iqbal Khan, Nasira Zia, Hammad Amjad Khan, Farjad Amjad Khan, Atika Amjad.
 - To add a portrait: put `name.jpg` and a square `name-face.jpg` in `photos/`, then add `"photo": "name"` to that person's entry in `historicalRecords`.
 
 ## Still unknown
 
 - Nathay Khan's father and the family's ancestral village.
-- Whether Nathay Khan's wife was Naseer or Nazeer Begum.
+- How Nathay Khan and Muhammad Sadiq were cousins, and who their shared ancestor was.
+- The names of Abdul Ghani's wife and parents, and of Hurmat Bano's parents.
 - Whether the Kenya Gazette entries for Bashir and Sharif Khan are our relatives. They are possible matches only.
-- Amjad Pervaiz Khan's employer, role and dates in Doha, and which canal his medal was for.
+- Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 6. 29 December 2026, Claude (evidence gathered by Jazim, his family and ChatGPT)
+- Added 16 people from Abdul Ghani's Qureshi family: six more children, two wives and eight more grandchildren. Source: Jazim's grandmother. New IDs only; no existing ID changed. (`app.js`)
+- Tahira Ilyas now has her parents, Bashir Ahmed Qureshi and Hurmat Bano, so the tree shows that she and Amjad Pervaiz Khan were first cousins.
+- Amjad Pervaiz Khan: fixed an old birth date of 5 May 1942 to 15 May 1942; added his school certificate, training, WAPDA medal, marriage, reported work in Qatar and death in 1988. Documented and family-reported facts are labelled separately.
+- Nathay Khan's wife is now Nazeer Begum. Displayed names are now Sohail Ahmed and Tayyaba; older names still work in search.
+- Added notes for Nathay Khan, Muhammad Sadiq, Abdul Ghani, Mohammad Bashir Khan, Azhar Iqbal Khan, Rashida Hameed and Dr. Abdul Karim.
+- Added five stops to "Our journey" and a Qureshi view. The layout can now draw a second family that joins the tree in two places. (`app.js`, `styles.css`)
+- Left out on purpose: exact birth dates of living relatives, Bilquees's son, Kalay Khan, and Kenya Gazette names as family members.
+- Claude worked from ChatGPT's written handoff and has not seen the school certificate, medal, birth certificate or hospital certificate.
 
 ### 5. 28 December 2026, Claude
 - Added a portrait of Nasira Zia. (`app.js`, `photos/`)
