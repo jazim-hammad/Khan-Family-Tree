@@ -7,15 +7,16 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 1. Newest entry goes at the top of the log. Give it the next number, the date and who did it.
 2. Start from the latest files on GitHub, never from an older copy.
 3. List what changed and which files. Say what is confirmed, what is family memory and what is only possible.
-4. Never add passport numbers or full passport scans. This repository is public.
-5. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
+4. Recent photos of living relatives, and any photo of someone who is a child now, stay private. Do not add them unless Jazim says so.
+5. Never add passport numbers or full passport scans. This repository is public.
+6. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 7)
+## Where the site stands (after update 8)
 
 - 157 people, 42 marriages, 5 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
 - Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
-- 28 people have portraits. Four whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
+- 36 people have portraits. Eight whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
 - To add a portrait: put `name.jpg` and a square `name-face.jpg` in `photos/`, then add `"photo": "name"` to that person's entry in `historicalRecords`.
 
 ## Still unknown
@@ -27,6 +28,11 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 8. 29 December 2026, Claude (photos and names from Jazim)
+- Added old portraits of Jazim, Aleeza Noor, Samiha, Saima (Farjad's wife), Tehmina, Shahzad Hashmi, Fatima Hashmi and Amjad Bilal Hashmi, and a clearer one of Farina. (`app.js`, `photos/`)
+- Added four more whole family photos. (`app.js`, `photos/family/`)
+- Recent photos were left out on purpose, to keep living relatives private. See rule 4.
 
 ### 7. 29 December 2026, Claude (photos and names from Jazim)
 - Added 21 portraits: Abdul Ghani and his children, Hurmat Bano, Jahan Ara (wife of Abdul Aziz Siddique), Alia, Samahat, Abid, Firasat, Mohammad Bashir Khan, Tehsin Afza, Sohail, Tayyaba, Rashida, Farina and Dr. Abdul Karim. (`app.js`, `photos/`)

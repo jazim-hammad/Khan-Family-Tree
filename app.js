@@ -462,6 +462,30 @@ const unions = [
 // Historical sources and family testimony are deliberately kept separate from graph links.
 // Full passport scans and passport numbers are not published in this public repository.
 const historicalRecords = {
+  "amjad-bilal-hashmi": {
+    "photo": "amjad-bilal-hashmi"
+  },
+  "fatima-hashmi": {
+    "photo": "fatima-hashmi"
+  },
+  "shahzad-hashmi": {
+    "photo": "shahzad-hashmi"
+  },
+  "tehmina-azhar-khan": {
+    "photo": "tehmina-azhar-khan"
+  },
+  "saima-farjad": {
+    "photo": "saima-farjad"
+  },
+  "samiha-amjad": {
+    "photo": "samiha-amjad"
+  },
+  "aleeza-noor": {
+    "photo": "aleeza-noor"
+  },
+  "jazim-hammad-khan": {
+    "photo": "jazim-hammad-khan"
+  },
   "farina-azhar-khan": {
     "photo": "farina-azhar-khan"
   },
@@ -1073,6 +1097,10 @@ const familyPhotos = [
   { file: "amjad-with-baby-hammad", caption: "Amjad Pervaiz Khan holding his son Hammad.", ids: ["amjad-pervaiz-khan", "hammad-amjad-khan"] },
   { file: "bashir-iqbal-garlands", caption: "Mohammad Bashir Khan and Iqbal Begum in garlands, with Sohail on the left and Tayyaba on the right.", ids: ["mohammad-basheer-khan", "iqbal-begum", "talat-jameel-sohail", "tayaba"] },
   { file: "rashida-farina-azhar", caption: "Rashida and Azhar Iqbal Khan with their daughter Farina.", ids: ["rashida-hameed", "farina-azhar-khan", "azhar-iqbal-khan"] },
+  { file: "rashida-azhar-iqbal-family", caption: "Left to right: Rashida, Azhar Iqbal Khan, Iqbal Begum, Sohail, Tayyaba and Tahira.", ids: ["iqbal-begum", "rashida-hameed", "azhar-iqbal-khan", "talat-jameel-sohail", "tayaba", "tahira-ilyas"] },
+  { file: "tahira-with-family", caption: "Back: Farjad, Samiha, little Aleeza and Hammad. Front: Saima, Tahira and Farina.", ids: ["tahira-ilyas", "farjad-amjad-khan", "samiha-amjad", "hammad-amjad-khan", "saima-farjad", "farina-azhar-khan", "aleeza-noor"] },
+  { file: "rashida-with-grandchildren", caption: "Rashida with her grandchildren: Amjad Bilal in black, baby Jazim in white, Aleeza in yellow and Fatima in blue.", ids: ["rashida-hameed", "amjad-bilal-hashmi", "jazim-hammad-khan", "aleeza-noor", "fatima-hashmi"] },
+  { file: "cake-cutting", caption: "Cutting the cake, left to right: Jazim, Aleeza, Tehmina, Amjad Bilal, Fatima and Shahzad Hashmi.", ids: ["jazim-hammad-khan", "aleeza-noor", "tehmina-azhar-khan", "amjad-bilal-hashmi", "fatima-hashmi", "shahzad-hashmi"] },
 ];
 
 // The family's moves, oldest first. "proof" says how sure we are of each one.
