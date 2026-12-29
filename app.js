@@ -578,6 +578,7 @@ const historicalRecords = {
     ]
   },
   "nasira-zia": {
+    "photo": "nasira-zia",
     "born": "1941 (passport entry)",
     "history": [
       [
