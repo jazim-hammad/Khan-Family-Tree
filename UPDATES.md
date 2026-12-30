@@ -12,9 +12,9 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 6. Never add passport numbers or full passport scans. This repository is public.
 7. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 11)
+## Where the site stands (after update 12)
 
-- 165 people, 45 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
+- 224 people, 60 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
 - Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
 - 51 people have portraits. Thirteen whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
@@ -24,13 +24,29 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 
 - Nathay Khan's father and the family's ancestral village.
 - How Nathay Khan and Muhammad Sadiq were cousins, and who their shared ancestor was.
-- The parents of Abdul Ghani, Ramzan Bibi and Hurmat Bano, and whether Ramzan Bibi was the mother of all seven of Abdul Ghani's children.
-- Whether Mohammad Bashir Khan was born in Lahore or Kenya.
+- The parents of Abdul Ghani, Ramzan Bibi and Hurmat Bano, and Rashida Azhar's mother, brothers and sisters.
+- Alia's husband (possibly Naeem), and the husband of Naheed Akhter.
+- Children not named yet for Naheed, Nudrat, Usman, Nosheen, Saima Karim, Sadaf, Alia and Qudsia.
+- Whether Fehmeeda, Naseer Khan's wife, was Muhammad Sadiq's daughter.
+- Whether Mohammad Bashir Khan and Hakam Ali were born in Lahore or Kenya.
 - The details of the family's fish business in Kenya, and the papers for Ramzan Ashiana.
 - Whether the Kenya Gazette entries for Bashir and Sharif Khan are our relatives. They are possible matches only.
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 12. 30 December 2026, Claude (family testimony from Jazim, compiled by ChatGPT)
+- Added 59 people and 15 marriages. (`app.js`)
+  - Saadia and Hameed Akhtar's children, Saba, Huma, Lalarukh, Bushra and Umair, and Saba's children Meesha and Faris Shafi. Public biographies confirm the parents, Saba's children and Hameed Akhtar's dates.
+  - The families of Tahira Ilyas's brothers and sisters.
+  - Children of Dr. Abdul Rehman, Saima, Sadaf, Nasir, Nudrat, Usman and Nosheen.
+  - Rashida Azhar's father Mirza Abdul Hameed and grandfather Mirza Abdul Majeed, and Dr. Abdul Karim's father Qazi Abdul Aziz.
+- Linked people already on the tree instead of repeating them: Samina is Naheed Akhter's daughter; Abdul Moeez (ID `abdul-mueez`) is Afia and Sajid's son; Anum Firasat is Musa Khan's wife and Delara's mother.
+- Ramzan Bibi is confirmed by the family as the mother of all seven of Abdul Ghani's children.
+- Azhar Iqbal Khan's childhood name, Asad Parvez, is confirmed by the family. Fakhara is now spelled Fakhra Parveen. Hakam Ali's birthplace is marked unresolved.
+- Amjad Pervaiz Khan: electrician's trade test passed with credit, 30 April 1962. Claude has not seen the clearer photo of the certificate.
+- The layout can now draw cousin marriages inside a family that joined by marriage, families that join in several places, and more than one generation of in-laws. Marriages that ended are marked `former: true`.
+- Left out on purpose: unnamed children, possible new babies, Meesha Shafi's children, the Nairobi house, and Naeem as Alia's husband.
 
 ### 11. 30 December 2026, Claude (from Tahira Ilyas and Jazim)
 - Family testimony from Tahira Ilyas, labelled as such: Nathay Khan died before November 1967; Nazeer Begum died in the late 1970s; Mohammad Sharif Khan was the eldest, born in Kenya in about 1900; the family had a fish business in Kenya.
