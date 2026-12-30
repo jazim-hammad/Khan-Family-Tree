@@ -8,12 +8,13 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 2. Start from the latest files on GitHub, never from an older copy.
 3. List what changed and which files. Say what is confirmed, what is family memory and what is only possible.
 4. Recent photos of living relatives, and any photo of someone who is a child now, stay private. Do not add them unless Jazim says so.
-5. Never add passport numbers or full passport scans. This repository is public.
-6. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
+5. Names and family links of living relatives are fine. Leave out their work permits, travel and exact birth dates.
+6. Never add passport numbers or full passport scans. This repository is public.
+7. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 8)
+## Where the site stands (after update 10)
 
-- 157 people, 42 marriages, 5 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
+- 163 people, 43 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
 - Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
 - 36 people have portraits. Eight whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
@@ -28,6 +29,22 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 10. 30 December 2026, Claude (approved by Jazim)
+- Added Abdullah (Fatima Hashmi's husband), Imran Khalid's sons Musa Khan, Muhib and Munzir, Musa's daughter Delara Khan, and Bilquees's son Danish. Mothers and surnames that have not been stated are left blank. The tree now has a sixth generation. (`app.js`)
+- Added earlier names for Saad, Sohail, Tayyaba and Fatima. They work in search. (`formerNames` in `app.js`)
+- Claude has now read pages 1 to 3, 6 and 7 of Mohammad Bashir Khan's 1979 passport. The father's name is spelled Mian Nathey Khan, and the shop is written Khanson's Paint Dealer, Ferozepur Road, Lahore.
+- Removed Azhar Iqbal Khan's 1976 travel, because he is living.
+- Asked search engines not to list the site. (`index.html`) The site and this repository can still be opened by anyone with the link.
+
+### 9. 30 December 2026, Claude (research by Jazim, his family and ChatGPT)
+- Mohammad Bashir Khan: added his birth (15 September 1915, Lahore), his paint business, and his father's name as written in his 1979 passport, Mian Nathay Khan. That father and son link is now documented.
+- Moved the nickname Jeeran from Nathay Khan to Nazeer Begum, where it belongs.
+- Muhammad Sadiq's details now show Wazir Mohammad as a possible father. He is not a person in the tree and is not counted or used in relationships. (`possibleParent` in `app.js`, `styles.css`)
+- Updated Iqbal Begum, Azhar Iqbal Khan, Mohammad Sharif Khan, Sadia, Sohail Ahmed and Hakam Ali. Rashida now shows as Rashida Azhar; her ID is unchanged.
+- "Our journey": five new stops. The vague "About 1980" Hajj is now 1979, from passports. The garland photo is undated.
+- Held back until the people concerned agree: new marriages, new people and childhood names of living relatives, their exact birth dates, and their travel and work permits.
+- Claude worked from ChatGPT's written handoff and has not seen the 1979 and later passports.
 
 ### 8. 29 December 2026, Claude (photos and names from Jazim)
 - Added old portraits of Jazim, Aleeza Noor, Samiha, Saima (Farjad's wife), Tehmina, Shahzad Hashmi, Fatima Hashmi and Amjad Bilal Hashmi, and a clearer one of Farina. (`app.js`, `photos/`)
