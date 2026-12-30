@@ -7,28 +7,40 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 1. Newest entry goes at the top of the log. Give it the next number, the date and who did it.
 2. Start from the latest files on GitHub, never from an older copy.
 3. List what changed and which files. Say what is confirmed, what is family memory and what is only possible.
-4. Recent photos of living relatives, and any photo of someone who is a child now, stay private. Do not add them unless Jazim says so.
+4. Jazim approved recent photos of adult relatives on 30 December 2026. Photos of anyone who is a child now stay private.
 5. Names and family links of living relatives are fine. Leave out their work permits, travel and exact birth dates.
 6. Never add passport numbers or full passport scans. This repository is public.
 7. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 10)
+## Where the site stands (after update 11)
 
-- 163 people, 43 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
+- 165 people, 45 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
 - Features: flowing tree, ten views, search, details panel, relationship finder, "Our journey" timeline, a link for each person, portraits.
-- 36 people have portraits. Eight whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
+- 51 people have portraits. Thirteen whole photos are in `photos/family/`, listed in `familyPhotos` in `app.js`.
 - To add a portrait: put `name.jpg` and a square `name-face.jpg` in `photos/`, then add `"photo": "name"` to that person's entry in `historicalRecords`.
 
 ## Still unknown
 
 - Nathay Khan's father and the family's ancestral village.
 - How Nathay Khan and Muhammad Sadiq were cousins, and who their shared ancestor was.
-- The names of Abdul Ghani's wife and parents, and of Hurmat Bano's parents.
+- The parents of Abdul Ghani, Ramzan Bibi and Hurmat Bano, and whether Ramzan Bibi was the mother of all seven of Abdul Ghani's children.
+- Whether Mohammad Bashir Khan was born in Lahore or Kenya.
+- The details of the family's fish business in Kenya, and the papers for Ramzan Ashiana.
 - Whether the Kenya Gazette entries for Bashir and Sharif Khan are our relatives. They are possible matches only.
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 11. 30 December 2026, Claude (from Tahira Ilyas and Jazim)
+- Family testimony from Tahira Ilyas, labelled as such: Nathay Khan died before November 1967; Nazeer Begum died in the late 1970s; Mohammad Sharif Khan was the eldest, born in Kenya in about 1900; the family had a fish business in Kenya.
+- Mohammad Bashir Khan's birthplace is now unresolved: Lahore in his passport, Kenya in the family account. The earlier idea that the family moved to Kenya between 1915 and 1918 is withdrawn.
+- New person: Ramzan Bibi, wife of Abdul Ghani. She is linked as mother of Bashir Ahmed Qureshi only. To link the others, edit `onlyParentOf` in the `abdul-ghani-iqbal` union in `app.js`.
+- New person: Hameed Akhtar, husband of Saadia Hameed (shown before as Sadia; her ID is still `sadia`).
+- Added the house Ramzan Ashiana, and Bashir Ahmed Qureshi's estimated birth year, about 1905, marked uncertain.
+- "Our journey" now starts in about 1900 and ends with two undated notes.
+- Added 15 portraits, a newer one of Aleeza Noor, and five whole photos. (`photos/`)
+- Not added: Saba. Claude has not been told how she is related.
 
 ### 10. 30 December 2026, Claude (approved by Jazim)
 - Added Abdullah (Fatima Hashmi's husband), Imran Khalid's sons Musa Khan, Muhib and Munzir, Musa's daughter Delara Khan, and Bilquees's son Danish. Mothers and surnames that have not been stated are left blank. The tree now has a sixth generation. (`app.js`)

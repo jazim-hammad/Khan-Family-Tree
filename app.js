@@ -13,6 +13,8 @@ const branchLabels = {
 };
 
 const familyLineById = {
+  "ramzan-bibi": "Qureshi family",
+  "hameed-akhtar": "Khan family",
   "abdullah-fatima": "Hashmi family",
   "musa-khan": "Khalid family",
   "muhib-imran": "Khalid family",
@@ -179,6 +181,7 @@ const peopleList = [
   { id: "nathay-khan", name: "Nathay Khan", branch: "root", generation: 1 },
   { id: "wazeer-begum", name: "Nazeer Begum", branch: "root", generation: 1 },
   { id: "abdul-ghani", name: "Abdul Ghani", branch: "qureshi", generation: 1 },
+  { id: "ramzan-bibi", name: "Ramzan Bibi", branch: "qureshi", generation: 1 },
   { id: "muhammad-sadiq", name: "Muhammad Sadiq", branch: "zakiya", generation: 1 },
   { id: "ameer-begum", name: "Ameer Begum", branch: "zakiya", generation: 1 },
 
@@ -200,7 +203,8 @@ const peopleList = [
   { id: "mohammad-ashraf", name: "Mohammad Ashraf", branch: "sharif", generation: 3 },
   { id: "shamim", name: "Shamim", branch: "partner", generation: 3 },
   { id: "naaz", name: "Naaz", branch: "partner", generation: 3 },
-  { id: "sadia", name: "Sadia", branch: "sharif", generation: 3 },
+  { id: "sadia", name: "Saadia Hameed", branch: "sharif", generation: 3 },
+  { id: "hameed-akhtar", name: "Hameed Akhtar", branch: "partner", generation: 3 },
   { id: "asifa", name: "Asifa", branch: "sharif", generation: 3 },
   { id: "shakeela", name: "Shakeela", branch: "sharif", generation: 3 },
   { id: "fouzia", name: "Fouzia", branch: "sharif", generation: 3 },
@@ -367,7 +371,9 @@ const unions = [
   },
   {
     id: "abdul-ghani-iqbal",
-    partners: ["abdul-ghani"],
+    partners: ["abdul-ghani", "ramzan-bibi"],
+    // She is confirmed as the mother of Bashir Ahmed only. Add the others here once the family confirms.
+    onlyParentOf: { "ramzan-bibi": ["bashir-ahmed-qureshi"] },
     children: ["abdul-aziz-siddique", "safoora-begum", "abdul-majeed-qureshi", "bashir-ahmed-qureshi", "iqbal-begum", "bilquees-abdul-ghani", "shafeeque-ahmed-qureshi"],
   },
   { id: "aziz-jahan-ara", partners: ["abdul-aziz-siddique", "jahan-ara-aziz-siddique"], children: [] },
@@ -387,6 +393,7 @@ const unions = [
     spouseLabel: "Spouse unknown",
     children: ["dr-arshad-khan", "mohammad-ashraf", "sadia", "asifa", "shakeela", "fouzia"],
   },
+  { id: "sadia-hameed", partners: ["sadia", "hameed-akhtar"], children: [] },
   { id: "dr-arshad-jahan", partners: ["dr-arshad-khan", "jahan-ara"], children: [] },
   { id: "ashraf-shamim", partners: ["mohammad-ashraf", "shamim"], children: [] },
   { id: "ashraf-naaz", partners: ["mohammad-ashraf", "naaz"], children: [] },
@@ -479,14 +486,73 @@ const unions = [
 // Historical sources and family testimony are deliberately kept separate from graph links.
 // Full passport scans and passport numbers are not published in this public repository.
 const historicalRecords = {
+  "afza-arif": {
+    "photo": "afza-arif"
+  },
+  "uzair-sohail": {
+    "photo": "uzair-sohail"
+  },
+  "rubina": {
+    "photo": "rubina"
+  },
+  "zohaib-sohail": {
+    "photo": "zohaib-sohail"
+  },
+  "imaan-bhatti": {
+    "photo": "imaan-bhatti"
+  },
+  "sameen-bhatti": {
+    "photo": "sameen-bhatti"
+  },
+  "shahmir": {
+    "photo": "shahmir"
+  },
+  "affan": {
+    "photo": "affan"
+  },
+  "hafsa-vanees": {
+    "photo": "hafsa-vanees"
+  },
+  "vanees-karim": {
+    "photo": "vanees-karim"
+  },
+  "basmah-athar": {
+    "photo": "basmah-athar"
+  },
+  "hameed-akhtar": {
+    "photo": "hameed-akhtar"
+  },
+  "abdul-aziz": {
+    "photo": "abdul-aziz"
+  },
+  "jawad-azhar-khan": {
+    "photo": "jawad-azhar-khan"
+  },
+  "ramzan-bibi": {
+    "history": [
+      [
+        "Family account",
+        "Wife of Abdul Ghani, mother of Bashir Ahmed Qureshi and paternal grandmother of Tahira Ilyas. She and Abdul Ghani lived in Narowal. Her parents and her birth and death dates are not known."
+      ],
+      [
+        "Not yet confirmed",
+        "The family has not confirmed whether she was the mother of all seven of Abdul Ghani's children, so only Bashir Ahmed is linked to her."
+      ],
+      [
+        "Ramzan Ashiana, family account",
+        "The family house in Raj Garh, Lahore, was named after her and is said to have been registered in her name."
+      ]
+    ]
+  },
   "saad-azhar-khan": {
     "formerNames": [
       "Arsalan Azhar"
     ]
   },
   "sadia": {
+    "photo": "sadia",
     "aliases": [
-      "Saadia"
+      "Sadia"
     ],
     "history": [
       [
@@ -653,8 +719,17 @@ const historicalRecords = {
     ]
   },
   "bashir-ahmed-qureshi": {
+    "born": "About 1905 (uncertain, family account)",
     "photo": "bashir-ahmed-qureshi",
     "history": [
+      [
+        "Birth year uncertain",
+        "Tahira Ilyas thinks he was born in about 1905. He was the fourth child, and his father was still working as an overseer in 1940, so it may have been somewhat later."
+      ],
+      [
+        "Ramzan Ashiana, family account",
+        "He bought this house in Raj Garh, Lahore, with money from his father, Abdul Ghani. It was named after his mother, Ramzan Bibi. The date and the property papers have not been found."
+      ],
       [
         "Family account",
         "Fourth of Abdul Ghani's seven children and the next older brother of Iqbal Begum. Father of Tahira Ilyas. He is a different person from Mohammad Bashir Khan, Iqbal's husband."
@@ -710,11 +785,20 @@ const historicalRecords = {
     "photo": "atika-amjad"
   },
   "nathay-khan": {
+    "died": "Before November 1967 (family account)",
     "aliases": [
       "Mian Nathey Khan",
       "Mian Nathay Khan"
     ],
     "history": [
+      [
+        "Fish business in Kenya, family account",
+        "Tahira Ilyas remembers that the family had a fish business in Kenya. Who owned it, its name, where it was and when it ran are not known."
+      ],
+      [
+        "Death, family account",
+        "Tahira Ilyas says he had died before her marriage in November 1967. The date is not known."
+      ],
       [
         "Named in a passport",
         "His son Mohammad Bashir Khan's Pakistani passport, issued 15 February 1979, writes the father's name as Mian Nathey Khan. Mian may be a title of respect."
@@ -729,11 +813,12 @@ const historicalRecords = {
       ],
       [
         "Research lead",
-        "Zakiya's 1940 passport records her birthplace as Kisumu, Kenya Colony, in 1918. If the family relationship is correct, this establishes an early Kenyan connection for the immediate family; it does not establish when Nathay arrived. Her brother Bashir was recorded as born in Lahore in September 1915, so the family's move to Kenya may fall between those two births."
+        "Zakiya's 1940 passport records her birthplace as Kisumu, Kenya Colony, in 1918. If the family relationship is correct, this establishes an early Kenyan connection for the immediate family; it does not establish when Nathay arrived. Tahira Ilyas says his eldest son Sharif was born in Kenya in about 1900, which would place the family there much earlier. No document for that has been found."
       ]
     ]
   },
   "wazeer-begum": {
+    "died": "Late 1970s (family account)",
     "aliases": [
       "Naseer Begum",
       "Jeeran"
@@ -741,7 +826,7 @@ const historicalRecords = {
     "history": [
       [
         "Family account",
-        "Remembered in the family as Jeeran, or Pua Jeeran. She was alive when Amjad and Tahira married in 1967 and is thought to have died in the 1970s."
+        "Remembered in the family as Jeeran, or Pua Jeeran. She was alive when Amjad and Tahira married in 1967, and died after February 1975, before the end of the 1970s."
       ],
       [
         "Family account",
@@ -758,6 +843,10 @@ const historicalRecords = {
     "occupation": "Overseer, Public Works Department (P.W.D.)",
     "history": [
       [
+        "Home and marriage, family account",
+        "He and his wife Ramzan Bibi lived in Narowal. He gave the money for Ramzan Ashiana, the family house in Raj Garh, Lahore."
+      ],
+      [
         "Family account",
         "He had seven children. In order: Abdul Aziz Siddique, Safoora Begum, Abdul Majeed, Bashir Ahmed, Iqbal Begum, Bilquees and Shafeeque Ahmed. He is an ancestor of Jazim's family twice over, through Iqbal Begum and through Tahira Ilyas."
       ],
@@ -767,7 +856,7 @@ const historicalRecords = {
       ],
       [
         "Research lead",
-        "His birthplace, dates, spouse, other children and service history remain unknown. Search PWD personnel, postings and pension files; the address is not necessarily his ancestral village."
+        "His birthplace, dates, parents and service history remain unknown. Search PWD personnel, postings and pension files; the address is not necessarily his ancestral village."
       ]
     ]
   },
@@ -801,7 +890,7 @@ const historicalRecords = {
   "mohammad-basheer-khan": {
     "photo": "mohammad-basheer-khan",
     "born": "15 September 1915",
-    "birthplace": "Lahore",
+    "birthplace": "Unresolved: Lahore (1979 passport) or Kenya (family account)",
     "occupation": "Paint business, Lahore",
     "aliases": [
       "Mohamed Bashir Khan",
@@ -809,6 +898,10 @@ const historicalRecords = {
       "Mohammad Basheer Khan"
     ],
     "history": [
+      [
+        "Two accounts of his birthplace",
+        "His 1979 passport records Lahore. Tahira Ilyas, his daughter-in-law, says he was born in Kenya. Both are kept until a birth record is found. His birth date, 15 September 1915, comes from the passport."
+      ],
       [
         "His own passport",
         "His Pakistani passport, issued 15 February 1979, names his father as Mian Nathey Khan and his birthplace as Lahore. A stamped note on page 7 corrects his birth date to 15 September 1915. It is a later record, not a birth certificate."
@@ -840,11 +933,17 @@ const historicalRecords = {
     ]
   },
   "mohammad-sharif-khan": {
+    "born": "About 1900 (family estimate)",
+    "birthplace": "Kenya (family account)",
     "aliases": [
       "Mohamed Shariff Khan",
       "Mohamed Sharif Khan"
     ],
     "history": [
+      [
+        "Eldest child, family account",
+        "Tahira Ilyas says he was the eldest, about 15 years older than his brother Mohammad Bashir Khan, and was born in Kenya. That puts his birth at about 1900."
+      ],
       [
         "Return to Pakistan, family account",
         "His branch of the family says he and his family came back from Kenya to Pakistan after Partition. The year is not known."
@@ -855,7 +954,7 @@ const historicalRecords = {
       ],
       [
         "Possible Gazette evidence",
-        "Mohamed Shariff Khan — pier clerk, Transportation Department, Kenya and Uganda Railway, Kisumu: 20 Dec 1927 p. 118; 15 Mar 1930 p. 118; 31 Jan 1935 p. 14; 7 Dec 1936 p. 13. The precise identity is unconfirmed."
+        "Mohamed Shariff Khan — pier clerk, Transportation Department, Kenya and Uganda Railway, Kisumu: 20 Dec 1927 p. 118; 15 Mar 1930 p. 118; 31 Jan 1935 p. 14; 7 Dec 1936 p. 13. A man born in about 1900 would fit these entries, but the precise identity is unconfirmed."
       ],
       [
         "Possible Gazette evidence",
@@ -1187,13 +1286,19 @@ const familyPhotos = [
   { file: "tahira-with-family", caption: "Back: Farjad, Samiha, little Aleeza and Hammad. Front: Saima, Tahira and Farina.", ids: ["tahira-ilyas", "farjad-amjad-khan", "samiha-amjad", "hammad-amjad-khan", "saima-farjad", "farina-azhar-khan", "aleeza-noor"] },
   { file: "rashida-with-grandchildren", caption: "Rashida with her grandchildren: Amjad Bilal in black, baby Jazim in white, Aleeza in yellow and Fatima in blue.", ids: ["rashida-hameed", "amjad-bilal-hashmi", "jazim-hammad-khan", "aleeza-noor", "fatima-hashmi"] },
   { file: "cake-cutting", caption: "Cutting the cake, left to right: Jazim, Aleeza, Tehmina, Amjad Bilal, Fatima and Shahzad Hashmi.", ids: ["jazim-hammad-khan", "aleeza-noor", "tehmina-azhar-khan", "amjad-bilal-hashmi", "fatima-hashmi", "shahzad-hashmi"] },
+  { file: "hameed-and-saadia", caption: "Hameed Akhtar and Saadia Hameed.", ids: ["hameed-akhtar", "sadia"] },
+  { file: "jazim-and-basmah", caption: "Basmah and Jazim.", ids: ["basmah-athar", "jazim-hammad-khan"] },
+  { file: "abdul-aziz-and-aleeza", caption: "Abdul Aziz and Aleeza Noor.", ids: ["abdul-aziz", "aleeza-noor"] },
+  { file: "cousins-in-philadelphia", caption: "Left to right: Sameen, Imaan, Hafsa and Aleeza Noor.", ids: ["sameen-bhatti", "imaan-bhatti", "hafsa-vanees", "aleeza-noor"] },
+  { file: "liberty-bell-visit", caption: "Left to right: Aleeza Noor, Shahmir (back), Tahira (front), Hafsa, Vanees Karim, Sameen, Imaan, Atika, Abdul Aziz and Affan.", ids: ["aleeza-noor", "shahmir", "tahira-ilyas", "hafsa-vanees", "vanees-karim", "sameen-bhatti", "imaan-bhatti", "atika-amjad", "abdul-aziz", "affan"] },
 ];
 
 // The family's moves, oldest first. "proof" says how sure we are of each one.
 const journey = [
-  { when: "September 1915", where: "Lahore", text: "Mohammad Bashir Khan is born, the son of Nathay Khan.", proof: "Passport", ids: ["mohammad-basheer-khan", "nathay-khan"] },
+  { when: "About 1900", where: "Kenya", text: "Mohammad Sharif Khan is born, the eldest child of Nathay Khan and Nazeer Begum. It is the earliest the family remembers being in Kenya; no document has been found.", proof: "Family account", ids: ["mohammad-sharif-khan", "nathay-khan", "wazeer-begum"] },
+  { when: "September 1915", where: "Lahore or Kenya", text: "Mohammad Bashir Khan is born. His passport says Lahore, but the family says Kenya.", proof: "Passport and family account", ids: ["mohammad-basheer-khan", "nathay-khan"] },
   { when: "1916", where: "Lahore", text: "Hakam Ali is born. He later marries Nathay Khan's daughter Zakiya.", proof: "Family account", ids: ["hakim-ali"] },
-  { when: "1918", where: "Kisumu, Kenya", text: "Zakiya Sultana is born by Lake Victoria. It is the earliest sign of the family in Africa found so far. Her brother Bashir was born in Lahore, so the family may have moved between 1915 and 1918.", proof: "Passport", ids: ["zakiya-sultana", "mohammad-basheer-khan"] },
+  { when: "1918", where: "Kisumu, Kenya", text: "Zakiya Sultana is born by Lake Victoria. Her passport is the earliest document found so far that places the family in Kenya.", proof: "Passport", ids: ["zakiya-sultana"] },
   { when: "1919", where: "Multan", text: "Iqbal Begum is born, the daughter of Abdul Ghani.", proof: "Passport", ids: ["iqbal-begum", "abdul-ghani"] },
   { when: "1920", where: "Lahore to Kenya", text: "Muhammad Sadiq moves to Kenya with his young son Hakam Ali.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali"] },
   { when: "1938", where: "Nakuru, Kenya", text: "Two clerks, Mohamed Basheer Khan and Mohamed Shariff Khan, are listed at the same postal box in the Kenya Gazette. Other railway staff used that box too, but they may be the brothers in this tree.", proof: "Possible match", ids: ["mohammad-basheer-khan", "mohammad-sharif-khan"] },
@@ -1206,11 +1311,15 @@ const journey = [
   { when: "1947", where: "Kenya to Lahore", text: "Muhammad Sadiq retires, and Hakam Ali's family goes home with him to the old city.", proof: "Family account", ids: ["muhammad-sadiq", "hakim-ali", "zakiya-sultana"] },
   { when: "After Partition", where: "Kenya to Pakistan", text: "Mohammad Sharif Khan and his family return. The year is not known.", proof: "Family account", ids: ["mohammad-sharif-khan"] },
   { when: "March 1957", where: "Peshawar", text: "Amjad Pervaiz Khan passes his matriculation from No. 4 Government High School.", proof: "School certificate", ids: ["amjad-pervaiz-khan"] },
+  { when: "Before November 1967", where: "Place not known", text: "Nathay Khan dies, some time before Amjad and Tahira marry.", proof: "Family account", ids: ["nathay-khan"] },
   { when: "November 1967", where: "Chuharkana, now Farooqabad", text: "Amjad marries his cousin Tahira, and they move into a company house. A WAPDA medal honours his service on the Indus Basin Project, inaugurated the same month.", proof: "Medal and family account", ids: ["amjad-pervaiz-khan", "tahira-ilyas"] },
+  { when: "Late 1970s", where: "Place not known", text: "Nazeer Begum dies, after February 1975.", proof: "Family account", ids: ["wazeer-begum"] },
   { when: "1979", where: "Hajj", text: "Mohammad Bashir Khan and Iqbal Begum perform Hajj together.", proof: "Passports", ids: ["mohammad-basheer-khan", "iqbal-begum"] },
   { when: "Early 1980s", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, works on the pyramid-shaped Sheraton hotel. His Pakistani passport is issued in Doha in April 1983.", proof: "Passport and family account", ids: ["amjad-pervaiz-khan"] },
   { when: "Early 1982", where: "Umrah and Doha", text: "Mohammad Bashir Khan and Iqbal Begum perform Umrah, then spend seven weeks in Doha.", proof: "Passports", ids: ["mohammad-basheer-khan", "iqbal-begum"] },
   { when: "August 1988", where: "Lahore", text: "Amjad Pervaiz Khan dies in Lahore, aged 46.", proof: "Hospital certificate", ids: ["amjad-pervaiz-khan"] },
+  { when: "Date not known", where: "Kenya", text: "The family runs a fish business. Its owner, name and location are not known.", proof: "Family account", ids: ["nathay-khan"] },
+  { when: "Date not known", where: "Raj Garh, Lahore", text: "Bashir Ahmed Qureshi buys a family house with money from his father, Abdul Ghani. It is named Ramzan Ashiana after his mother, Ramzan Bibi.", proof: "Family account", ids: ["bashir-ahmed-qureshi", "abdul-ghani", "ramzan-bibi"] },
 ];
 
 /* ---------- Family links ---------- */
@@ -1328,7 +1437,7 @@ function setView(view) {
     // shown here; the rest are in the Bashir view.
     const children = getChildren(BRANCH_ROOTS.qureshi);
     const grandchildren = children.flatMap(getChildren).filter((id) => !descendants.has(id));
-    state.included = new Set([ROOT_ID, BRANCH_ROOTS.qureshi, ...[ROOT_ID, ...children, ...grandchildren].flatMap(getSpouseIds), ...children, ...grandchildren]);
+    state.included = new Set([ROOT_ID, BRANCH_ROOTS.qureshi, ...[ROOT_ID, BRANCH_ROOTS.qureshi, ...children, ...grandchildren].flatMap(getSpouseIds), ...children, ...grandchildren]);
     state.open = new Set(everyone);
   } else {
     const root = BRANCH_ROOTS[view];
@@ -1753,7 +1862,10 @@ function nodeNote(id) {
 }
 
 function lifeYears(person) {
-  const year = (value) => (String(value || "").match(/\d{4}/) || [])[0];
+  const year = (value) => {
+    const found = String(value || "").match(/^(about |before )?.*?(\d{4}s?)/i);
+    return found ? `${(found[1] || "").toLowerCase()}${found[2]}` : "";
+  };
   const born = year(person.born);
   const died = year(person.died);
   if (born && died) return `${born}–${died}`;
@@ -2421,12 +2533,18 @@ function initials(name) {
 
 /* ---------- Relationships ---------- */
 
+// False when a spouse is not confirmed as the parent of that child.
+function isParentIn(union, parentId, childId) {
+  const known = union.onlyParentOf?.[parentId];
+  return !known || known.includes(childId);
+}
+
 function getParents(id) {
-  return unique((childUnions.get(id) || []).flatMap((union) => union.partners));
+  return unique((childUnions.get(id) || []).flatMap((union) => union.partners.filter((parentId) => isParentIn(union, parentId, id))));
 }
 
 function getChildren(id) {
-  return unique((partnerUnions.get(id) || []).flatMap((union) => union.children));
+  return unique((partnerUnions.get(id) || []).flatMap((union) => union.children.filter((childId) => isParentIn(union, id, childId))));
 }
 
 function getSpouses(id) {
