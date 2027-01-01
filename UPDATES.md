@@ -38,6 +38,7 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 ### 13. 1 January 2027, Claude (photo from Jazim)
 - Replaced Bashir Ahmed Qureshi's portrait with a much clearer one. It comes from a printed book whose title is not known yet; the page number starts with 18. His younger picture is still in the photo with Abdul Ghani. (`photos/`)
 - Recentred 11 small photos so the whole face shows in the circle.
+- Corrected the name of Wajahat Samim and Maryam's son from Saleh to Sameh. His ID is still `saleh-wajahat`. (`app.js`)
 - Jazim's portrait is now a recent one, at his request. His baby photo is still in the family photos.
 
 ### 12. 30 December 2026, Claude (family testimony from Jazim, compiled by ChatGPT)

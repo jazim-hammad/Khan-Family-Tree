@@ -470,7 +470,7 @@ const peopleList = [
   { id: "wajahat-samim", name: "Wajahat Samim", branch: "qureshi", generation: 4 },
   { id: "samahat-samim", name: "Samahat Samim", branch: "qureshi", generation: 4 },
   { id: "maria-samim", name: "Maria Samim", branch: "qureshi", generation: 4 },
-  { id: "saleh-wajahat", name: "Saleh", branch: "qureshi", generation: 5 },
+  { id: "saleh-wajahat", name: "Sameh", branch: "qureshi", generation: 5 },
   { id: "tahir-iqbal", name: "Tahir Iqbal", branch: "qureshi", generation: 3 },
   { id: "haroon-tahir", name: "Haroon", branch: "qureshi", generation: 4 },
   { id: "sumera-tahir", name: "Sumera", branch: "qureshi", generation: 4 },
