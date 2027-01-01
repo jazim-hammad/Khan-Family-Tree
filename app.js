@@ -627,7 +627,7 @@ const historicalRecords = {
     "history": [
       [
         "Family account",
-        "Son of Mohammad Bashir Khan and Iqbal Begum. He did not marry. He may have died young, but this is not certain."
+        "Son of Mohammad Bashir Khan and Iqbal Begum. He did not marry and had no children. He may have died young, but this is not certain."
       ]
     ]
   },
@@ -1077,7 +1077,7 @@ const historicalRecords = {
     "history": [
       [
         "Birth year uncertain",
-        "Tahira Ilyas thinks he was born in about 1905. He was the fourth child, and his father was still working as an overseer in 1940, so it may have been somewhat later."
+        "Tahira Ilyas thinks he was born in about 1905. This is her estimate. No birth record has been found."
       ],
       [
         "Ramzan Ashiana, family account",
@@ -1167,11 +1167,15 @@ const historicalRecords = {
       [
         "Research lead",
         "Zakiya's 1940 passport records her birthplace as Kisumu, Kenya Colony, in 1918. If the family relationship is correct, this establishes an early Kenyan connection for the immediate family; it does not establish when Nathay arrived. Tahira Ilyas says his eldest son Sharif was born in Kenya in about 1900, which would place the family there much earlier. No document for that has been found."
+      ],
+      [
+        "Still searching",
+        "The family is looking for him in Kenyan estate notices, old newspapers, and fishing and trade registers. Nothing about him has been confirmed from these yet."
       ]
     ]
   },
   "wazeer-begum": {
-    "died": "Late 1970s (family account)",
+    "died": "1970s, after February 1975 (family account)",
     "aliases": [
       "Naseer Begum",
       "Jeeran"
@@ -1205,7 +1209,7 @@ const historicalRecords = {
       ],
       [
         "Documented relationship",
-        "Iqbal Begum's British Indian passport, issued Peshawar, 19 April 1940, p. 5, identifies her father as Mr. Abdul Ghani and gives his occupation and address at Tank, D.I. Khan, North-West Frontier Province (now Khyber Pakhtunkhwa, Pakistan)."
+        "Iqbal Begum's British Indian passport was issued at Peshawar on 19 April 1940. On page 5, under the printed heading for father's name and address, it says Mr. Abdul Ghani, address as above. The address above is care of Mr. Abdul Ghani, Overseer, P.W.D., Tank, D.I. Khan, North-West Frontier Province (now Khyber Pakhtunkhwa, Pakistan). The family also confirms he was her father."
       ],
       [
         "Research lead",
@@ -1228,11 +1232,11 @@ const historicalRecords = {
       ],
       [
         "Source — British Indian passport",
-        "Issued at Peshawar on 19 April 1940. Page 2 records birthplace (appears to read Multan), July 1919 and domicile Peshawar, N.W.F.P. Page 5 names her father Abdul Ghani, PWD overseer in Tank, D.I. Khan."
+        "Issued at Peshawar on 19 April 1940. Page 2 records birthplace (appears to read Multan), July 1919 and domicile Peshawar, N.W.F.P. Page 5 gives her father's name as Mr. Abdul Ghani. Her home address is care of him, as PWD overseer in Tank, D.I. Khan."
       ],
       [
         "Travel record",
-        "Passport pp. 7, 9–10: Mombasa immigration stamp appears dated 18 May 1940; British India endorsement and Kenya re-entry permit for Iqbal and four children, apparently August 1946; Bombay permission to land dated 3 September 1946. This was a documented journey, not necessarily permanent migration."
+        "Passport pp. 7, 9–10: Mombasa immigration stamp dated 18 May 1940; British India endorsement and Kenya re-entry permit for Iqbal and four children, both dated 26 August 1946 at Mombasa; Bombay permission to land dated 3 September 1946. This was a documented journey, not necessarily permanent migration."
       ],
       [
         "Children's entries — partly uncertain",
@@ -1678,7 +1682,7 @@ const journey = [
   { when: "April 1962", where: "Lahore", text: "Amjad Pervaiz Khan passes his final trade test as an electrician, with credit.", proof: "Training certificate", ids: ["amjad-pervaiz-khan"] },
   { when: "Before November 1967", where: "Place not known", text: "Nathay Khan dies, some time before Amjad and Tahira marry.", proof: "Family account", ids: ["nathay-khan"] },
   { when: "November 1967", where: "Chuharkana, now Farooqabad", text: "Amjad marries his cousin Tahira, and they move into a company house. A WAPDA medal honours his service on the Indus Basin Project, inaugurated the same month.", proof: "Medal and family account", ids: ["amjad-pervaiz-khan", "tahira-ilyas"] },
-  { when: "Late 1970s", where: "Place not known", text: "Nazeer Begum dies, after February 1975.", proof: "Family account", ids: ["wazeer-begum"] },
+  { when: "1975 to 1979", where: "Place not known", text: "Nazeer Begum dies, some time after February 1975.", proof: "Family account", ids: ["wazeer-begum"] },
   { when: "1979", where: "Hajj", text: "Mohammad Bashir Khan and Iqbal Begum perform Hajj together.", proof: "Passports", ids: ["mohammad-basheer-khan", "iqbal-begum"] },
   { when: "Early 1980s", where: "Doha, Qatar", text: "Amjad Pervaiz Khan, now an electrical engineer, works on the pyramid-shaped Sheraton hotel. His Pakistani passport is issued in Doha in April 1983.", proof: "Passport and family account", ids: ["amjad-pervaiz-khan"] },
   { when: "Early 1982", where: "Umrah and Doha", text: "Mohammad Bashir Khan and Iqbal Begum perform Umrah, then spend seven weeks in Doha.", proof: "Passports", ids: ["mohammad-basheer-khan", "iqbal-begum"] },

@@ -12,7 +12,7 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 6. Never add passport numbers or full passport scans. This repository is public.
 7. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 13)
+## Where the site stands (after update 14)
 
 - 224 people, 60 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
@@ -22,7 +22,7 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 
 ## Still unknown
 
-- Nathay Khan's father and the family's ancestral village.
+- Nathay Khan's father and mother, and the family's ancestral village. No earlier ancestor has been proved.
 - How Nathay Khan and Muhammad Sadiq were cousins, and who their shared ancestor was.
 - The parents of Abdul Ghani, Ramzan Bibi and Hurmat Bano, and Rashida Azhar's mother, brothers and sisters.
 - Alia's husband (possibly Naeem), and the husband of Naheed Akhter.
@@ -31,9 +31,21 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 - Whether Mohammad Bashir Khan and Hakam Ali were born in Lahore or Kenya.
 - The details of the family's fish business in Kenya, and the papers for Ramzan Ashiana.
 - Whether the Kenya Gazette entries for Bashir and Sharif Khan are our relatives. They are possible matches only.
+- Whether a full written family pedigree (shajra) survives for the Qureshi side, and where the original is. Nobody working on this site has seen it, so nothing from it is used.
+- The title, edition and page number of the book that Bashir Ahmed Qureshi's portrait comes from.
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 14. 1 January 2027, Claude (handoff compiled by ChatGPT, checked against the original photos)
+- No people, marriages, photos or design changed. Still 224 people, 60 marriages and 51 portraits. (`app.js`)
+- Abdul Ghani and Iqbal Begum: **the passport does name him as her father.** The handoff said page 5 gave only a care-of address. Claude checked the photo again: under the printed heading "Father's name and address" it says "Mr. Abdul Ghani", "As above". The link stays documented, and the notes now explain both lines. Please do not change this back.
+- Iqbal Begum's 1946 endorsement and re-entry permit: both are clearly dated 26 August 1946, so "apparently" is gone.
+- Nazeer Begum's death now reads 1970s, after February 1975, instead of late 1970s. Family account.
+- Bashir Ahmed Qureshi: removed a guess that he was born later than about 1905. His birth year is still a family estimate.
+- Anjum: the family says he had no children.
+- Nathay Khan: added a short note that the search is still going on. Nothing new is confirmed about him.
+- Research leads, possible namesakes and letters to archives are kept in private notes, not in this repository.
 
 ### 13. 1 January 2027, Claude (photo from Jazim)
 - Replaced Bashir Ahmed Qureshi's portrait with a much clearer one. It comes from a printed book whose title is not known yet; the page number starts with 18. His younger picture is still in the photo with Abdul Ghani. (`photos/`)
