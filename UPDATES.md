@@ -12,7 +12,7 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 6. Never add passport numbers or full passport scans. This repository is public.
 7. Leave people's IDs in `app.js` alone, even when a name is corrected. Links and relationships depend on them.
 
-## Where the site stands (after update 12)
+## Where the site stands (after update 13)
 
 - 224 people, 60 marriages, 6 generations, starting from Nathay Khan. Abdul Ghani's Qureshi family joins through Iqbal Begum and Tahira Ilyas.
 - Plain HTML, CSS and JavaScript with no build step. The people, records and layout are all in `app.js`.
@@ -34,6 +34,9 @@ Read this first. It tells anyone working on the site, person or AI, where it sta
 - Amjad Pervaiz Khan's employer, role and dates in Doha, and where he worked on the Indus Basin Project.
 
 ## Log
+
+### 13. 1 January 2027, Claude (photo from Jazim)
+- Replaced Bashir Ahmed Qureshi's portrait with a much clearer one. It comes from a printed book whose title is not known yet; the page number starts with 18. His younger picture is still in the photo with Abdul Ghani. (`photos/`)
 
 ### 12. 30 December 2026, Claude (family testimony from Jazim, compiled by ChatGPT)
 - Added 59 people and 15 marriages. (`app.js`)
